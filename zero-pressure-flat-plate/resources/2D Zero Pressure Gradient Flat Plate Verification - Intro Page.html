@@ -1,0 +1,296 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!-- saved from url=(0050)https://tmbwg.github.io/turbmodels//flatplate.html -->
+<html xml:lang="en" lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>2D Zero Pressure Gradient Flat Plate Verification - Intro Page</title>
+
+<script language="JavaScript">
+<!--
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+//-->
+</script>
+
+</head>
+<body text="#000000" bgcolor="#FFFFFF" link="#0000EE" vlink="#551A8B" alink="#FF0000">
+<p><a href="https://tmbwg.github.io/turbmodels//flatplate.html#main-content"><img src="./2D Zero Pressure Gradient Flat Plate Verification - Intro Page_files/spacer.gif" width="0" height="0" border="0" alt="skip to content"></a></p>
+<style>
+    * {
+      font-family: helvetica,arial,sans-serif;
+    }
+</style>
+<a id="main-content"></a>
+<p>
+   </p><center>
+     <table width="775" border="0">
+       <tbody><tr>
+
+
+      <td width="144"><img border="0" src="./2D Zero Pressure Gradient Flat Plate Verification - Intro Page_files/turb-pic.jpg" width="144" height="89" title="Logo pic" alt="Logo pic"></td>
+         <td>
+         <p></p><h1 style="text-align: left"><strong>
+              Turbulence Modeling Resource</strong></h1><p></p>
+         </td>
+       </tr>
+     </tbody></table>
+
+<!-- <img border=0 src="construction.gif" title="under construction" alt="under construction"> -->
+
+   </center>
+
+<br>&nbsp;
+<p><span style="text-align: left; font-weight: 400; font-size: medium">
+Return to: <a href="https://tmbwg.github.io/turbmodels//index.html">Turbulence Modeling Resource Home Page</a></span></p>
+<br>&nbsp;
+<p><strong><span style="text-align: left; font-weight: 700; font-size: x-large">VERIF/2DZP: 2D Zero Pressure Gradient Flat Plate 
+Verification Case - Intro Page</span></strong>
+
+</p><p><span style="text-align: left; font-weight: 400; font-size: medium">The purpose here is to provide a large sequence of nested grids
+of the same family,
+along with results from existing CFD codes that employ specific forms of particular turbulence 
+models, in order to help programmers verify their implementations of these same models.
+On a given grid, there may be differences between the results from different codes, but presumably
+as the grid is refined the results should approach the same answer (if the flow conditions and
+boundary conditions are the same).
+With <strong>verification</strong>, the purpose is not to establish the "goodness" of a model compared to experiment,
+but rather to establish that a model has been implemented correctly, as intended according to the 
+equations and boundary conditions.  (It is through <strong>validation</strong> that a model's "goodness" is
+established. This case is provided as a validation case on the page
+<a href="https://tmbwg.github.io/turbmodels//flatplate_val.html">2DZP: 2D Zero Pressure Gradient Flat Plate Validation Case</a>.) 
+Because the purpose here is primarily verification, experiment is not specifically looked at, 
+although law-of-the-wall theory is included for the sake of reference.
+
+</span></p><p>The turbulent flat plate case was run at
+M = 0.2, at a Reynolds number of Re = 5 million based on
+length "1" of the grid. The body reference length is 2 units.
+Because the solid wall of the grid extended from x = 0 to x = 2,
+this means that the Re<sub>x</sub> at x=1 was 5 million, and Re<sub>x</sub> at x=2 (the 
+downstream end of the plate) was 10 million.
+The following plot shows the layout of the simple
+flat plate grids used for this study, along with the boundary conditions.
+(Note that particular variations of the BCs at the inflow, top wall, and outflow
+may also work and yield similar results for this problem.)
+
+</p><p>Note that for this case the maximum boundary layer thickness is about 0.03 L, so the grid height
+of y=L is far enough away to have very little influence.  For example, a test in which the upper extent 
+was moved down to y=0.48 L only changed results (integrated drag or skin friction at x=0.97) by 
+less than 0.2%.
+
+</p><p>Another important note: although M=0.2 is low enough that the flow is "essentially" incompressible,
+<u><em>this is a compressible flow verification case</em></u>.  Therefore, if you run this case with an incompressible
+code, your results may be close - but not quite the same - as the grid is refined.
+
+</p><p>Grids are provided below.  Note that different turbulence models exhibit different
+<a href="https://tmbwg.github.io/turbmodels//flatplate_val_ypluseffect.html">sensitivities to minimum wall-normal spacing</a>.
+
+</p><p><span style="text-align: left; font-weight: 400; font-size: large">This case was used as a verification test case for
+<a href="https://aiaa-dpw.larc.nasa.gov/Workshop5/workshop5.html">Drag Prediction Workshop 5 (DPW-5)</a>.
+
+     <center>
+       </center><p><img src="./2D Zero Pressure Gradient Flat Plate Verification - Intro Page_files/plateBCpic.jpg" border="1" title="flat plate grid layout &amp; BCs" alt="flat plate grid layout &amp; BCs">
+</p><table width="675" border="0">
+     <tbody><tr align="center" valign="bottom">
+
+        
+           
+
+       </tr>
+     
+     </tbody></table>
+
+</span></p><p>
+</p><ul>
+<li><a href="https://tmbwg.github.io/turbmodels//flatplate_grids.html"><span style="text-align: left; font-weight: 700; font-size: x-large">GRIDS</span></a>
+</li></ul>
+
+<br>&nbsp;
+<p><strong><span style="text-align: left; font-weight: 700; font-size: x-large">What to Expect:</span></strong>
+
+<table style="text-align: center; width: 600px;" border="1" cellpadding="2" cellspacing="2">
+  <tbody>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><strong>RESULTS</strong><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><strong>LINK TO EQUATIONS</strong><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//modelreadiness.html"><strong>MRR Level</strong></a><br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_sa.html">SA</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//spalart.html#sa">SA eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">4<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_saqcr.html">SA-QCR2000</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//spalart.html#qcr2000">SA-QCR2000 eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">3<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_saqcr2013.html">SA-QCR2013</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//spalart.html#qcr2013">SA-QCR2013 eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">2<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_sarcqcr.html">SA-RC-QCR2000</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//spalart.html">SA-RC-QCR2000 eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">3<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_sarcqcr2013.html">SA-RC-QCR2013</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//spalart.html">SA-RC-QCR2013 eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">1<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_sst.html">SST-Vm</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//sst.html#sst-v">SST-Vm eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">3<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_bsl.html">BSLm</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//bsl.html#bsl-std">BSLm eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">2<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_ssglrrrsm.html">SSG/LRR-RSM-w2012</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//rsm-ssglrr.html">SSG/LRR-RSM-w2012 eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">3<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_w06.html">Wilcox2006-klim-m</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//wilcox.html#w06klim">Wilcox2006-klim-m eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">2<br>
+      </span></td>
+    </tr>
+
+    <tr>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: left; font-weight: 700; font-size: x-large"><a href="https://tmbwg.github.io/turbmodels//flatplate_kkl-meah.html">K-kL-MEAH2015m</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large"><a href="https://tmbwg.github.io/turbmodels//kkl.html#kkl-meah2015">K-kL-MEAH2015m eqns</a><br>
+      </span></td>
+      <td style="vertical-align: center; width: 100px; font-family: helvetica,arial,sans-serif;">
+<span style="text-align: center; font-weight: 700; font-size: large">2<br>
+      </span></td>
+    </tr>
+  </tbody>
+</table>
+</p><p>(Other turbulence model results may be added in the future.)
+
+<br>&nbsp;
+<br>&nbsp;
+</p><p><span style="text-align: left; font-weight: 400; font-size: medium">
+Return to: <a href="https://tmbwg.github.io/turbmodels//index.html">Turbulence Modeling Resource Home Page</a></span></p>
+<br>&nbsp;
+
+<br>&nbsp;
+<p>
+</p><hr width="100%">
+<p style="font-family: helvetica,arial,sans-serif;">Recent significant updates:<br>
+08/28/2020 - changed SST-V naming to SST-Vm<br>
+08/28/2018 - Added SA-RC-QCR2013 verification case<br>
+08/03/2018 - Added SA-QCR2013 verification case<br>
+07/17/2018 - Added SA-QCR2000 verification case<br>
+06/22/2018 - Added SA-RC-QCR2000 verification case<br>
+03/13/2018 - added BSL page<br>
+02/12/2018 - changes link to SST/SST-V to be SST-V<br>
+11/07/2017 - added link to discussion on effect of minimum wall-normal grid spacing<br>
+08/20/2014 - added SSG/LRR-RSM-w2012 page<br>
+09/11/2013 - added Wilcox2006 page
+
+
+</p><p align="right" style="font-family: helvetica,arial,sans-serif;"> <br>
+<strong>Page Curators:</strong> <a href="mailto:ethan.a.vogel@nasa.gov">Ethan Vogel</a>,
+  <a href="mailto:clark.c.pederson@nasa.gov">Clark Pederson</a> <br>
+<strong>Last Updated:</strong> 03/24/2021
+<br>&nbsp;
+
+
+
+</p></body></html>

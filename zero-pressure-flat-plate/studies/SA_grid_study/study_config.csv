@@ -1,0 +1,6 @@
+run_name,mesh,base_case,n_procs,enabled,label
+SA_35x25,flatplate_clust2_4levelsdown_35x25.p3dfmt,SA,1,true,SA (35x25)
+SA_69x49,flatplate_clust2_3levelsdown_69x49.p3dfmt,SA,4,true,SA (69x49)
+SA_137x97,flatplate_clust2_2levelsdown_137x97.p3dfmt,SA,4,true,SA (137x97)
+SA_273x193,flatplate_clust2_1leveldown_273x193.p3dfmt,SA,4,false,SA (273x193)
+SA_545x385,flatplate_clust2.p3dfmt,SA,4,false,SA (545x385)

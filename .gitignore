@@ -1,0 +1,28 @@
+# OpenFOAM: arquivos de malha gerados e resultados pesados
+**/constant/polyMesh/points
+**/constant/polyMesh/faces
+**/constant/polyMesh/owner
+**/constant/polyMesh/neighbour
+**/processor*/
+**/postProcessing/
+**/dynamicCode/
+**/*.foam
+**/log.*
+
+# OpenFOAM: pastas numéricas de timesteps (mantém apenas 0/ e 0.orig/)
+**/[1-9]*/
+**/0.*/
+!**/0.orig/
+
+# Malhas brutas baixadas (Plot3D / CGNS)
+*.p3d
+*.x
+*.xyz
+*.cgns
+*.gz
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
