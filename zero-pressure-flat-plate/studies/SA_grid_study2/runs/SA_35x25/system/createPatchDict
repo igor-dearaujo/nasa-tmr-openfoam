@@ -1,0 +1,88 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createPatchDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+pointSync false;
+
+patches
+(
+	
+// INLET PATCH
+	{
+	   name		inlet;
+	   
+	   patchInfo
+	   {
+	       type	patch;
+	   }
+	   
+	   constructFrom	set;
+	   set			inletFaces;
+	}
+
+// OUTLET PATCH
+	{
+	   name		outlet;
+	   
+	   patchInfo
+	   {
+	       type	patch;
+	   }
+	   
+	   constructFrom	set;
+	   set			outletFaces;
+	}
+	
+// TOP PATCH
+	{
+	   name		top;
+	   
+	   patchInfo
+	   {
+	       type	patch;
+	   }
+	   
+	   constructFrom	set;
+	   set			topFaces;
+	}
+
+// SYMMETRY PATCH
+	{
+	   name		symmetry;
+	   
+	   patchInfo
+	   {
+	       type	symmetryPlane;
+	   }
+	   
+	   constructFrom	set;
+	   set			symmetryFaces;
+	}
+
+// PLATE PATCH
+	{
+	   name		plate;
+	   
+	   patchInfo
+	   {
+	       type	wall;
+	   }
+	   
+	   constructFrom	set;
+	   set			plateFaces;
+	}
+
+
+);
