@@ -10,6 +10,8 @@ from pathlib import Path
 from .case_workflow import CaseWorkflow, load_study_config
 from .mesh_manager import MeshManager
 from .of_runner import OpenFOAMCommandError
+from .plotter import StudyPlotter
+from .post_processor import PostProcessor
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +23,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "study_dir",
         type=Path,
-        help="Study directory containing `study_config.csv` (e.g. studies/grid_study_SA).",
+        help="Study directory containing `study_config.csv` (e.g. studies/SA_grid_study).",
     )
     parser.add_argument(
         "--config",
@@ -40,6 +42,22 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("baseCases"),
         help="Root baseCases directory (default: baseCases).",
+    )
+    parser.add_argument(
+        "--nasa-dir",
+        type=Path,
+        default=Path("resources/nasa_ref"),
+        help="Directory containing NASA TMR reference `.dat` files.",
+    )
+    parser.add_argument(
+        "--no-nasa",
+        action="store_true",
+        help="Disable overlaying NASA TMR reference data on plots.",
+    )
+    parser.add_argument(
+        "--only-plot",
+        action="store_true",
+        help="Skip solver and postProcess execution; only post-process existing runs and plot.",
     )
     parser.add_argument(
         "--run",
@@ -101,33 +119,51 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     mesh_manager = MeshManager(meshes_dir=args.meshes_dir)
-    workflow = CaseWorkflow(
-        base_cases_dir=args.base_cases_dir,
-        mesh_manager=mesh_manager,
-        use_pyfoam=not args.no_pyfoam,
-        clean_processors=args.clean_processors,
+    post_processor = PostProcessor(meshes_dir=args.meshes_dir)
+    plotter = StudyPlotter(
+        nasa_ref_dir=args.nasa_dir,
+        include_nasa=not args.no_nasa,
     )
 
-    counts = {"completed": 0, "skipped": 0, "postprocessed": 0}
-    try:
-        for cfg in selected:
-            _, status = workflow.run_case(
-                config=cfg,
-                runs_dir=runs_dir,
-                force=args.force,
-                only_postprocess=args.only_postprocess,
-            )
-            counts[status] += 1
-    except (OpenFOAMCommandError, FileNotFoundError, ValueError) as exc:
-        logger.error("%s", exc)
-        return 1
+    if not args.only_plot:
+        workflow = CaseWorkflow(
+            base_cases_dir=args.base_cases_dir,
+            mesh_manager=mesh_manager,
+            use_pyfoam=not args.no_pyfoam,
+            clean_processors=args.clean_processors,
+        )
 
-    logger.info(
-        "Study finished | completed=%d, skipped=%d, postprocessed=%d",
-        counts["completed"],
-        counts["skipped"],
-        counts["postprocessed"],
+        counts = {"completed": 0, "skipped": 0, "postprocessed": 0}
+        try:
+            for cfg in selected:
+                _, status = workflow.run_case(
+                    config=cfg,
+                    runs_dir=runs_dir,
+                    force=args.force,
+                    only_postprocess=args.only_postprocess,
+                )
+                counts[status] += 1
+        except (OpenFOAMCommandError, FileNotFoundError, ValueError) as exc:
+            logger.error("%s", exc)
+            return 1
+
+        logger.info(
+            "Study finished | completed=%d, skipped=%d, postprocessed=%d",
+            counts["completed"],
+            counts["skipped"],
+            counts["postprocessed"],
+        )
+
+    results, summary_df = post_processor.process_study(
+        study_dir=study_dir,
+        config_filename=args.config,
     )
+    plotter.plot_study(
+        results=results,
+        summary_df=summary_df,
+        output_dir=study_dir / "plots",
+    )
+
     return 0
 
 

@@ -1,0 +1,439 @@
+"""Plotting utilities for 2DZP flat plate SA studies and NASA TMR reference data."""
+
+from __future__ import annotations
+
+import logging
+import re
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from .post_processor import DEFAULT_RHO_INF, DEFAULT_U_INF, RunPostProcessData
+
+logger = logging.getLogger(__name__)
+
+
+def _parse_numeric_blocks(dat_path: Path) -> list[tuple[str, pd.DataFrame]]:
+    """Parse NASA/Tecplot `.dat` files (single or multi-zone) into numeric DataFrames."""
+    if not dat_path.is_file():
+        return []
+
+    blocks: list[tuple[str, pd.DataFrame]] = []
+    zone_title = dat_path.stem
+    headers: list[str] = []
+    rows: list[list[float]] = []
+
+    def _flush() -> None:
+        nonlocal rows
+        if not rows:
+            return
+        arr = np.asarray(rows, dtype=float)
+        ncols = arr.shape[1]
+        if len(headers) == ncols:
+            cols = headers
+        else:
+            cols = [f"col_{i}" for i in range(ncols)]
+        df = pd.DataFrame(arr, columns=cols)
+        idx = len(blocks) + 1
+        label = f"{zone_title} (zone {idx})" if idx > 1 else zone_title
+        blocks.append((label, df))
+        rows = []
+
+    for raw_line in dat_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        low = line.lower()
+        if low.startswith("variables"):
+            quoted = re.findall(r'"([^"]+)"', line)
+            if quoted:
+                headers = [re.sub(r"\W+", "_", q).strip("_") for q in quoted]
+            continue
+
+        if low.startswith("zone"):
+            _flush()
+            m = re.search(r'title\s*=\s*"([^"]+)"', line, re.IGNORECASE)
+            if m:
+                zone_title = m.group(1).strip()
+            else:
+                quoted = re.findall(r'"([^"]+)"', line)
+                if quoted:
+                    zone_title = quoted[0].strip()
+            continue
+
+        if line.startswith("#") or re.match(r"^[A-Za-z_]", line):
+            continue
+
+        tokens = re.findall(r"[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", line)
+        if len(tokens) >= 2:
+            try:
+                rows.append([float(t) for t in tokens])
+            except ValueError:
+                continue
+
+    _flush()
+    return blocks
+
+
+class StudyPlotter:
+    """Generate convergence, wall, and boundary-layer plots for 2DZP SA studies."""
+
+    def __init__(
+        self,
+        nasa_ref_dir: Path | None = Path("resources/nasa_ref"),
+        include_nasa: bool = True,
+        u_inf: float = DEFAULT_U_INF,
+        rho_inf: float = DEFAULT_RHO_INF,
+        mu_ref: float = 1.634163e-5,
+        cf_target_x: float = 0.97008,
+    ) -> None:
+        self.nasa_ref_dir = Path(nasa_ref_dir) if nasa_ref_dir else None
+        self.include_nasa = include_nasa
+        self.u_inf = float(u_inf)
+        self.rho_inf = float(rho_inf)
+        self.mu_ref = float(mu_ref)
+        self.cf_target_x = float(cf_target_x)
+
+    def _load_nasa(self, filename: str) -> list[tuple[str, pd.DataFrame]]:
+        if not self.include_nasa or self.nasa_ref_dir is None:
+            return []
+        path = self.nasa_ref_dir / filename
+        if not path.is_file():
+            logger.debug("NASA reference file not present: %s", path)
+            return []
+        return _parse_numeric_blocks(path)
+
+    def _interpolate_cf_at_target(self, wall_df: pd.DataFrame) -> float | None:
+        """Interpolate skin friction coefficient `Cf` at `self.cf_target_x`."""
+        if wall_df.empty or not {"x", "Cf"}.issubset(wall_df.columns):
+            return None
+
+        clean = wall_df[["x", "Cf"]].dropna().sort_values("x", kind="mergesort")
+        if len(clean) < 2:
+            return None
+
+        x_vals = clean["x"].to_numpy(dtype=float)
+        cf_vals = clean["Cf"].to_numpy(dtype=float)
+
+        unique_x, unique_idx = np.unique(x_vals, return_index=True)
+        if len(unique_x) < 2:
+            return None
+        unique_cf = cf_vals[unique_idx]
+
+        if not (unique_x[0] <= self.cf_target_x <= unique_x[-1]):
+            logger.debug(
+                "Target x=%.5f outside wall x range [%.5f, %.5f]; skipping Cf interpolation.",
+                self.cf_target_x,
+                unique_x[0],
+                unique_x[-1],
+            )
+            return None
+
+        return float(np.interp(self.cf_target_x, unique_x, unique_cf))
+
+    def plot_study(
+        self,
+        results: dict[str, RunPostProcessData],
+        summary_df: pd.DataFrame,
+        output_dir: Path,
+    ) -> list[Path]:
+        """Generate study plots and return created file paths."""
+        out_dir = Path(output_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        generated: list[Path] = []
+
+        if summary_df is None or summary_df.empty:
+            logger.warning("Empty summary_df; skipping plots.")
+            return generated
+
+        p_cd = self._plot_cd_convergence(summary_df, out_dir)
+        if p_cd:
+            generated.append(p_cd)
+
+        p_cf_x097 = self._plot_cf_at_x_convergence(results, summary_df, out_dir)
+        if p_cf_x097:
+            generated.append(p_cf_x097)
+
+        p_cf_plate = self._plot_cf_along_plate(results, out_dir)
+        if p_cf_plate:
+            generated.append(p_cf_plate)
+
+        generated.extend(self._plot_profiles(results, out_dir))
+        return generated
+
+    def _plot_cd_convergence(
+        self,
+        summary_df: pd.DataFrame,
+        out_dir: Path,
+    ) -> Path | None:
+        """Plot total drag coefficient Cd vs h = 1/sqrt(N)."""
+        df = summary_df.dropna(subset=["h_norm", "Cd"]).sort_values("h_norm", ascending=False)
+        fig, ax = plt.subplots(figsize=(7.2, 4.8), dpi=150)
+        plotted = False
+
+        if not df.empty:
+            for base_case, grp in df.groupby("base_case", sort=False):
+                ax.plot(
+                    grp["h_norm"],
+                    grp["Cd"],
+                    marker="o",
+                    linewidth=1.8,
+                    label=f"OpenFOAM ({base_case})",
+                )
+                plotted = True
+
+        for zone_label, ndf in self._load_nasa("drag_convergence.dat"):
+            if ndf.shape[1] >= 2:
+                ax.plot(
+                    ndf.iloc[:, 0],
+                    ndf.iloc[:, 1],
+                    linestyle="--",
+                    marker="s",
+                    markersize=4,
+                    alpha=0.85,
+                    label=f"NASA: {zone_label}",
+                )
+                plotted = True
+
+        if not plotted:
+            plt.close(fig)
+            return None
+
+        ax.set_xlim(left=0.0)
+        ax.set_xlabel(r"$h = (1/N)^{1/2}$")
+        ax.set_ylabel(r"$C_D$")
+        ax.set_title(r"Drag Coefficient Convergence ($M=0.2$, $Re_L=5\times 10^6$)")
+        ax.grid(True, linestyle=":", alpha=0.6)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+
+        out_path = out_dir / "cd_convergence.png"
+        fig.savefig(out_path)
+        plt.close(fig)
+        logger.info("Saved plot: %s", out_path)
+        return out_path
+
+    def _plot_cf_at_x_convergence(
+        self,
+        results: dict[str, RunPostProcessData],
+        summary_df: pd.DataFrame,
+        out_dir: Path,
+    ) -> Path | None:
+        """Plot interpolated Cf at `self.cf_target_x` (default 0.97008) vs h = 1/sqrt(N)."""
+        summary_lookup = (
+            summary_df.set_index("run_name")
+            if "run_name" in summary_df.columns
+            else pd.DataFrame()
+        )
+        grouped_points: dict[str, list[tuple[float, float]]] = {}
+
+        for run_name, data in results.items():
+            cf_val = self._interpolate_cf_at_target(data.wall_df)
+            if cf_val is None:
+                continue
+
+            h_val = data.summary.get("h_norm")
+            base_case = str(data.summary.get("base_case") or "OpenFOAM")
+
+            if (
+                (h_val is None or pd.isna(h_val))
+                and not summary_lookup.empty
+                and run_name in summary_lookup.index
+            ):
+                row = summary_lookup.loc[run_name]
+                if isinstance(row, pd.DataFrame):
+                    row = row.iloc[0]
+                h_val = row.get("h_norm")
+                base_case = str(row.get("base_case") or base_case)
+
+            if h_val is None or pd.isna(h_val):
+                continue
+
+            grouped_points.setdefault(base_case, []).append((float(h_val), cf_val))
+
+        fig, ax = plt.subplots(figsize=(7.2, 4.8), dpi=150)
+        plotted = False
+
+        for base_case, pts in grouped_points.items():
+            pts_sorted = sorted(pts, key=lambda item: item[0], reverse=True)
+            hs = [p[0] for p in pts_sorted]
+            cfs = [p[1] for p in pts_sorted]
+            ax.plot(
+                hs,
+                cfs,
+                marker="o",
+                linewidth=1.8,
+                label=f"OpenFOAM ({base_case})",
+            )
+            plotted = True
+
+        for zone_label, ndf in self._load_nasa("cf_convergence.dat"):
+            if ndf.shape[1] >= 2:
+                ax.plot(
+                    ndf.iloc[:, 0],
+                    ndf.iloc[:, 1],
+                    linestyle="--",
+                    marker="^",
+                    markersize=4,
+                    alpha=0.85,
+                    label=f"NASA: {zone_label}",
+                )
+                plotted = True
+
+        if not plotted:
+            plt.close(fig)
+            return None
+
+        ax.set_xlim(left=0.0)
+        ax.set_xlabel(r"$h = (1/N)^{1/2}$")
+        ax.set_ylabel(rf"$C_f$ at $x = {self.cf_target_x:.5f}$")
+        ax.set_title(rf"Skin Friction Convergence at $x = {self.cf_target_x:.5f}$")
+        ax.grid(True, linestyle=":", alpha=0.6)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+
+        out_path = out_dir / "cf_x097_convergence.png"
+        fig.savefig(out_path)
+        plt.close(fig)
+        logger.info("Saved plot: %s", out_path)
+        return out_path
+
+    def _plot_cf_along_plate(
+        self,
+        results: dict[str, RunPostProcessData],
+        out_dir: Path,
+    ) -> Path | None:
+        """Plot Cf along plate x in [0, 2] with optional NASA `cf_plate.dat`."""
+        fig, ax = plt.subplots(figsize=(7.4, 4.8), dpi=150)
+        plotted = False
+
+        for run_name, data in results.items():
+            wdf = data.wall_df
+            if wdf.empty or "x" not in wdf.columns or "Cf" not in wdf.columns:
+                continue
+            plate_df = wdf[(wdf["x"] >= 0.0) & (wdf["x"] <= 2.0)]
+            if plate_df.empty:
+                continue
+            label = str(data.summary.get("label") or run_name)
+            ax.plot(plate_df["x"], plate_df["Cf"], linewidth=1.6, label=label)
+            plotted = True
+
+        for zone_label, ndf in self._load_nasa("cf_plate.dat"):
+            if ndf.shape[1] >= 2:
+                ax.plot(
+                    ndf.iloc[:, 0],
+                    ndf.iloc[:, 1],
+                    linestyle="--",
+                    alpha=0.85,
+                    label=f"NASA: {zone_label}",
+                )
+                plotted = True
+
+        if not plotted:
+            plt.close(fig)
+            return None
+
+        ax.set_xlim(0.0, 2.0)
+        ax.set_ylim(0.002, 0.006)
+        ax.set_xlabel(r"$x$")
+        ax.set_ylabel(r"$C_f$")
+        ax.set_title(r"Surface Skin Friction Coefficient Along Plate")
+        ax.grid(True, linestyle=":", alpha=0.6)
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+
+        out_path = out_dir / "cf_plate.png"
+        fig.savefig(out_path)
+        plt.close(fig)
+        logger.info("Saved plot: %s", out_path)
+        return out_path
+
+    def _plot_profiles(
+        self,
+        results: dict[str, RunPostProcessData],
+        out_dir: Path,
+    ) -> list[Path]:
+        """Plot u / U_inf vs z and mu_t / mu_ref vs z at sampled stations."""
+        saved: list[Path] = []
+        stations: set[str] = set()
+        for data in results.values():
+            if not data.profiles_df.empty and "station" in data.profiles_df.columns:
+                stations.update(data.profiles_df["station"].dropna().astype(str).unique())
+
+        for station in sorted(stations):
+            fig_u, ax_u = plt.subplots(figsize=(7.0, 4.8), dpi=150)
+            has_u = False
+
+            for run_name, data in results.items():
+                pdf = data.profiles_df
+                if pdf.empty:
+                    continue
+                sub = pdf[pdf["station"] == station]
+                if sub.empty or "coord" not in sub.columns or "U_x" not in sub.columns:
+                    continue
+                label = str(data.summary.get("label") or run_name)
+                ax_u.plot(sub["U_x"] / self.u_inf, sub["coord"], linewidth=1.6, label=label)
+                has_u = True
+
+            if has_u:
+                ax_u.set_xlabel(r"$u / U_{\infty}$")
+                ax_u.set_ylabel(r"$z$")
+                ax_u.set_title(f"Velocity Profile ({station})")
+                ax_u.grid(True, linestyle=":", alpha=0.6)
+                ax_u.legend(fontsize=8)
+                fig_u.tight_layout()
+                u_path = out_dir / f"velocity_{station}.png"
+                fig_u.savefig(u_path)
+                saved.append(u_path)
+                logger.info("Saved plot: %s", u_path)
+            plt.close(fig_u)
+
+            fig_m, ax_m = plt.subplots(figsize=(7.0, 4.8), dpi=150)
+            has_m = False
+
+            for run_name, data in results.items():
+                pdf = data.profiles_df
+                if pdf.empty:
+                    continue
+                sub = pdf[pdf["station"] == station]
+                if sub.empty or "coord" not in sub.columns:
+                    continue
+                if "nut" in sub.columns:
+                    mut_ratio = (self.rho_inf * sub["nut"]) / self.mu_ref
+                elif "nuTilda" in sub.columns:
+                    mut_ratio = (self.rho_inf * sub["nuTilda"]) / self.mu_ref
+                else:
+                    continue
+                label = str(data.summary.get("label") or run_name)
+                ax_m.plot(mut_ratio, sub["coord"], linewidth=1.6, label=label)
+                has_m = True
+
+            if station == "x097":
+                for zone_label, ndf in self._load_nasa("mut_0.97.dat"):
+                    if ndf.shape[1] >= 2:
+                        ax_m.plot(
+                            ndf.iloc[:, 1],
+                            ndf.iloc[:, 0],
+                            linestyle="--",
+                            alpha=0.85,
+                            label=f"NASA: {zone_label}",
+                        )
+                        has_m = True
+
+            if has_m:
+                ax_m.set_xlabel(r"$\mu_t / \mu_{\mathrm{ref}}$")
+                ax_m.set_ylabel(r"$z$")
+                ax_m.set_title(f"Eddy Viscosity Profile ({station})")
+                ax_m.grid(True, linestyle=":", alpha=0.6)
+                ax_m.legend(fontsize=8)
+                fig_m.tight_layout()
+                m_path = out_dir / f"eddy_viscosity_{station}.png"
+                fig_m.savefig(m_path)
+                saved.append(m_path)
+                logger.info("Saved plot: %s", m_path)
+            plt.close(fig_m)
+
+        return saved
