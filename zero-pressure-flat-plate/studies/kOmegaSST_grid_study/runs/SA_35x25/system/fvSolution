@@ -19,7 +19,7 @@ solvers
     p
     {
         solver          GAMG;
-        smoother        GaussSeidel;
+        smoother        DICGaussSeidel;
         tolerance       1e-7;
         relTol          0.01;
     }
@@ -61,10 +61,10 @@ relaxationFactors
     }
     equations
     {
-        U               0.7;
-        h               0.7;
-        k         	0.7;
-        omega         	0.7;
+        U               0.5;
+        h               0.3;
+        k         	0.3;
+        omega         	0.3;
     }
 }
 

@@ -6,6 +6,6 @@
   "enabled": true,
   "label": "kOmegaSST (69x49)",
   "solver": "rhoSimpleFoam",
-  "elapsed_seconds": 25.86,
-  "completed_at_utc": "2026-12-08T14:50:26.033562+00:00"
+  "elapsed_seconds": 52.88,
+  "completed_at_utc": "2026-12-08T19:40:35.801859+00:00"
 }

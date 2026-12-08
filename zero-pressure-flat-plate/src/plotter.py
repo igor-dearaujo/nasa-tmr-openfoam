@@ -77,6 +77,77 @@ def _parse_numeric_blocks(dat_path: Path) -> list[tuple[str, pd.DataFrame]]:
     _flush()
     return blocks
 
+def _load_force_coeffs_history(case_dir: Path) -> pd.DataFrame:
+    """Load iteration history from any forceCoeffs `.dat` inside `case_dir/postProcessing`."""
+    post_dir = Path(case_dir) / "postProcessing"
+    if not post_dir.is_dir():
+        return pd.DataFrame()
+
+    # Localiza o primeiro functionObject que contenha coefficient.dat ou forceCoeffs.dat
+    func_dir: Path | None = None
+    for candidate in sorted(post_dir.iterdir()):
+        if not candidate.is_dir():
+            continue
+        if any(candidate.glob("*/coefficient.dat")) or any(candidate.glob("*/forceCoeffs.dat")):
+            func_dir = candidate
+            break
+
+    if func_dir is None:
+        return pd.DataFrame()
+
+    # Ordena subpastas numéricas de tempo (lida com restarts automaticamente)
+    time_dirs: list[tuple[float, Path]] = []
+    for sub in func_dir.iterdir():
+        if sub.is_dir():
+            try:
+                time_dirs.append((float(sub.name), sub))
+            except ValueError:
+                continue
+    time_dirs.sort(key=lambda item: item[0])
+
+    frames: list[pd.DataFrame] = []
+    for _, tdir in time_dirs:
+        dat_file = next(
+            (
+                tdir / fname
+                for fname in ("coefficient.dat", "forceCoeffs.dat")
+                if (tdir / fname).is_file()
+            ),
+            None,
+        )
+        if dat_file is None:
+            continue
+
+        columns: list[str] | None = None
+        rows: list[list[float]] = []
+        for raw_line in dat_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line.startswith("#"):
+                tokens = line.lstrip("#").split()
+                if tokens and tokens[0].lower() == "time":
+                    columns = tokens
+                continue
+            parts = line.split()
+            try:
+                rows.append([float(p) for p in parts])
+            except ValueError:
+                continue
+
+        if not rows:
+            continue
+        ncols = len(rows[0])
+        if not columns or len(columns) != ncols:
+            columns = ["Time"] + [f"col_{i}" for i in range(1, ncols)]
+        frames.append(pd.DataFrame(rows, columns=columns))
+
+    if not frames:
+        return pd.DataFrame()
+
+    df = pd.concat(frames, ignore_index=True)
+    return df.drop_duplicates(subset=["Time"], keep="last").sort_values("Time").reset_index(drop=True)
+
 
 class StudyPlotter:
     """Generate convergence, wall, and boundary-layer plots for 2DZP SA studies."""
@@ -496,5 +567,80 @@ class StudyPlotter:
                 saved.append(m_path)
                 logger.info("Saved plot: %s", m_path)
             plt.close(fig_m)
+
+        return saved
+
+    def plot_run_qoi_history(
+        self,
+        case_dir: Path,
+        qois: tuple[str, ...] = ("Cd",),
+        tol_line: float | None = 1e-6,
+    ) -> list[Path]:
+        """Generate per-run QoI evolution plots directly inside `case_dir`."""
+        case_dir = Path(case_dir)
+        hdf = _load_force_coeffs_history(case_dir)
+        if hdf.empty or "Time" not in hdf.columns:
+            logger.debug("No forceCoeffs history found in %s", case_dir)
+            return []
+
+        saved: list[Path] = []
+        for col in qois:
+            if col not in hdf.columns:
+                logger.debug("Column '%s' not found in %s history.", col, case_dir.name)
+                continue
+
+            sub = hdf[["Time", col]].dropna().sort_values("Time")
+            if len(sub) < 2:
+                continue
+
+            t = sub["Time"].to_numpy(dtype=float)
+            val = sub[col].to_numpy(dtype=float)
+            delta = np.abs(np.diff(val))
+            delta = np.where(delta > 0.0, delta, np.nan)
+
+            fig, (ax_val, ax_res) = plt.subplots(
+                2,
+                1,
+                figsize=(7.4, 6.0),
+                dpi=150,
+                sharex=True,
+                gridspec_kw={"height_ratios": [1.2, 1.0]},
+            )
+
+            ax_val.plot(t, val, linewidth=1.5, color="tab:blue", label=f"{col} (final = {val[-1]:.6g})")
+            # Ajusta ylim pelos últimos 80% das iterações para evitar que picos iniciais esmaguem o gráfico
+            if len(val) >= 20:
+                tail = val[int(0.2 * len(val)) :]
+                vmin, vmax = float(np.nanmin(tail)), float(np.nanmax(tail))
+                span = vmax - vmin
+                pad = 0.15 * span if span > 0 else max(abs(vmax) * 0.05, 1e-6)
+                ax_val.set_ylim(vmin - pad, vmax + pad)
+
+            ax_val.set_ylabel(col)
+            ax_val.set_title(f"{case_dir.name} — {col} Convergence History")
+            ax_val.grid(True, linestyle=":", alpha=0.6)
+            ax_val.legend(fontsize=8)
+
+            ax_res.semilogy(t[1:], delta, linewidth=1.2, color="tab:orange", label=rf"$|\Delta {col}|$")
+            if tol_line is not None:
+                ax_res.axhline(
+                    tol_line,
+                    color="black",
+                    linestyle=":",
+                    linewidth=1.0,
+                    label=f"tol = {tol_line:.0e}",
+                )
+
+            ax_res.set_xlabel("Iteration")
+            ax_res.set_ylabel(rf"$|\Delta {col}|$")
+            ax_res.grid(True, which="both", linestyle=":", alpha=0.5)
+            ax_res.legend(fontsize=8)
+
+            fig.tight_layout()
+            out_path = case_dir / f"{col.lower()}_history.png"
+            fig.savefig(out_path)
+            plt.close(fig)
+            logger.info("Saved run QoI plot: %s", out_path)
+            saved.append(out_path)
 
         return saved

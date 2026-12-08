@@ -60,6 +60,11 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Skip solver and postProcess execution; only post-process existing runs and plot.",
     )
     parser.add_argument(
+        "--no-live-plots",
+        action="store_true",
+        help="Run pyFoamPlotRunner without opening live plot windows (still saves hardcopy PNGs).",
+    )
+    parser.add_argument(
         "--run",
         dest="run_filter",
         nargs="+",
@@ -130,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
             base_cases_dir=args.base_cases_dir,
             mesh_manager=mesh_manager,
             use_pyfoam=not args.no_pyfoam,
+            show_live_plots=not args.no_live_plots,
             clean_processors=args.clean_processors,
         )
 
@@ -163,6 +169,11 @@ def main(argv: list[str] | None = None) -> int:
         summary_df=summary_df,
         output_dir=study_dir / "plots",
     )
+
+    for cfg in selected:
+        case_dir = runs_dir / cfg.run_name
+        if case_dir.is_dir():
+            plotter.plot_run_qoi_history(case_dir, qois=("Cd",))
 
     return 0
 

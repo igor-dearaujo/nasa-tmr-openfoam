@@ -1,0 +1,11 @@
+{
+  "run_name": "SA_35x25",
+  "mesh": "flatplate_clust2_4levelsdown_35x25.p3dfmt",
+  "base_case": "kOmegaSST_ico",
+  "n_procs": 1,
+  "enabled": true,
+  "label": "kOmegaSST_ico (35x25)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 2.86,
+  "completed_at_utc": "2026-12-08T23:01:59.983563+00:00"
+}

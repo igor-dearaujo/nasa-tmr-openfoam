@@ -5,7 +5,6 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import re
 import shutil
 import time
 from dataclasses import asdict, dataclass
@@ -21,6 +20,14 @@ from .of_runner import run_of_command
 logger = logging.getLogger(__name__)
 
 METADATA_FILENAME = "run_metadata.json"
+
+# Confirme se estes nomes batem com os dicionários em `baseCases/<caso>/system/`
+DEFAULT_POST_PROCESS_FUNCS: tuple[str, ...] = (
+    "wallShearStress",
+    "forces",
+    "sampleWall",
+    "sampleDict",
+)
 
 
 def _parse_bool(value: str | None, default: bool = True) -> bool:
@@ -150,15 +157,17 @@ class CaseWorkflow:
         self,
         base_cases_dir: Path,
         mesh_manager: MeshManager,
-        post_process_funcs: Sequence[str] = ("sampleDict", "sampleWall"),
         use_pyfoam: bool = True,
+        show_live_plots: bool = True,
         clean_processors: bool = False,
+        post_process_funcs: Sequence[str] = DEFAULT_POST_PROCESS_FUNCS,
     ) -> None:
-        self.base_cases_dir = Path(base_cases_dir).resolve()
+        self.base_cases_dir = Path(base_cases_dir)
         self.mesh_manager = mesh_manager
-        self.post_process_funcs = tuple(post_process_funcs)
         self.use_pyfoam = use_pyfoam
+        self.show_live_plots = show_live_plots
         self.clean_processors = clean_processors
+        self.post_process_funcs = tuple(post_process_funcs)
 
     @staticmethod
     def is_completed(case_dir: Path) -> bool:
@@ -249,6 +258,24 @@ class CaseWorkflow:
         )
         logger.info("Cloned base case '%s' -> %s", config.base_case, case_dir)
 
+    def _build_pyfoam_cmd(self, solver: str, n_procs: int) -> list[str]:
+        """Build pyFoamPlotRunner command with optional headless plotting."""
+        cmd: list[str] = []
+        if not self.show_live_plots:
+            cmd.extend(["env", "MPLBACKEND=Agg"])
+
+        cmd.append("pyFoamPlotRunner.py")
+
+        if not self.show_live_plots:
+            cmd.append("--implementation=matplotlib")
+
+        cmd.append("--hardcopy")
+        if n_procs > 1:
+            cmd.append(f"--proc={n_procs}")
+
+        cmd.append(solver)
+        return cmd
+
     def _run_solver(self, case_dir: Path, solver: str, n_procs: int) -> None:
         """Execute the solver in serial or parallel (with decompose/reconstruct)."""
         if n_procs > 1:
@@ -256,12 +283,7 @@ class CaseWorkflow:
             run_of_command(["decomposePar"], cwd=case_dir, log_name="decomposePar")
 
             if self.use_pyfoam:
-                cmd = [
-                    "pyFoamPlotRunner.py",
-                    "--hardcopy",
-                    f"--proc={n_procs}",
-                    solver,
-                ]
+                cmd = self._build_pyfoam_cmd(solver, n_procs=n_procs)
             else:
                 cmd = ["mpirun", "-np", str(n_procs), solver, "-parallel"]
 
@@ -279,7 +301,7 @@ class CaseWorkflow:
                 logger.info("Cleaned processor* directories in %s", case_dir)
         else:
             if self.use_pyfoam:
-                cmd = ["pyFoamPlotRunner.py", "--hardcopy", solver]
+                cmd = self._build_pyfoam_cmd(solver, n_procs=1)
             else:
                 cmd = [solver]
             run_of_command(cmd, cwd=case_dir, log_name=solver)
