@@ -1,0 +1,11 @@
+{
+  "run_name": "SA_137x97",
+  "mesh": "flatplate_clust2_2levelsdown_137x97.p3dfmt",
+  "base_case": "SA",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA (137x97)",
+  "solver": "rhoSimpleFoam",
+  "elapsed_seconds": 159.69,
+  "completed_at_utc": "2026-12-08T15:26:59.445856+00:00"
+}

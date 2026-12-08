@@ -1,0 +1,11 @@
+{
+  "run_name": "SA_69x49",
+  "mesh": "flatplate_clust2_3levelsdown_69x49.p3dfmt",
+  "base_case": "kOmegaSST",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "kOmegaSST (69x49)",
+  "solver": "rhoSimpleFoam",
+  "elapsed_seconds": 25.86,
+  "completed_at_utc": "2026-12-08T14:50:26.033562+00:00"
+}

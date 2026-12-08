@@ -1,0 +1,71 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        DICGaussSeidel;
+        tolerance       1e-7;
+        relTol          0.01;
+    }
+
+    "(U|e|k|omega)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-8;
+        relTol          0.01;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    consistent               yes; // Acelera convergência (SIMPLEC) em malhas boas
+
+    // Cinto de segurança para densidade compressível nas primeiras iterações
+    pMin                     50000;
+    pMax                     200000;
+
+    residualControl
+    {
+        p               1e-6;
+        U               1e-6;
+        h               1e-6;
+        k               1e-6;
+        omega               1e-6;
+    }
+}
+
+relaxationFactors
+{
+    fields
+    {
+        p               0.3;
+        rho             0.5;
+    }
+    equations
+    {
+        U               0.5;
+        h               0.3;
+        k         	0.3;
+        omega         	0.3;
+    }
+}
+
+// ************************************************************************* //

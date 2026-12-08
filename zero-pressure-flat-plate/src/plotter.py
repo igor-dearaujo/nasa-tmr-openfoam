@@ -55,7 +55,7 @@ def _parse_numeric_blocks(dat_path: Path) -> list[tuple[str, pd.DataFrame]]:
 
         if low.startswith("zone"):
             _flush()
-            m = re.search(r'title\s*=\s*"([^"]+)"', line, re.IGNORECASE)
+            m = re.search(r'(?:title|t)\s*=\s*"([^"]+)"', line, re.IGNORECASE)
             if m:
                 zone_title = m.group(1).strip()
             else:
@@ -67,7 +67,7 @@ def _parse_numeric_blocks(dat_path: Path) -> list[tuple[str, pd.DataFrame]]:
         if line.startswith("#") or re.match(r"^[A-Za-z_]", line):
             continue
 
-        tokens = re.findall(r"[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?", line)
+        tokens = re.findall(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?", line)
         if len(tokens) >= 2:
             try:
                 rows.append([float(t) for t in tokens])
@@ -105,6 +105,62 @@ class StudyPlotter:
             logger.debug("NASA reference file not present: %s", path)
             return []
         return _parse_numeric_blocks(path)
+
+    @staticmethod
+    def _resolve_nasa_convergence_cols(ndf: pd.DataFrame) -> tuple[int, int]:
+        """Return (h_col_idx, y_col_idx) for NASA convergence `.dat` tables."""
+        ncols = ndf.shape[1]
+        if ncols == 2:
+            return 0, 1
+
+        cols_lower = [str(c).lower() for c in ndf.columns]
+
+        h_idx: int | None = None
+        for idx, col in enumerate(cols_lower):
+            if "sqrt" in col or col in {"h", "h_norm"}:
+                h_idx = idx
+                break
+        if h_idx is None:
+            h_idx = 2 if ncols >= 4 else 0
+
+        y_idx = h_idx + 1 if h_idx + 1 < ncols else ncols - 1
+        return h_idx, y_idx
+
+    @classmethod
+    def _filter_nasa_grid_points(
+        cls,
+        ndf: pd.DataFrame,
+        target_hs: list[float],
+        rtol: float = 0.10,
+    ) -> tuple[pd.Series, pd.Series]:
+        """Filter NASA convergence points matching simulated `h = (1/N)^0.5` levels."""
+        if ndf.empty or ndf.shape[1] < 2 or not target_hs:
+            empty = pd.Series(dtype=float)
+            return empty, empty
+
+        h_col, y_col = cls._resolve_nasa_convergence_cols(ndf)
+        nasa_h = ndf.iloc[:, h_col].to_numpy(dtype=float)
+        if nasa_h.size == 0:
+            empty = pd.Series(dtype=float)
+            return empty, empty
+
+        selected_indices: set[int] = set()
+        for h_sim in target_hs:
+            if not np.isfinite(h_sim):
+                continue
+            diffs = np.abs(nasa_h - h_sim)
+            nearest_idx = int(np.argmin(diffs))
+            if diffs[nearest_idx] <= rtol * max(abs(h_sim), 1e-12):
+                selected_indices.add(nearest_idx)
+
+        if not selected_indices:
+            empty = pd.Series(dtype=float)
+            return empty, empty
+
+        filtered = ndf.iloc[sorted(selected_indices)].sort_values(
+            by=ndf.columns[h_col], ascending=False
+        )
+        return filtered.iloc[:, h_col], filtered.iloc[:, y_col]
 
     def _interpolate_cf_at_target(self, wall_df: pd.DataFrame) -> float | None:
         """Interpolate skin friction coefficient `Cf` at `self.cf_target_x`."""
@@ -173,8 +229,10 @@ class StudyPlotter:
         df = summary_df.dropna(subset=["h_norm", "Cd"]).sort_values("h_norm", ascending=False)
         fig, ax = plt.subplots(figsize=(7.2, 4.8), dpi=150)
         plotted = False
+        target_hs: list[float] = []
 
         if not df.empty:
+            target_hs = df["h_norm"].astype(float).tolist()
             for base_case, grp in df.groupby("base_case", sort=False):
                 ax.plot(
                     grp["h_norm"],
@@ -186,10 +244,11 @@ class StudyPlotter:
                 plotted = True
 
         for zone_label, ndf in self._load_nasa("drag_convergence.dat"):
-            if ndf.shape[1] >= 2:
+            nasa_h, nasa_cd = self._filter_nasa_grid_points(ndf, target_hs)
+            if not nasa_h.empty:
                 ax.plot(
-                    ndf.iloc[:, 0],
-                    ndf.iloc[:, 1],
+                    nasa_h,
+                    nasa_cd,
                     linestyle="--",
                     marker="s",
                     markersize=4,
@@ -256,6 +315,7 @@ class StudyPlotter:
 
         fig, ax = plt.subplots(figsize=(7.2, 4.8), dpi=150)
         plotted = False
+        target_hs = [h for pts in grouped_points.values() for h, _ in pts]
 
         for base_case, pts in grouped_points.items():
             pts_sorted = sorted(pts, key=lambda item: item[0], reverse=True)
@@ -271,10 +331,11 @@ class StudyPlotter:
             plotted = True
 
         for zone_label, ndf in self._load_nasa("cf_convergence.dat"):
-            if ndf.shape[1] >= 2:
+            nasa_h, nasa_cf = self._filter_nasa_grid_points(ndf, target_hs)
+            if not nasa_h.empty:
                 ax.plot(
-                    ndf.iloc[:, 0],
-                    ndf.iloc[:, 1],
+                    nasa_h,
+                    nasa_cf,
                     linestyle="--",
                     marker="^",
                     markersize=4,

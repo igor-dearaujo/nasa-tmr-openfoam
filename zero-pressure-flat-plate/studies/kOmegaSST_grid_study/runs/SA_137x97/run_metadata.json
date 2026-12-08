@@ -1,0 +1,11 @@
+{
+  "run_name": "SA_137x97",
+  "mesh": "flatplate_clust2_2levelsdown_137x97.p3dfmt",
+  "base_case": "kOmegaSST",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "kOmegaSST (137x97)",
+  "solver": "rhoSimpleFoam",
+  "elapsed_seconds": 169.71,
+  "completed_at_utc": "2026-12-08T14:53:15.744341+00:00"
+}
