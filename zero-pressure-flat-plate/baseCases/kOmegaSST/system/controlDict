@@ -14,7 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     rhoSimpleFoam;
+application     simpleFoam;
 
 startFrom       startTime;
 
@@ -56,8 +56,8 @@ functions
         writeInterval   1;
 
         patches         (plate);
-        rho             rho;
-        rhoInf 		    1.176592;
+        rho		rhoInf;
+        rhoInf 		1.225;
         magUInf         69.4448;
         lRef            1.0;
         Aref            2.0;

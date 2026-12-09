@@ -14,11 +14,9 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-dimensions      [1 -1 -2 0 0 0 0];
+dimensions      [0 2 -2 0 0 0 0];
 
-internalField   uniform 101325;
-totalPressure	uniform 104190.471;
-gamma		1.4;
+internalField   uniform 0;
 
 boundaryField
 {
@@ -31,11 +29,7 @@ boundaryField
     
     inlet
     {
-        type            totalPressure;
-        p0              $totalPressure;
-        gamma           $gamma;
-        psi             thermo:psi;
-        value           $internalField;
+        type            zeroGradient;
     }
 
     outlet

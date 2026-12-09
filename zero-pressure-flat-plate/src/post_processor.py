@@ -33,6 +33,8 @@ DEFAULT_RHO_INF = 1.176592
 DEFAULT_U_INF = 69.4448
 DEFAULT_Q_INF = 0.5 * DEFAULT_RHO_INF * (DEFAULT_U_INF**2)
 
+KNOWN_VECTOR_FIELDS = {"U", "wallShearStress", "vorticity"}
+
 
 @dataclass
 class MeshMetrics:
@@ -143,17 +145,35 @@ def _infer_station_from_stem(stem: str) -> tuple[str, float | None]:
     return station_label, x_pos
 
 
+def _expand_field_columns(tokens: list[str]) -> list[str]:
+    """Expand OpenFOAM field names into column names (3 components for vector fields)."""
+    cols: list[str] = []
+    for tok in tokens:
+        if tok in KNOWN_VECTOR_FIELDS:
+            cols.extend([f"{tok}_x", f"{tok}_y", f"{tok}_z"])
+        else:
+            cols.append(tok)
+    return cols
+
 def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
     """Read a single OpenFOAM `raw` `.xy` sample file into a DataFrame."""
-    lines = [
-        line.strip()
-        for line in xy_path.read_text(encoding="utf-8", errors="replace").splitlines()
-        if line.strip() and not line.strip().startswith("#")
-    ]
-    if not lines:
+    header_tokens: list[str] | None = None
+    rows: list[list[float]] = []
+
+    for raw_line in xy_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("#"):
+            tokens = line.lstrip("#").split()
+            if tokens:
+                header_tokens = tokens
+            continue
+        rows.append([float(tok) for tok in line.split()])
+
+    if not rows:
         return pd.DataFrame()
 
-    rows = [[float(tok) for tok in line.split()] for line in lines]
     ncols = len(rows[0])
     if any(len(r) != ncols for r in rows):
         raise ValueError(f"Inconsistent column count in sample file: {xy_path}")
@@ -161,23 +181,41 @@ def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
     arr = np.asarray(rows, dtype=float)
     stem = xy_path.stem
 
-    # Determine station and field name from filename (e.g. profile_x097_U -> field="U")
     station_label, x_pos = _infer_station_from_stem(stem)
     field_match = re.search(r"(?:^|_)x\d+_(.+)$", stem)
     field_name = field_match.group(1) if field_match else stem
+    field_tokens = field_name.split("_")
+
+    col_names: list[str] | None = None
+
+    # 1. Tenta cabeçalho do próprio arquivo (exato ou expandindo vetores)
+    if header_tokens and header_tokens[0].lower() in {"x", "y", "z", "coord", "distance"}:
+        if len(header_tokens) == ncols:
+            col_names = header_tokens[1:]
+        else:
+            expanded = _expand_field_columns(header_tokens[1:])
+            if len(expanded) == ncols - 1:
+                col_names = expanded
+
+    # 2. Tenta os tokens do nome do arquivo (ex: nut_p_U -> nut, p, U_x, U_y, U_z)
+    if col_names is None:
+        expanded = _expand_field_columns(field_tokens)
+        if len(expanded) == ncols - 1:
+            col_names = expanded
+        elif ncols == 4 and len(field_tokens) == 1:
+            col_names = [f"{field_name}_x", f"{field_name}_y", f"{field_name}_z"]
+        else:
+            col_names = [f"{field_name}_{idx}" for idx in range(1, ncols)]
 
     df = pd.DataFrame({"coord": arr[:, 0]})
-    if ncols == 2:
-        df[field_name] = arr[:, 1]
-    elif ncols == 4:
-        # Vector field (x, y, z components)
-        df[f"{field_name}_x"] = arr[:, 1]
-        df[f"{field_name}_y"] = arr[:, 2]
-        df[f"{field_name}_z"] = arr[:, 3]
-        df[f"{field_name}_mag"] = np.linalg.norm(arr[:, 1:4], axis=1)
-    else:
-        for idx in range(1, ncols):
-            df[f"{field_name}_{idx}"] = arr[:, idx]
+    for idx, col in enumerate(col_names, start=1):
+        df[col] = arr[:, idx]
+
+    # Calcula magnitude para qualquer campo vetorial presente
+    for vec in KNOWN_VECTOR_FIELDS | ({field_name} if ncols == 4 and len(field_tokens) == 1 else set()):
+        comps = [f"{vec}_x", f"{vec}_y", f"{vec}_z"]
+        if all(c in df.columns for c in comps):
+            df[f"{vec}_mag"] = np.linalg.norm(df[comps].to_numpy(dtype=float), axis=1)
 
     df["station"] = station_label
     df["x_pos"] = x_pos

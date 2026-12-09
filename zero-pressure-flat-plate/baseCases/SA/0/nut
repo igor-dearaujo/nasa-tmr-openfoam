@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 2 -1 0 0 0 0];
 
-internalField   uniform 2.916668e-6;
+internalField   uniform 1.25e-7;
 
 boundaryField
 {
@@ -30,18 +30,19 @@ boundaryField
     inlet
     {
         type            calculated;
-        value 		$internalField;
+    	value           $internalField;
     }
 
     outlet
     {
-        type 		zeroGradient;
-    }	
+        type            calculated;
+    	value           $internalField;
+    }
     
     top
     {
         type            calculated;
-        value 		$internalField;
+        value           $internalField;
     }
     
     symmetry
@@ -51,10 +52,25 @@ boundaryField
 
     plate
     {
-        type            fixedValue;
-        value		uniform 0;
+        type            nutUSpaldingWallFunction;
+        value           $internalField;
 
     }
+
+
+//    freestream
+//    {
+//        type            calculated;
+//        value           uniform 0;
+//    }
+//
+//    wall
+//    {
+//        type            nutkWallFunction;
+//        value           uniform 0;
+//    }
+//
+//    #includeEtc "caseDicts/setConstraintTypes"
 }
 
 

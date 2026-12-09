@@ -18,11 +18,9 @@ FoamFile
 // referenceLenght = 1
 // ReL = 5000000
 
-omegaInlet      345;
-
 dimensions      [0 0 -1 0 0 0 0];
 
-internalField   uniform $omegaInlet;
+internalField   uniform 8675; //8675 = 125*69.4/1; //0.011;
 
 boundaryField
 {
@@ -60,6 +58,7 @@ boundaryField
     plate
     {
         type            omegaWallFunction;
+        blended		true;
         value           $internalField;
 
     }

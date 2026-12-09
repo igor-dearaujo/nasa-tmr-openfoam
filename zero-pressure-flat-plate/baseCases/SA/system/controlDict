@@ -14,7 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-application     rhoSimpleFoam;
+application     simpleFoam;
 
 startFrom       startTime;
 
@@ -22,15 +22,15 @@ startTime       0;
 
 stopAt          endTime;
 
-endTime         500;
+endTime         2500;
 
 deltaT          1;
 
 writeControl    timeStep;
 
-writeInterval   100;
+writeInterval   250;
 
-purgeWrite      0;
+purgeWrite      2;
 
 writeFormat     ascii;
 
@@ -53,11 +53,11 @@ functions
         type            forceCoeffs;
         libs            ("libforces.so");
         writeControl    timeStep;
-        writeInterval   10;
+        writeInterval   1;
 
         patches         (plate);
-        rho             rho;
-        rhoInf 		1.176592;
+        rho		rhoInf;
+        rhoInf 		1.225;
         magUInf         69.4448;
         lRef            1.0;
         Aref            2.0;
@@ -66,6 +66,26 @@ functions
         dragDir         (1 0 0);
         liftDir         (0 0 1);
         pitchAxis       (0 1 0);
+    }
+
+    sstopOnCd
+    {
+        type            runTimeControl;
+        libs            (utilityFunctionObjects);
+        timeStart       300;
+
+        conditions
+        {
+            cdConverged
+            {
+                type            average;
+                functionObject  forceCoeffs1;
+                fields          (Cd);
+                tolerance       1e-7;
+                window          100;
+                windowType      exact;
+            }
+        }
     }
 
     yPlus1

@@ -16,7 +16,7 @@ FoamFile
 
 dimensions      [0 1 -1 0 0 0 0];
 
-internalField   uniform (69.4448 0 0);
+internalField   uniform (69.4 0 0);
 
 boundaryField
 {
@@ -29,7 +29,7 @@ boundaryField
     
     inlet
     {
-        type            pressureInletOutletVelocity;
+        type            fixedValue;
         value           $internalField;
     }
 

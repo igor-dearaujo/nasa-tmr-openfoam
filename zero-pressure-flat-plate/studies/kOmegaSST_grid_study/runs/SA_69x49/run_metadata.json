@@ -5,7 +5,7 @@
   "n_procs": 4,
   "enabled": true,
   "label": "kOmegaSST (69x49)",
-  "solver": "rhoSimpleFoam",
-  "elapsed_seconds": 52.88,
-  "completed_at_utc": "2026-12-08T19:40:35.801859+00:00"
+  "solver": "simpleFoam",
+  "elapsed_seconds": 12.94,
+  "completed_at_utc": "2026-12-09T17:32:05.949540+00:00"
 }

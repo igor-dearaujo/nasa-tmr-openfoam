@@ -18,11 +18,9 @@ FoamFile
 // referenceLenght = 1
 // ReL = 5000000
 
-kInlet          0.0001;
-
 dimensions      [0 2 -2 0 0 0 0];
 
-internalField   uniform $kInlet;
+internalField   uniform 1.08e-3; //1.08e-3 = 1.125 * (69.4)² / 5e6
 
 boundaryField
 {
@@ -36,7 +34,7 @@ boundaryField
     inlet
     {
         type            fixedValue;
-        value   	uniform $kInlet;
+        value   	$internalField;
     }
 
     outlet

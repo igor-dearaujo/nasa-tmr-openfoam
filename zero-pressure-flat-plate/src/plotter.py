@@ -197,6 +197,27 @@ class StudyPlotter:
         y_idx = h_idx + 1 if h_idx + 1 < ncols else ncols - 1
         return h_idx, y_idx
 
+    @staticmethod
+    def _resolve_nasa_profile_cols(ndf: pd.DataFrame) -> tuple[int, int]:
+        """Return (val_col_idx, y_col_idx) for NASA boundary-layer profile `.dat` tables."""
+        ncols = ndf.shape[1]
+        if ncols == 2:
+            return 1, 0
+
+        cols_lower = [str(c).lower() for c in ndf.columns]
+        y_idx = next((i for i, c in enumerate(cols_lower) if c in {"y", "z"}), None)
+        val_idx = next(
+            (i for i, c in enumerate(cols_lower) if "mut" in c or "nu" in c),
+            None,
+        )
+
+        if y_idx is None:
+            y_idx = 1 if ncols >= 3 else 0
+        if val_idx is None or val_idx == y_idx:
+            val_idx = ncols - 1
+
+        return val_idx, y_idx
+
     @classmethod
     def _filter_nasa_grid_points(
         cls,
@@ -546,9 +567,10 @@ class StudyPlotter:
             if station == "x097":
                 for zone_label, ndf in self._load_nasa("mut_0.97.dat"):
                     if ndf.shape[1] >= 2:
+                        val_col, y_col = self._resolve_nasa_profile_cols(ndf)
                         ax_m.plot(
-                            ndf.iloc[:, 1],
-                            ndf.iloc[:, 0],
+                            ndf.iloc[:, val_col],
+                            ndf.iloc[:, y_col],
                             linestyle="--",
                             alpha=0.85,
                             label=f"NASA: {zone_label}",
@@ -556,6 +578,8 @@ class StudyPlotter:
                         has_m = True
 
             if has_m:
+                if station == "x097":
+                    ax_m.set_ylim(0.0, 0.025)
                 ax_m.set_xlabel(r"$\mu_t / \mu_{\mathrm{ref}}$")
                 ax_m.set_ylabel(r"$z$")
                 ax_m.set_title(f"Eddy Viscosity Profile ({station})")
@@ -566,7 +590,6 @@ class StudyPlotter:
                 fig_m.savefig(m_path)
                 saved.append(m_path)
                 logger.info("Saved plot: %s", m_path)
-            plt.close(fig_m)
 
         return saved
 

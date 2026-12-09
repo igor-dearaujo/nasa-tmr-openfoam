@@ -5,7 +5,7 @@
   "n_procs": 4,
   "enabled": true,
   "label": "SA (137x97)",
-  "solver": "rhoSimpleFoam",
-  "elapsed_seconds": 159.69,
-  "completed_at_utc": "2026-12-08T15:26:59.445856+00:00"
+  "solver": "simpleFoam",
+  "elapsed_seconds": 22.69,
+  "completed_at_utc": "2026-12-09T17:05:20.296636+00:00"
 }

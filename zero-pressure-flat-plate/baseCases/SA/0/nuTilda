@@ -16,36 +16,29 @@ FoamFile
 
 dimensions      [0 2 -1 0 0 0 0];
 
-internalField   uniform 4.166685e-5;
+internalField   uniform 6.93e-5; // 3*nu_inf
 
 boundaryField
 {
-
-    defaultFaces
-    {
-        type		empty;
-    }
-    
-    
     inlet
     {
         type            fixedValue;
-        value		$internalField;
+        value           $internalField;
     }
 
     outlet
     {
-        type 		inletOutlet; 
-        inletValue 	$internalField; 
-        value 		$internalField;
+        type            inletOutlet;
+        inletValue      $internalField;
+        value           $internalField;
     }
-    
+
     top
     {
         type            freestream;
-        freestreamValue $internalField;
+	freestreamValue           $internalField;
     }
-    
+
     symmetry
     {
         type            symmetryPlane;
@@ -54,8 +47,12 @@ boundaryField
     plate
     {
         type            fixedValue;
-        value		uniform 0;
+        value           uniform 0;
+    }
 
+    defaultFaces
+    {
+        type            empty;
     }
 }
 
