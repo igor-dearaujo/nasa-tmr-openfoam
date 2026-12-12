@@ -1,0 +1,5 @@
+run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
+SST_L2,kOmegaSST,2,0.3,,4,true,SST L2 (69x49)
+SST_L3,kOmegaSST,3,0.3,SST_L2,4,true,SST L3 (137x97)
+SST_L4,kOmegaSST,4,0.3,SST_L3,4,true,SST L4 (273x193)
+SST_L5,kOmegaSST,5,0.3,SST_L4,4,true,SST L5 (545x385)

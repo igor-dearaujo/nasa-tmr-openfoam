@@ -1,2 +1,0 @@
-Fri Dec 11 11:11:01 2026 by igor_linux in IgordeAraujo :Application: pyFoamPlotRunner.py --hardcopy simpleFoam  | with cwd /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/SA_grid_study/runs/SA_35x25  |  Starting 
-Fri Dec 11 11:11:36 2026 by igor_linux in IgordeAraujo :Application: pyFoamPlotRunner.py --hardcopy simpleFoam  | with cwd /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/SA_grid_study/runs/SA_35x25  |  Ending 

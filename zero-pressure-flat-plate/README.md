@@ -1,158 +1,171 @@
-# VERIF/2DZP: 2D Zero Pressure Gradient Flat Plate Verification Case (OpenFOAM)
+# VERIF/2DZP: 2D Zero Pressure Gradient Flat Plate (OpenFOAM)
 
-## 1. Objective: Verification vs. Validation
+This repository implements and automates the **NASA Langley Turbulence Modeling Resource (TMR) 2D Zero Pressure Gradient Flat Plate Verification Case (`VERIF/2DZP`)** in OpenFOAM (v2412).
 
-This directory documents the **NASA Langley Turbulence Modeling Resource (TMR) 2D Zero Pressure Gradient Flat Plate Verification Case (`VERIF/2DZP`)**, originally used as a verification test case for the **Drag Prediction Workshop 5 (DPW-5)**.
-
-Following NASA TMR definitions, this study focuses primarily on **verification** rather than validation:
-- **Verification** establishes that a turbulence model has been implemented correctly according to its governing equations and boundary conditions. By solving the same case across a nested family of grids, different CFD codes should converge toward the same asymptotic solution as the mesh is refined.
-- **Validation** evaluates the physical accuracy of a model against experimental data (covered separately by the `2DZP` validation benchmark). Here, experimental data is not the primary target, though **Law-of-the-Wall theory** is used as a physical reference.
-
-Because the geometry has zero curvature, zero streamwise pressure gradient, and no flow separation, it isolates near-wall discretization, turbulence boundary conditions, and solver numerics before moving to more complex lifting geometries (e.g., NACA 0012).
+The focus is **code and model verification**—checking that turbulence models (`Spalart-Allmaras`, `kOmegaSST`, etc.) converge toward NASA TMR reference solutions (CFL3D / FUN3D) as the mesh is refined, using **Law-of-the-Wall theory** as a physical check.
 
 ---
 
-## 2. Flow Conditions & Computational Setup
+## 1. Flow Conditions & Domain
 
-### 2.1 Reference Flow Parameters
 | Parameter | Value | Notes |
 | :--- | :--- | :--- |
-| Freestream Mach Number ($M_\infty$) | $0.2$ | Low subsonic, **compressible** verification benchmark |
-| Unit Reynolds Number ($Re_L$) | $5.0 \times 10^6$ | Based on grid unit length $L = 1$ |
-| Body / Plate Reference Length | $2.0$ units | Solid wall spans $0 \le x \le 2.0$ |
-| Reynolds Number at $x = 1.0$ | $5.0 \times 10^6$ | Mid-plate reference scale |
-| Reynolds Number at $x = 2.0$ | $1.0 \times 10^7$ | Downstream end of the plate |
-| Reference Temperature ($T_{\text{ref}}$) | $540^\circ\text{R}$ ($\approx 300\text{ K}$) | Used in compressible reference solutions |
-| Key Profile Extraction Station | $x = 0.97$ | Near middle of the plate |
+| Freestream Mach Number ($M_\infty$) | $0.2$ | Low subsonic ($U_\infty \approx 69.44\text{ m/s}$) |
+| Unit Reynolds Number ($Re_L$) | $5.0 \times 10^6$ | Based on unit length $L = 1$ |
+| Flat Plate Length | $2.0$ units | Solid wall spans $0 \le x \le 2.0$ ($Re_{x=2} = 10^7$) |
+| Reference Temperature ($T_{\text{ref}}$) | $300\text{ K}$ ($540^\circ\text{R}$) | Used in compressible references |
+| Profile Extraction Station | $x = 0.97$ | Near mid-plate |
 
-> **Compressible vs. Incompressible Note:** Although $M = 0.2$ is low enough that the flow is nearly incompressible, `VERIF/2DZP` is formally a **compressible flow verification case**. Running an incompressible OpenFOAM solver (such as `simpleFoam`) will yield results that are close to—but not identical to—the compressible reference codes (CFL3D / FUN3D) as the grid is refined.
-
-### 2.2 Computational Domain & Boundary Conditions
-The 2D domain spans $x \in [-0.333330,\; 2.0]$ in the streamwise direction and $y \in [0,\; 1.0]$ in the wall-normal direction. The maximum boundary layer thickness is approximately $0.03\,L$, making the upper boundary at $y = 1.0$ far enough to avoid confinement effects (NASA tests moving the top extent down to $y = 0.48\,L$ changed integrated $C_D$ and $C_f$ at $x = 0.97$ by less than $0.2\%$).
+> **Solver Note:** Because $M_\infty = 0.2$ is nearly incompressible, the framework supports both `simpleFoam` and `rhoSimpleFoam`—the active solver is automatically read from each base case's `system/controlDict`.
 
 <p align="center">
-  <img src="resources/images/plateBCpic.jpg" alt="Flat Plate Boundary Conditions" width="700">
+  <img src="resources/images/plateBCpic.jpg" alt="Flat Plate Boundary Conditions" width="680">
 </p>
 
-| Boundary | Location | NASA TMR Compressible Specification | OpenFOAM Incompressible Equivalent (Reference) |
-| :--- | :--- | :--- | :--- |
-| **Inflow (Left)** | $x = -0.333330$ | $P_t / P_{\text{ref}} = 1.02828$, $T_t / T_{\text{ref}} = 1.008$ (1 quantity from interior), or Farfield Riemann BC | `fixedValue` for $U$ & turbulence fields; `zeroGradient` for $p$ |
-| **Upstream Bottom** | $-0.333330 \le x < 0,\; y = 0$ | `symmetry` | `symmetryPlane` (or `slip`) |
-| **Flat Plate** | $0 \le x \le 2.0,\; y = 0$ | `adiabatic solid wall` (no-slip) | `noSlip` for $U$; low-$Re$ wall BCs for turbulence fields |
-| **Outflow (Right)** | $x = 2.0$ | $P / P_{\text{ref}} = 1.0$, other quantities from interior | `zeroGradient` for $U$ & turbulence; `fixedValue` ($p = 0$) |
-| **Top Farfield** | $y = 1.0$ | $P / P_{\text{ref}} = 1.0$, other quantities from interior (or Farfield Riemann BC) | `zeroGradient` / `inletOutlet` for $U$; `fixedValue` ($p = 0$) |
-| **Front / Back** | Spanwise planes | 2D / 1 spanwise cell ($\Delta z = 1$) | `empty` |
-
-*(Note: Minor variations of inflow, top, and outflow BCs can also work and yield equivalent zero-pressure-gradient behavior.)*
+| Boundary | Location | OpenFOAM Setup |
+| :--- | :--- | :--- |
+| **`inlet`** | $x = -0.3333$ | `fixedValue` for $U$ & turbulence fields; `zeroGradient` for $p$ |
+| **`symmetry`** | $-0.3333 \le x < 0$ (bottom) | `symmetryPlane` |
+| **`plate`** | $0 \le x \le 2.0$ (bottom) | `noSlip` for $U$; low-$Re$ wall BCs for turbulence fields |
+| **`outlet`** | $x = 2.0$ | `zeroGradient` for $U$ & turbulence; fixed reference pressure |
+| **`top`** | Wall-normal farfield ($1.0$ unit) | `zeroGradient` / `inletOutlet` for $U$; fixed reference pressure |
+| **`defaultFaces`** | Spanwise planes (1 cell wide) | `empty` |
 
 ---
 
-## 3. Nested Grid Family (`VERIF/2DZP`)
+## 2. Parametric Mesh Generation (`blockMeshDict`)
 
-NASA TMR provides a sequence of **5 nested 2D grids** where each coarser level is created by taking every other point from the next finer grid. The mesh is stretched in the wall-normal direction and clustered near the plate leading edge ($x = 0$).
+Instead of converting and caching external Plot3D/CGNS files, every base case generates its mesh on the fly using a **parametric OpenFOAM v2412 `system/blockMeshDict`** powered by `#eval` and `#codeStream`.
 
-- **Finest grid (`545 x 385`):** Minimum wall-normal spacing $\Delta y_{\min} = 5 \times 10^{-7}$, giving an approximate average $y^+ \approx 0.1$ over the plate.
-- **Coarsest grid (`35 x 25`):** Retains reasonably fine wall-normal spacing with an approximate average $y^+ \approx 1.7$ over the plate.
+Only two top-level parameters need to be changed:
+- **`nasaLevel` (1 to 5):** Automatically scales cell counts in both blocks to match the 5 nested NASA TMR 2DZP grid levels.
+- **`targetYPlus`:** Estimates local $C_f(x_{\text{ref}})$ via the Schlichting flat-plate correlation, computes the required first-cell height $\Delta z_1 = 2\,y^+\nu/u_\tau$, and solves the geometric progression via bisection to set the exact wall-normal `simpleGrading`.
 
-| Grid Level | Dimensions ($N_x \times N_y$) | Points on Solid Plate | 3D Extruded Format ($1$ spanwise cell) | Approx. Avg. $y^+$ |
-| :--- | :--- | :--- | :--- | :--- |
-| Level 0 (Finest) | `545 x 385` | `449` | `2 x 545 x 385` | $\approx 0.1$ |
-| Level 1 | `273 x 193` | `225` | `2 x 273 x 193` | — |
-| Level 2 | `137 x 97` | `113` | `2 x 137 x 97` | — |
-| Level 3 | `69 x 49` | `57` | `2 x 69 x 49` | — |
-| Level 4 (Coarsest) | `35 x 25` | `29` | `2 x 35 x 25` | $\approx 1.7$ |
+| `nasaLevel` | NASA TMR Grid (Nodes) | Cells `(Upstream + Plate) × Normal` | Total Cells |
+| :---: | :---: | :---: | :---: |
+| `1` | `35 × 25` | `(6 + 28) × 24` | `816` |
+| `2` | `69 × 49` | `(12 + 56) × 48` | `3,264` |
+| `3` | `137 × 97` | `(24 + 112) × 96` | `13,056` |
+| `4` | `273 × 193` | `(48 + 224) × 192` | `52,224` |
+| `5` | `545 × 385` | `(96 + 448) × 384` | `208,896` |
 
-### Grid Visualization (`69 x 49` Level)
-<p align="center">
-  <img src="resources/images/plateBCpic2.jpg" alt="69x49 Structured Grid" width="48%">
-  <img src="resources/images/plateBCpic_triangles.jpg" alt="69x49 Triangulated Grid" width="48%">
-</p>
-<p align="center"><em>Left: Structured 69×49 quadrilateral grid showing the domain extents and x = 0.97 extraction station. Right: Unstructured triangulated (3D prism) equivalent.</em></p>
+*(Coordinate convention in OpenFOAM: streamwise $X \in [-0.3333,\, 2.0]$, wall-normal $Z \in [0,\, 1.0]$, and 2D `empty` spanwise depth $Y \in [-1.0,\, 0.0]$.)*
 
-### Available Grid Formats & Conversion Notes
-- **Structured PLOT3D:** Available as formatted 2D (`x-y` plane, `.p2dfmt.gz`) and 3D (`x-z` planes separated by distance $1$, `.p3dfmt.gz`) with Neutral Map Files (`.nmf`) specifying boundary indices.
-- **Structured & Unstructured CGNS / AFLR3 (`.ugrid`):** Provided as 3D single-cell-wide volumes (hexahedra/quads or prisms/triangles). Boundary conditions embedded inside CGNS files are for guidance only and must be verified/reassigned in OpenFOAM.
-- **Precision Warning:** Always use **double precision** when reading or converting NASA TMR grids to preserve the $\Delta y_{\min} = 5 \times 10^{-7}$ near-wall spacing.
+### Practical $y^+$ Guideline (SA vs. $\omega$-Based Models)
 
----
+NASA TMR sensitivity studies show that while **Spalart-Allmaras (`SA`)** is largely insensitive to small variations in first-cell $y^+$, **$\omega$-based models (`kOmegaSST`)** have steep near-wall $\omega \propto 1/y^2$ gradients—running at average $y^+ \approx 0.8$ can underpredict $C_D$ by $2\text{--}3\%$ compared to $y^+ \approx 0.1$.
 
-## 4. Critical Modeling Insight: Sensitivity to Minimum $y^+$
-
-A dedicated NASA TMR study isolated the effect of **first cell placement off the wall ($\Delta y_{\min}$)** independently from overall grid density. Unlike the nested grid family above, this study fixed the grid size at `225 x 97` ($x \in [-0.24,\; 2.0]$ with uniform $\Delta x = 0.01$, plate $x \in [0,\; 2.0]$, $y \in [0,\; \approx 1.0]$) and systematically varied $\Delta y_{\min}$ and the wall-normal stretching factor:
-
-| Grid Size | $\Delta y_{\min}$ at Wall | Stretching Factor | Approx. Avg. $\min y^+$ |
-| :--- | :--- | :--- | :--- |
-| `225 x 97` (finest) | $0.5 \times 10^{-6}$ | `1.13952` | `0.09` |
-| `225 x 97` | $1 \times 10^{-6}$ | `1.13054` | `0.19` |
-| `225 x 97` | $2 \times 10^{-6}$ | `1.12157` | `0.37` |
-| `225 x 97` | $4 \times 10^{-6}$ | `1.11262` | `0.74` |
-| `225 x 97` | $8 \times 10^{-6}$ | `1.10366` | `1.5` |
-| `225 x 97` | $16 \times 10^{-6}$ | `1.09470` | `2.9` |
-| `225 x 97` (coarsest) | $32 \times 10^{-6}$ | `1.08570` | `5.9` |
-
-### Key Findings: SA vs. $\omega$-Based Models
-Although conventional RANS practice assumes that integrating to the wall with $\text{avg } y^+_{\min} < 1$ is sufficient, NASA's CFL3D results reveal a pronounced difference between turbulence model families:
-
-- **Low sensitivity:** **Spalart-Allmaras (`SA`)** and **`k-kL-MEAH2015`** show very little variation in total $C_D$ and local $C_f$ across small $y^+$ values.
-- **High sensitivity ($\omega$-based models):** **`SST / SST-V / SST-Vm`**, **`Wilcox2006-klim`**, and **`SSG/LRR-RSM-w2012`** exhibit strong dependence on average minimum $y^+$. For example, using an average $\min y^+ = 0.8$ produces a **$C_D$ that is $2\text{--}3\%$ lower** than using an average $\min y^+ = 0.1$.
-
-<p align="center">
-  <img src="resources/images/cd_ypluseffect_expanded.jpg" alt="Cd vs min y+ expanded" width="48%">
-  <img src="resources/images/cf_ypluseffect_expanded.jpg" alt="Cf vs min y+ expanded" width="48%">
-</p>
 <p align="center">
   <img src="resources/images/cd_ypluseffect.jpg" alt="Cd vs min y+ zoomed" width="48%">
   <img src="resources/images/cf_ypluseffect.jpg" alt="Cf vs min y+ zoomed" width="48%">
 </p>
-<p align="center"><em>Effect of average minimum y+ on integrated drag coefficient C_D (left) and local skin friction C_f at x = 1.5 (right) across turbulence models. Top: full range (0–6); bottom: zoomed view (0–1.6).</em></p>
+<p align="center"><em>Sensitivity of integrated drag C<sub>D</sub> (left) and local C<sub>f</sub> at x = 1.5 (right) to average minimum y<sup>+</sup> (NASA TMR).</em></p>
 
-### Physical & Numerical Cause
-The stronger dependency in $\omega$-based models stems from the $\omega$-transport equation and its steep near-wall boundary condition:
-
-$$\omega_{\text{wall}} = 10 \frac{6\nu}{\beta_1 (\Delta d_1)^2}$$
-
-Because $\omega \propto 1/y^2$ near the wall, a smaller $\Delta y_{\min}$ (lower $y^+_{\min}$) is required to accurately resolve the extreme near-wall gradient of $\omega$ and, consequently, the near-wall eddy viscosity $\mu_t$, as seen at $x = 1.505$ for the SST model:
-
-<p align="center">
-  <img src="resources/images/omega_sst.jpg" alt="Near-wall nondimensional omega for SST" width="48%">
-  <img src="resources/images/mut_sst.jpg" alt="Near-wall nondimensional eddy viscosity for SST" width="48%">
-</p>
-<p align="center"><em>Near-wall profiles of nondimensional ω (left) and eddy viscosity μ_t/μ_ref (right) along x = 1.505 for SST/SST-V across varying min y+ grids.</em></p>
-
-> **Practical Takeaway for OpenFOAM:** When benchmarking `kOmegaSST` against NASA TMR, targeting $y^+ \approx 1$ is not enough for tight verification—aim for $y^+ \lesssim 0.1\text{--}0.2$ (or use the finest NASA grid levels) and disable wall functions (`nutLowReWallFunction` / `fixedValue 0`). Starting verification with **Spalart-Allmaras (`SA`)** provides a cleaner baseline due to its much lower sensitivity to first-cell $y^+$.
+- Set `targetYPlus` to **`0.3`** to keep $y^+_{\max} < 1$ across the entire plate (including the leading edge).
+- Set `targetYPlus` to **`0.05–0.1`** for tight `kOmegaSST` verification against NASA TMR.
 
 ---
 
-## 5. Available NASA TMR Reference Turbulence Models
+## 3. Python Automation Framework
 
-| Model | NASA MRR Level | Planned in OpenFOAM |
-| :--- | :---: | :---: |
-| `SA` (Spalart-Allmaras) | 4 | Planned (Primary baseline) |
-| `SST-Vm` / `kOmegaSST` | 3 | Planned |
-| `SA-QCR2000` / `SA-RC-QCR2000` | 3 | — |
-| `SSG/LRR-RSM-w2012` | 3 | — |
-| `BSLm` / `Wilcox2006-klim-m` / `K-KL-MEAH2015m` | 2 | — |
-| `SA-QCR2013` | 2 | — |
-| `SA-RC-QCR2013` | 1 | — |
+Parametric grid studies and $y^+$ sweeps are driven by a lightweight Python pipeline under `src/`.
+
+### Project Structure
+
+```text
+.
+├── baseCases/              # Clean OpenFOAM templates (e.g., SA/, kOmegaSST/)
+│   └── <model>/
+│       ├── 0/
+│       ├── constant/
+│       └── system/         # Includes parametric blockMeshDict & postProcess dicts
+├── resources/
+│   ├── images/             # Documentation figures
+│   └── nasa_ref/           # NASA TMR reference .dat files for plot overlays
+├── studies/
+│   └── <study_name>/
+│       ├── study_config.csv
+│       ├── runs/           # Auto-generated OpenFOAM case folders
+│       ├── plots/          # Study comparison plots
+│       └── summary.csv     # Aggregated metrics (Cd, y+, Cf, cell counts)
+└── src/
+    ├── main.py             # CLI entry point
+    ├── case_workflow.py    # Case setup, blockMesh, mapFields, solver execution
+    ├── post_processor.py   # OpenFOAM output & checkMesh parsing to CSV/DataFrames
+    ├── plotter.py          # Study & QoI plotting with NASA TMR reference overlays
+    └── of_runner.py        # Subprocess wrapper for OpenFOAM commands & logging
+```
+
+### Main Classes & Modules
+
+| Module | Class / Entry Point | Responsibility |
+| :--- | :--- | :--- |
+| `src/case_workflow.py` | `RunConfig` | Validated dataclass representing one row of `study_config.csv`. |
+| `src/case_workflow.py` | `CaseWorkflow` | Clones the base case, updates `nasaLevel`/`targetYPlus` in `blockMeshDict`, runs `blockMesh` + `checkMesh`, optionally initializes fields from a coarser run via `mapFields`, runs the solver (serial or parallel via `decomposePar`/`reconstructPar` and optional `pyFoamPlotRunner.py`), executes OpenFOAM `postProcess` functions, and writes `run_metadata.json`. |
+| `src/post_processor.py` | `PostProcessor` | Reads `log.checkMesh`, `postProcessing/sampleDict`, `postProcessing/sampleWall`, and `forceCoeffs1` for each run; exports per-run `profiles.csv` / `wall.csv` and a study-wide `summary.csv`. |
+| `src/plotter.py` | `StudyPlotter` | Generates study comparison plots ($C_f(x)$, boundary-layer profiles at $x = 0.97$, grid convergence) overlaid with NASA TMR `.dat` references, plus per-run $C_D$ convergence histories. |
+| `src/of_runner.py` | `run_of_command` | Runs OpenFOAM utilities inside each case directory and captures standardized `log.<cmd>` files. |
+
+### Configuring a Study (`study_config.csv`)
+
+Create a `study_config.csv` inside `studies/<study_name>/`:
+
+```csv
+run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
+SA_L2,SA,2,0.3,,4,true,SA L2 (69x49)
+SA_L3,SA,3,0.3,SA_L2,4,true,SA L3 (137x97)
+SA_L4,SA,4,0.3,SA_L3,4,true,SA L4 (273x193)
+SA_L5,SA,5,0.3,SA_L4,4,true,SA L5 (545x385)
+```
+
+| Column | Required | Description |
+| :--- | :---: | :--- |
+| `run_name` | Yes | Unique folder name created under `runs/`. |
+| `base_case` | Yes | Template directory name inside `baseCases/`. |
+| `nasa_level` | Yes | Grid level (`1`–`5`) written to `blockMeshDict`. |
+| `target_yplus` | No | Target $y^+$ written to `blockMeshDict` (uses file default if blank). |
+| `init_from` | No | Previous `run_name` (or case path) used to initialize `0/` via `mapFields -sourceTime latestTime -consistent` (automatically removes stale `0/phi`). |
+| `n_procs` | No | Number of MPI ranks (default `1`). Automatically configures `decomposeParDict`. |
+| `enabled` | No | `true`/`false` toggle to include or skip the run (default `true`). |
+| `label` | No | Legend label used in plots (defaults to `run_name`). |
+
+### Usage
+
+Make sure your OpenFOAM v2412 environment is sourced before running:
+
+```bash
+# Run all enabled cases in a study, post-process, and generate plots
+python -m src.main studies/SA_grid_study
+
+# Run without opening live PyFoam windows (headless / remote friendly)
+python -m src.main studies/SA_grid_study --no-live-plots
+
+# Run specific case(s) only, forcing a fresh re-run
+python -m src.main studies/SA_grid_study --run SA_L4 SA_L5 --force
+
+# Skip solver execution and only re-run OpenFOAM postProcess + Python plots
+python -m src.main studies/SA_grid_study --only-postprocess
+
+# Regenerate summary.csv and plots from existing postProcessing outputs only
+python -m src.main studies/SA_grid_study --only-plot
+```
+
+Other useful flags: `--no-pyfoam` (run solver directly without `pyFoamPlotRunner.py`), `--clean-processors` (delete `processor*` folders after `reconstructPar`), and `--no-nasa` (disable NASA TMR reference overlays).
 
 ---
 
-## 6. Verification Plan
+## 4. Verification Plan
 
-1. **Mesh Import & Quality Check:** Convert the nested NASA grids in double precision (`plot3dToFoam` / CGNS conversion), assign boundary patches, and verify wall spacing with `checkMesh`.
-2. **Baseline Verification (`SA`):** Run Spalart-Allmaras across multiple grid levels (e.g., `69x49` → `137x97` → `273x193` → `545x385`) to assess grid convergence of $C_D$ and $C_f(x = 0.97)$ against CFL3D/FUN3D.
-3. **$\omega$-Model Verification (`kOmegaSST`):** Compare `kOmegaSST` against `SST-Vm` reference data and inspect sensitivity to near-wall $y^+$ resolution.
-4. **Boundary Layer Diagnostics:**
-   - Skin friction distribution $C_f(x)$ along $0 \le x \le 2.0$.
-   - Law-of-the-Wall velocity profile ($u^+$ vs. $y^+$) at $x = 0.97$.
-   - Turbulent viscosity ratio ($\nu_t / \nu$) wall-normal profile at $x = 0.97$.
-   - Compressible vs. incompressible solver comparison (`rhoSimpleFoam` vs. `simpleFoam`) to quantify the $M = 0.2$ compressibility offset.
+1. **Grid Convergence (`SA`):** Run Spalart-Allmaras across `nasaLevel` `2 → 5` (chaining solutions with `init_from`) and compare $C_D$ and $C_f(x = 0.97)$ against NASA CFL3D/FUN3D data.
+2. **$\omega$-Model Verification (`kOmegaSST`):** Benchmark `kOmegaSST` against NASA `SST-Vm` results and run a `target_yplus` sweep (`0.05` to `5.0`) at fixed `nasaLevel`.
+3. **Boundary-Layer Diagnostics:** Evaluate $C_f(x)$ along $0 \le x \le 2.0$, Law-of-the-Wall velocity profiles ($u^+$ vs. $y^+$), and eddy-viscosity ratio ($\nu_t / \nu$) at $x = 0.97$.
+4. **Compressibility Check:** Compare `simpleFoam` vs. `rhoSimpleFoam` to quantify the small $M_\infty = 0.2$ offset.
 
 ---
 
-## 7. References
+## 5. References
 
-1. NASA Langley Research Center — *Turbulence Modeling Resource (TMR): VERIF/2DZP — 2D Zero Pressure Gradient Flat Plate Verification Case*. https://tmbwg.github.io/turbmodels/flatplate.html
-2. NASA Langley Research Center — *Grids: 2D Zero Pressure Gradient Flat Plate*. https://tmbwg.github.io/turbmodels/flatplate_grids.html
-3. NASA Langley Research Center — *Effect of Minimum $y^+$ on 2D Zero Pressure Gradient Flat Plate*. https://tmbwg.github.io/turbmodels/flatplate_val_ypluseffect.html
-4. Bardina, J. E., Huang, P. G., & Coakley, T. J., *"Turbulence Modeling Validation, Testing, and Development,"* NASA TM 110446, April 1997. https://ntrs.nasa.gov/citations/19970017828
+1. NASA Langley TMR — *VERIF/2DZP: 2D Zero Pressure Gradient Flat Plate Verification Case*: https://tmbwg.github.io/turbmodels/flatplate.html
+2. NASA Langley TMR — *2DZP Grids*: https://tmbwg.github.io/turbmodels/flatplate_grids.html
+3. NASA Langley TMR — *Effect of Minimum $y^+$ on 2D Zero Pressure Gradient Flat Plate*: https://tmbwg.github.io/turbmodels/flatplate_val_ypluseffect.html
+4. Bardina, J. E., Huang, P. G., & Coakley, T. J., *"Turbulence Modeling Validation, Testing, and Development,"* NASA TM 110446, 1997: https://ntrs.nasa.gov/citations/19970017828

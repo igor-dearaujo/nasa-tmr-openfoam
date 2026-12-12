@@ -1,0 +1,13 @@
+{
+  "run_name": "SST_L5",
+  "base_case": "kOmegaSST",
+  "nasa_level": 5,
+  "target_yplus": 0.3,
+  "init_from": "SST_L4",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SST L5 (545x385)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 330.24,
+  "completed_at_utc": "2026-12-12T20:25:40.616611+00:00"
+}

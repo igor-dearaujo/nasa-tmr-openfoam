@@ -1,13 +1,3 @@
-# This file must contain functions that:
-#   - Go trhough the run directories of a study, reads the postProcessing/ subdirectory:
-#   - from sampleDict/500/ gets the informations of T_nuTilda_nut_p_U based on the 
-#     profile .xy files (reference position in file name)
-#   - from sampleWall/500/ gets the informations of pressure, wallShearStress and yPlus
-#     in the file based on the individual files
-#
-# After that it will save information in a good data file format (ex: csv) in the run directory
-# and return pandas datasets to make them easy to plot
-
 """Post-processing utilities for extracting OpenFOAM run, wall, profile, and mesh data."""
 
 from __future__ import annotations
@@ -24,7 +14,6 @@ import numpy as np
 import pandas as pd
 
 from .case_workflow import METADATA_FILENAME, RunConfig, load_study_config
-from .mesh_manager import MeshManager
 
 logger = logging.getLogger(__name__)
 
@@ -40,23 +29,11 @@ KNOWN_VECTOR_FIELDS = {"U", "wallShearStress", "vorticity"}
 class MeshMetrics:
     """Mesh size and quality metadata extracted from `log.checkMesh`."""
 
-    mesh_id: str
     n_cells: int | None = None
     n_points: int | None = None
     n_faces: int | None = None
     h_norm: float | None = None
     mesh_ok: bool = False
-    log_path: Path | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "mesh_id": self.mesh_id,
-            "n_cells": self.n_cells,
-            "n_points": self.n_points,
-            "n_faces": self.n_faces,
-            "h_norm": self.h_norm,
-            "mesh_ok": self.mesh_ok,
-        }
 
 
 @dataclass
@@ -68,7 +45,6 @@ class RunPostProcessData:
     summary: dict[str, Any]
     profiles_df: pd.DataFrame = field(default_factory=pd.DataFrame)
     wall_df: pd.DataFrame = field(default_factory=pd.DataFrame)
-    force_coeffs_df: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
 def _find_latest_time_dir(base_dir: Path) -> tuple[str | None, Path | None]:
@@ -95,11 +71,10 @@ def _find_latest_time_dir(base_dir: Path) -> tuple[str | None, Path | None]:
     return time_label, latest_path
 
 
-def parse_check_mesh(log_path: Path, mesh_id: str | None = None) -> MeshMetrics:
+def parse_check_mesh(log_path: Path) -> MeshMetrics:
     """Parse cell/point/face counts and compute characteristic grid size h = 1/sqrt(N_cells)."""
     log_path = Path(log_path)
-    resolved_id = mesh_id or log_path.parent.parent.name
-    metrics = MeshMetrics(mesh_id=resolved_id, log_path=log_path)
+    metrics = MeshMetrics()
 
     if not log_path.is_file():
         logger.warning("checkMesh log not found: %s", log_path)
@@ -107,12 +82,11 @@ def parse_check_mesh(log_path: Path, mesh_id: str | None = None) -> MeshMetrics:
 
     text = log_path.read_text(encoding="utf-8", errors="replace")
 
-    patterns = {
-        "n_points": r"(?m)^\s*points:\s+(\d+)\b",
-        "n_faces": r"(?m)^\s*faces:\s+(\d+)\b",
-        "n_cells": r"(?m)^\s*cells:\s+(\d+)\b",
-    }
-    for attr, pat in patterns.items():
+    for attr, pat in (
+        ("n_points", r"(?m)^\s*points:\s+(\d+)\b"),
+        ("n_faces", r"(?m)^\s*faces:\s+(\d+)\b"),
+        ("n_cells", r"(?m)^\s*cells:\s+(\d+)\b"),
+    ):
         match = re.search(pat, text)
         if match:
             setattr(metrics, attr, int(match.group(1)))
@@ -125,12 +99,7 @@ def parse_check_mesh(log_path: Path, mesh_id: str | None = None) -> MeshMetrics:
 
 
 def _infer_station_from_stem(stem: str) -> tuple[str, float | None]:
-    """Extract station identifier and numeric x coordinate from a sample set stem.
-
-    Examples:
-        `profile_x097_U` -> `("x097", 0.97)`
-        `profile_x190_nut` -> `("x190", 1.90)`
-    """
+    """Extract station identifier and numeric x coordinate from a sample set stem."""
     match = re.search(r"(?:^|_)(x(\d+))(?:_|$)", stem)
     if not match:
         return stem, None
@@ -138,7 +107,6 @@ def _infer_station_from_stem(stem: str) -> tuple[str, float | None]:
     station_label = match.group(1)
     digits = match.group(2)
     try:
-        # e.g. "097" -> 0.97, "190" -> 1.90
         x_pos = float(digits) / (10.0 ** (len(digits) - 1))
     except ValueError:
         x_pos = None
@@ -154,6 +122,7 @@ def _expand_field_columns(tokens: list[str]) -> list[str]:
         else:
             cols.append(tok)
     return cols
+
 
 def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
     """Read a single OpenFOAM `raw` `.xy` sample file into a DataFrame."""
@@ -188,7 +157,6 @@ def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
 
     col_names: list[str] | None = None
 
-    # 1. Tenta cabeçalho do próprio arquivo (exato ou expandindo vetores)
     if header_tokens and header_tokens[0].lower() in {"x", "y", "z", "coord", "distance"}:
         if len(header_tokens) == ncols:
             col_names = header_tokens[1:]
@@ -197,7 +165,6 @@ def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
             if len(expanded) == ncols - 1:
                 col_names = expanded
 
-    # 2. Tenta os tokens do nome do arquivo (ex: nut_p_U -> nut, p, U_x, U_y, U_z)
     if col_names is None:
         expanded = _expand_field_columns(field_tokens)
         if len(expanded) == ncols - 1:
@@ -211,8 +178,10 @@ def _parse_xy_file(xy_path: Path) -> pd.DataFrame:
     for idx, col in enumerate(col_names, start=1):
         df[col] = arr[:, idx]
 
-    # Calcula magnitude para qualquer campo vetorial presente
-    for vec in KNOWN_VECTOR_FIELDS | ({field_name} if ncols == 4 and len(field_tokens) == 1 else set()):
+    vec_candidates = KNOWN_VECTOR_FIELDS | (
+        {field_name} if ncols == 4 and len(field_tokens) == 1 else set()
+    )
+    for vec in vec_candidates:
         comps = [f"{vec}_x", f"{vec}_y", f"{vec}_z"]
         if all(c in df.columns for c in comps):
             df[f"{vec}_mag"] = np.linalg.norm(df[comps].to_numpy(dtype=float), axis=1)
@@ -242,34 +211,24 @@ def parse_sample_dict(run_dir: Path) -> tuple[pd.DataFrame, str | None]:
         if parsed.empty:
             continue
 
-        key = f"{parsed['station'].iloc[0]}|{parsed['source_file'].iloc[0]}"
         station_name = str(parsed["station"].iloc[0])
         x_val = parsed["x_pos"].iloc[0]
-
-        drop_cols = {"station", "x_pos", "source_file"}
-        value_cols = [c for c in parsed.columns if c not in drop_cols]
+        value_cols = [
+            c for c in parsed.columns if c not in {"coord", "station", "x_pos", "source_file"}
+        ]
 
         if station_name not in station_frames:
             base_df = parsed[["coord"]].copy()
             base_df["station"] = station_name
             base_df["x_pos"] = x_val
             for col in value_cols:
-                if col != "coord":
-                    base_df[col] = parsed[col].to_numpy()
+                base_df[col] = parsed[col].to_numpy()
             station_frames[station_name] = base_df
         else:
             existing = station_frames[station_name]
-            for col in value_cols:
-                if col == "coord":
-                    continue
-                if len(parsed) == len(existing):
+            if len(parsed) == len(existing):
+                for col in value_cols:
                     existing[col] = parsed[col].to_numpy()
-                else:
-                    logger.debug(
-                        "Length mismatch merging %s (%s); keeping standalone rows.",
-                        key,
-                        col,
-                    )
 
     if not station_frames:
         return pd.DataFrame(), time_label
@@ -290,7 +249,6 @@ def _parse_raw_surface_file(raw_path: Path) -> pd.DataFrame:
         if not stripped:
             continue
         if stripped.startswith("#"):
-            # OpenFOAM raw surface files often include a header line starting with `# x y z ...`
             tokens = stripped.lstrip("#").strip().split()
             if tokens and tokens[0] in {"x", "X", "coord"}:
                 header_names = tokens
@@ -303,8 +261,6 @@ def _parse_raw_surface_file(raw_path: Path) -> pd.DataFrame:
     arr = np.asarray(data_lines, dtype=float)
     ncols = arr.shape[1]
     stem = raw_path.stem
-
-    # Strip trailing surface name suffix if present (e.g. `wallShearStress_plate_wall`)
     field_name = stem.split("_")[0] if "_" in stem else stem
 
     if header_names and len(header_names) == ncols:
@@ -358,9 +314,7 @@ def parse_sample_wall(
             continue
 
         coord_cols = [c for c in ["x", "y", "z"] if c in df.columns]
-        value_cols = [
-            c for c in df.columns if c not in set(coord_cols) | {"source_file"}
-        ]
+        value_cols = [c for c in df.columns if c not in set(coord_cols) | {"source_file"}]
 
         if merged is None:
             merged = df[coord_cols + value_cols].copy()
@@ -374,7 +328,6 @@ def parse_sample_wall(
     if merged is None or merged.empty:
         return pd.DataFrame(), stats, time_label
 
-    # OpenFOAM wallShearStress is stress exerted by wall on fluid; Cf along +x is -tau_wx / q_inf
     if "wallShearStress_x" in merged.columns and q_inf > 0:
         merged["Cf"] = -merged["wallShearStress_x"] / q_inf
         stats["Cf_min"] = float(np.nanmin(merged["Cf"]))
@@ -410,7 +363,6 @@ def parse_latest_cd(run_dir: Path) -> float | None:
             if not stripped or stripped.startswith("#"):
                 continue
             parts = stripped.split()
-            # Standard OpenFOAM coefficient.dat columns: Time Cd Cd(f) Cd(r) Cl ...
             if len(parts) >= 2:
                 try:
                     last_cd = float(parts[1])
@@ -424,19 +376,11 @@ class PostProcessor:
 
     def __init__(
         self,
-        meshes_dir: Path,
         q_inf: float = DEFAULT_Q_INF,
         output_subdir: str = "post_processed",
     ) -> None:
-        self.mesh_manager = MeshManager(meshes_dir=meshes_dir)
         self.q_inf = float(q_inf)
         self.output_subdir = output_subdir
-
-    def get_mesh_metrics(self, mesh_filename: str) -> MeshMetrics:
-        """Return mesh metrics from `meshes/converted/<mesh_id>/logs/log.checkMesh`."""
-        mesh_id = self.mesh_manager.get_mesh_id(mesh_filename)
-        check_log = self.mesh_manager.converted_dir / mesh_id / "logs" / "log.checkMesh"
-        return parse_check_mesh(check_log, mesh_id=mesh_id)
 
     def process_run(
         self,
@@ -450,22 +394,20 @@ class PostProcessor:
             raise FileNotFoundError(f"Run directory not found: {case_dir}")
 
         meta_path = case_dir / METADATA_FILENAME
-        meta: dict[str, Any] = {}
-        if meta_path.is_file():
-            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta: dict[str, Any] = (
+            json.loads(meta_path.read_text(encoding="utf-8"))
+            if meta_path.is_file()
+            else {}
+        )
 
         run_name = config.run_name if config else str(meta.get("run_name") or case_dir.name)
-        mesh_name = config.mesh if config else str(meta.get("mesh") or "")
         base_case = config.base_case if config else str(meta.get("base_case") or "")
+        nasa_level = config.nasa_level if config else meta.get("nasa_level")
+        target_yplus = config.target_yplus if config else meta.get("target_yplus")
         label = config.label if config else str(meta.get("label") or run_name)
         n_procs = config.n_procs if config else int(meta.get("n_procs") or 1)
 
-        mesh_metrics = (
-            self.get_mesh_metrics(mesh_name)
-            if mesh_name
-            else MeshMetrics(mesh_id="unknown")
-        )
-
+        mesh_metrics = parse_check_mesh(case_dir / "log.checkMesh")
         profiles_df, dict_time = parse_sample_dict(case_dir)
         wall_df, wall_stats, wall_time = parse_sample_wall(case_dir, q_inf=self.q_inf)
         cd_val = parse_latest_cd(case_dir)
@@ -482,7 +424,8 @@ class PostProcessor:
             "run_name": run_name,
             "label": label,
             "base_case": base_case,
-            "mesh": mesh_name,
+            "nasa_level": nasa_level,
+            "target_yplus": target_yplus,
             "n_procs": n_procs,
             "n_cells": mesh_metrics.n_cells,
             "h_norm": mesh_metrics.h_norm,
@@ -511,11 +454,9 @@ class PostProcessor:
     ) -> tuple[dict[str, RunPostProcessData], pd.DataFrame]:
         """Process all runs in a study directory and write `summary.csv`."""
         study_dir = Path(study_dir).resolve()
-        csv_path = study_dir / config_filename
-        runs_dir = study_dir / "runs"
-
-        configs = load_study_config(csv_path)
+        configs = load_study_config(study_dir / config_filename)
         selected = [cfg for cfg in configs if cfg.enabled] if only_enabled else configs
+        runs_dir = study_dir / "runs"
 
         results: dict[str, RunPostProcessData] = {}
         summary_rows: list[dict[str, Any]] = []

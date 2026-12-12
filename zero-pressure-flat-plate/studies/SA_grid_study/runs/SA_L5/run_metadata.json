@@ -1,0 +1,13 @@
+{
+  "run_name": "SA_L5",
+  "base_case": "SA",
+  "nasa_level": 5,
+  "target_yplus": 0.3,
+  "init_from": "SA_L4",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA L5 (545x385)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 105.19,
+  "completed_at_utc": "2026-12-12T20:06:50.173020+00:00"
+}

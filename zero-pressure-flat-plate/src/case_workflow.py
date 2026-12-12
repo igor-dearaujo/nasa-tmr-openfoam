@@ -5,6 +5,8 @@ from __future__ import annotations
 import csv
 import json
 import logging
+import math
+import re
 import shutil
 import time
 from dataclasses import asdict, dataclass
@@ -14,14 +16,12 @@ from typing import Sequence
 
 from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
 
-from .mesh_manager import MeshManager
 from .of_runner import run_of_command
 
 logger = logging.getLogger(__name__)
 
 METADATA_FILENAME = "run_metadata.json"
 
-# Confirme se estes nomes batem com os dicionários em `baseCases/<caso>/system/`
 DEFAULT_POST_PROCESS_FUNCS: tuple[str, ...] = (
     "wallShearStress",
     "forces",
@@ -42,13 +42,29 @@ def _parse_bool(value: str | None, default: bool = True) -> bool:
     raise ValueError(f"Invalid boolean value in CSV: '{value}'")
 
 
+def _has_reconstructed_solution(case_dir: Path) -> bool:
+    """Return True if `case_dir` contains at least one numeric time folder > 0."""
+    for entry in case_dir.iterdir():
+        if not entry.is_dir():
+            continue
+        try:
+            t_val = float(entry.name)
+        except ValueError:
+            continue
+        if math.isfinite(t_val) and t_val > 0.0:
+            return True
+    return False
+
+
 @dataclass(frozen=True)
 class RunConfig:
     """Configuration for a single simulation case loaded from `study_config.csv`."""
 
     run_name: str
-    mesh: str
     base_case: str
+    nasa_level: int
+    target_yplus: float | None = None
+    init_from: str | None = None
     n_procs: int = 1
     enabled: bool = True
     label: str = ""
@@ -56,10 +72,20 @@ class RunConfig:
     def __post_init__(self) -> None:
         if not self.run_name:
             raise ValueError("`run_name` cannot be empty.")
-        if not self.mesh:
-            raise ValueError(f"`mesh` cannot be empty for run '{self.run_name}'.")
         if not self.base_case:
             raise ValueError(f"`base_case` cannot be empty for run '{self.run_name}'.")
+        if self.nasa_level < 1:
+            raise ValueError(
+                f"`nasa_level` must be >= 1 for run '{self.run_name}', got {self.nasa_level}."
+            )
+        if self.target_yplus is not None and self.target_yplus <= 0:
+            raise ValueError(
+                f"`target_yplus` must be > 0 for run '{self.run_name}', got {self.target_yplus}."
+            )
+        if self.init_from and self.init_from == self.run_name:
+            raise ValueError(
+                f"`init_from` cannot reference the same run ('{self.run_name}')."
+            )
         if self.n_procs < 1:
             raise ValueError(
                 f"`n_procs` must be >= 1 for run '{self.run_name}', got {self.n_procs}."
@@ -69,16 +95,20 @@ class RunConfig:
     def from_csv_row(cls, row: dict[str, str]) -> RunConfig:
         """Build a RunConfig from a `csv.DictReader` row."""
         run_name = (row.get("run_name") or "").strip()
-        mesh = (row.get("mesh") or "").strip()
         base_case = (row.get("base_case") or "").strip()
+        nasa_level_raw = (row.get("nasa_level") or "").strip()
+        yplus_raw = (row.get("target_yplus") or "").strip()
+        init_from_raw = (row.get("init_from") or "").strip()
         n_procs_raw = (row.get("n_procs") or "1").strip()
         enabled = _parse_bool(row.get("enabled"), default=True)
         label = (row.get("label") or "").strip() or run_name
 
         return cls(
             run_name=run_name,
-            mesh=mesh,
             base_case=base_case,
+            nasa_level=int(nasa_level_raw),
+            target_yplus=float(yplus_raw) if yplus_raw else None,
+            init_from=init_from_raw or None,
             n_procs=int(n_procs_raw),
             enabled=enabled,
             label=label,
@@ -91,7 +121,7 @@ def load_study_config(csv_path: Path) -> list[RunConfig]:
     if not csv_path.is_file():
         raise FileNotFoundError(f"Study configuration CSV not found: {csv_path}")
 
-    required_columns = {"run_name", "mesh", "base_case"}
+    required_columns = {"run_name", "base_case", "nasa_level"}
     runs: list[RunConfig] = []
     seen_names: set[str] = set()
 
@@ -119,6 +149,40 @@ def load_study_config(csv_path: Path) -> list[RunConfig]:
             runs.append(config)
 
     return runs
+
+
+def _replace_dict_entry(text: str, key: str, value: int | float, dict_path: Path) -> str:
+    """Replace a top-level `<key> <val>;` entry without breaking `#eval`/`#codeStream`."""
+    pattern = rf"(?m)^(\s*{re.escape(key)}\s+)[^;]+(;)"
+    updated, count = re.subn(pattern, rf"\g<1>{value}\2", text, count=1)
+    if count == 0:
+        raise ValueError(f"Entry '{key}' not found in {dict_path}")
+    return updated
+
+
+def configure_block_mesh(
+    case_dir: Path,
+    nasa_level: int,
+    target_yplus: float | None = None,
+) -> Path:
+    """Update `nasaLevel` (and optionally `targetYPlus`) in `system/blockMeshDict`."""
+    dict_path = case_dir / "system" / "blockMeshDict"
+    if not dict_path.is_file():
+        raise FileNotFoundError(f"blockMeshDict not found in base case: {dict_path}")
+
+    text = dict_path.read_text(encoding="utf-8")
+    text = _replace_dict_entry(text, "nasaLevel", nasa_level, dict_path)
+    if target_yplus is not None:
+        text = _replace_dict_entry(text, "targetYPlus", target_yplus, dict_path)
+
+    dict_path.write_text(text, encoding="utf-8")
+    logger.info(
+        "Configured %s (nasaLevel=%d%s)",
+        dict_path,
+        nasa_level,
+        f", targetYPlus={target_yplus}" if target_yplus is not None else "",
+    )
+    return dict_path
 
 
 def configure_decompose_par(case_dir: Path, n_procs: int) -> Path:
@@ -156,14 +220,12 @@ class CaseWorkflow:
     def __init__(
         self,
         base_cases_dir: Path,
-        mesh_manager: MeshManager,
         use_pyfoam: bool = True,
         show_live_plots: bool = True,
         clean_processors: bool = False,
         post_process_funcs: Sequence[str] = DEFAULT_POST_PROCESS_FUNCS,
     ) -> None:
         self.base_cases_dir = Path(base_cases_dir)
-        self.mesh_manager = mesh_manager
         self.use_pyfoam = use_pyfoam
         self.show_live_plots = show_live_plots
         self.clean_processors = clean_processors
@@ -181,13 +243,9 @@ class CaseWorkflow:
         force: bool = False,
         only_postprocess: bool = False,
     ) -> tuple[Path, str]:
-        """Run or resume a single simulation case.
-
-        Returns:
-            Tuple of `(case_dir, status)` where status is one of
-            `"completed"`, `"skipped"`, or `"postprocessed"`.
-        """
-        case_dir = Path(runs_dir).resolve() / config.run_name
+        """Run or resume a single simulation case."""
+        runs_dir = Path(runs_dir).resolve()
+        case_dir = runs_dir / config.run_name
 
         if only_postprocess:
             if not case_dir.is_dir():
@@ -208,15 +266,19 @@ class CaseWorkflow:
 
         start_time = time.monotonic()
         logger.info(
-            "=== Starting run '%s' (base=%s, mesh=%s, n_procs=%d) ===",
+            "=== Starting run '%s' (base=%s, nasaLevel=%d, y+=%s, init_from=%s, n_procs=%d) ===",
             config.run_name,
             config.base_case,
-            config.mesh,
+            config.nasa_level,
+            config.target_yplus if config.target_yplus is not None else "default",
+            config.init_from or "none",
             config.n_procs,
         )
 
         self._prepare_case_directory(config, case_dir)
-        self.mesh_manager.copy_mesh_to_case(config.mesh, case_dir)
+        self._build_mesh(case_dir, config)
+        if config.init_from:
+            self._map_fields(case_dir, runs_dir=runs_dir, init_from=config.init_from)
 
         solver = get_solver_name(case_dir)
         self._run_solver(case_dir, solver=solver, n_procs=config.n_procs)
@@ -225,11 +287,7 @@ class CaseWorkflow:
         elapsed_s = round(time.monotonic() - start_time, 2)
         self._write_metadata(case_dir, config=config, solver=solver, elapsed_s=elapsed_s)
 
-        logger.info(
-            "=== Finished run '%s' in %.1f s ===",
-            config.run_name,
-            elapsed_s,
-        )
+        logger.info("=== Finished run '%s' in %.1f s ===", config.run_name, elapsed_s)
         return case_dir, "completed"
 
     def _prepare_case_directory(self, config: RunConfig, case_dir: Path) -> None:
@@ -249,6 +307,7 @@ class CaseWorkflow:
             ignore=shutil.ignore_patterns(
                 "processor*",
                 "postProcessing",
+                "dynamicCode",
                 "log.*",
                 "PyFoam*",
                 "*.grf",
@@ -258,6 +317,53 @@ class CaseWorkflow:
         )
         logger.info("Cloned base case '%s' -> %s", config.base_case, case_dir)
 
+    def _build_mesh(self, case_dir: Path, config: RunConfig) -> None:
+        """Configure `blockMeshDict` and run `blockMesh` + `checkMesh`."""
+        configure_block_mesh(
+            case_dir,
+            nasa_level=config.nasa_level,
+            target_yplus=config.target_yplus,
+        )
+        run_of_command(["blockMesh"], cwd=case_dir, log_name="blockMesh")
+        run_of_command(["checkMesh"], cwd=case_dir, log_name="checkMesh")
+
+    @staticmethod
+    def _resolve_init_source(runs_dir: Path, init_from: str) -> Path:
+        """Resolve `init_from` as a sibling run name in `runs_dir` or an explicit path."""
+        sibling = runs_dir / init_from
+        if sibling.is_dir():
+            return sibling.resolve()
+
+        explicit = Path(init_from).expanduser()
+        if explicit.is_dir():
+            return explicit.resolve()
+
+        raise FileNotFoundError(
+            f"Source case '{init_from}' for mapFields not found in '{runs_dir}'. "
+            f"Make sure '{init_from}' appears earlier in study_config.csv or already ran."
+        )
+
+    def _map_fields(self, case_dir: Path, runs_dir: Path, init_from: str) -> None:
+        """Initialize `0/` fields from a previously solved case via `mapFields`."""
+        source_dir = self._resolve_init_source(runs_dir, init_from)
+        cmd = ["mapFields", str(source_dir), "-sourceTime", "latestTime", "-consistent"]
+
+        if not _has_reconstructed_solution(source_dir):
+            if (source_dir / "processor0").is_dir():
+                cmd.append("-parallelSource")
+            else:
+                raise FileNotFoundError(
+                    f"No solved time directory (> 0) found in source case '{source_dir}'."
+                )
+
+        logger.info("Mapping fields from '%s' -> '%s'", source_dir.name, case_dir.name)
+        run_of_command(cmd, cwd=case_dir, log_name="mapFields")
+
+        phi_file = case_dir / "0" / "phi"
+        if phi_file.is_file():
+            phi_file.unlink()
+            logger.info("Removed %s so face fluxes are recomputed on the new mesh", phi_file)
+
     def _build_pyfoam_cmd(self, solver: str, n_procs: int) -> list[str]:
         """Build pyFoamPlotRunner command with optional headless plotting."""
         cmd: list[str] = []
@@ -265,7 +371,6 @@ class CaseWorkflow:
             cmd.extend(["env", "MPLBACKEND=Agg"])
 
         cmd.append("pyFoamPlotRunner.py")
-
         if not self.show_live_plots:
             cmd.append("--implementation=matplotlib")
 
@@ -282,11 +387,11 @@ class CaseWorkflow:
             configure_decompose_par(case_dir, n_procs=n_procs)
             run_of_command(["decomposePar"], cwd=case_dir, log_name="decomposePar")
 
-            if self.use_pyfoam:
-                cmd = self._build_pyfoam_cmd(solver, n_procs=n_procs)
-            else:
-                cmd = ["mpirun", "-np", str(n_procs), solver, "-parallel"]
-
+            cmd = (
+                self._build_pyfoam_cmd(solver, n_procs=n_procs)
+                if self.use_pyfoam
+                else ["mpirun", "-np", str(n_procs), solver, "-parallel"]
+            )
             run_of_command(cmd, cwd=case_dir, log_name=solver)
             run_of_command(
                 ["reconstructPar", "-latestTime"],
@@ -300,10 +405,11 @@ class CaseWorkflow:
                         shutil.rmtree(proc_dir)
                 logger.info("Cleaned processor* directories in %s", case_dir)
         else:
-            if self.use_pyfoam:
-                cmd = self._build_pyfoam_cmd(solver, n_procs=1)
-            else:
-                cmd = [solver]
+            cmd = (
+                self._build_pyfoam_cmd(solver, n_procs=1)
+                if self.use_pyfoam
+                else [solver]
+            )
             run_of_command(cmd, cwd=case_dir, log_name=solver)
 
     def _run_post_processing(self, case_dir: Path) -> None:

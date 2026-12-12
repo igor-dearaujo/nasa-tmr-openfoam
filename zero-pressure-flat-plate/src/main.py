@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 from .case_workflow import CaseWorkflow, load_study_config
-from .mesh_manager import MeshManager
 from .of_runner import OpenFOAMCommandError
 from .plotter import StudyPlotter
 from .post_processor import PostProcessor
@@ -30,12 +29,6 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         type=str,
         default="study_config.csv",
         help="Name of the CSV configuration file inside `study_dir`.",
-    )
-    parser.add_argument(
-        "--meshes-dir",
-        type=Path,
-        default=Path("meshes"),
-        help="Root meshes directory (default: meshes).",
     )
     parser.add_argument(
         "--base-cases-dir",
@@ -110,8 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     configs = load_study_config(csv_path)
     if args.run_filter:
         requested = set(args.run_filter)
-        available = {cfg.run_name for cfg in configs}
-        unknown = requested - available
+        unknown = requested - {cfg.run_name for cfg in configs}
         if unknown:
             logger.error("Unknown run_name(s) in --run: %s", sorted(unknown))
             return 1
@@ -123,17 +115,9 @@ def main(argv: list[str] | None = None) -> int:
         logger.warning("No enabled runs selected in %s.", csv_path)
         return 0
 
-    mesh_manager = MeshManager(meshes_dir=args.meshes_dir)
-    post_processor = PostProcessor(meshes_dir=args.meshes_dir)
-    plotter = StudyPlotter(
-        nasa_ref_dir=args.nasa_dir,
-        include_nasa=not args.no_nasa,
-    )
-
     if not args.only_plot:
         workflow = CaseWorkflow(
             base_cases_dir=args.base_cases_dir,
-            mesh_manager=mesh_manager,
             use_pyfoam=not args.no_pyfoam,
             show_live_plots=not args.no_live_plots,
             clean_processors=args.clean_processors,
@@ -159,6 +143,12 @@ def main(argv: list[str] | None = None) -> int:
             counts["skipped"],
             counts["postprocessed"],
         )
+
+    post_processor = PostProcessor()
+    plotter = StudyPlotter(
+        nasa_ref_dir=args.nasa_dir,
+        include_nasa=not args.no_nasa,
+    )
 
     results, summary_df = post_processor.process_study(
         study_dir=study_dir,
