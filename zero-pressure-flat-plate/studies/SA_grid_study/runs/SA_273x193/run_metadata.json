@@ -1,0 +1,11 @@
+{
+  "run_name": "SA_273x193",
+  "mesh": "flatplate_clust2_1leveldown_273x193.p3dfmt",
+  "base_case": "SA",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA (273x193)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 91.77,
+  "completed_at_utc": "2026-12-11T10:15:50.935643+00:00"
+}

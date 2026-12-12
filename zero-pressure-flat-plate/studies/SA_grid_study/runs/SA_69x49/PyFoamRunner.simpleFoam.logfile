@@ -8,10 +8,10 @@
 Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
 Arch   : "LSB;label=32;scalar=64"
 Exec   : /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/bin/simpleFoam -parallel
-Date   : Dec 09 2026
-Time   : 18:04:52
+Date   : Dec 11 2026
+Time   : 11:11:40
 Host   : IgordeAraujo
-PID    : 260531
+PID    : 3468
 I/O    : uncollated
 Case   : /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/SA_grid_study/runs/SA_69x49
 nProcs : 4
@@ -271,7 +271,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.152669, Final residual = 3.
 GAMG:  Solving for p, Initial residual = 0.0243662, Final residual = 0.00170049, No Iterations 4
 time step continuity errors : sum local = 0.000392637, global = -3.77613e-05, cumulative = -0.000242163
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00718826, Final residual = 2.40116e-09, No Iterations 3
-ExecutionTime = 0.09 s  ClockTime = 0 s
+ExecutionTime = 0.1 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -297,7 +297,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.138578, Final residual = 2.
 GAMG:  Solving for p, Initial residual = 0.0229227, Final residual = 0.0016156, No Iterations 4
 time step continuity errors : sum local = 0.000427956, global = -3.94853e-05, cumulative = -0.000281649
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0095928, Final residual = 5.66559e-09, No Iterations 3
-ExecutionTime = 0.1 s  ClockTime = 0 s
+ExecutionTime = 0.11 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -349,7 +349,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.121747, Final residual = 3.
 GAMG:  Solving for p, Initial residual = 0.0206059, Final residual = 0.0015554, No Iterations 4
 time step continuity errors : sum local = 0.00054454, global = -6.81302e-05, cumulative = -0.000399692
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0205029, Final residual = 1.43298e-09, No Iterations 4
-ExecutionTime = 0.11 s  ClockTime = 0 s
+ExecutionTime = 0.12 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -375,7 +375,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.117844, Final residual = 3.
 GAMG:  Solving for p, Initial residual = 0.0194229, Final residual = 0.0015145, No Iterations 4
 time step continuity errors : sum local = 0.000611514, global = -8.52821e-05, cumulative = -0.000484974
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.035493, Final residual = 5.82392e-09, No Iterations 5
-ExecutionTime = 0.12 s  ClockTime = 0 s
+ExecutionTime = 0.13 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -401,7 +401,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.115138, Final residual = 3.
 GAMG:  Solving for p, Initial residual = 0.0183619, Final residual = 0.00143454, No Iterations 4
 time step continuity errors : sum local = 0.000665396, global = -9.84054e-05, cumulative = -0.000583379
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0247494, Final residual = 2.25047e-09, No Iterations 5
-ExecutionTime = 0.12 s  ClockTime = 0 s
+ExecutionTime = 0.13 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -427,7 +427,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.112457, Final residual = 7.
 GAMG:  Solving for p, Initial residual = 0.0174725, Final residual = 0.00129563, No Iterations 4
 time step continuity errors : sum local = 0.000684466, global = -0.000102575, cumulative = -0.000685954
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0185895, Final residual = 3.60184e-10, No Iterations 6
-ExecutionTime = 0.13 s  ClockTime = 0 s
+ExecutionTime = 0.14 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -453,7 +453,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.109364, Final residual = 6.
 GAMG:  Solving for p, Initial residual = 0.0166928, Final residual = 0.00160719, No Iterations 3
 time step continuity errors : sum local = 0.000957326, global = 0.000178432, cumulative = -0.000507522
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0152421, Final residual = 3.71692e-10, No Iterations 6
-ExecutionTime = 0.14 s  ClockTime = 0 s
+ExecutionTime = 0.15 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -505,7 +505,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.101651, Final residual = 9.
 GAMG:  Solving for p, Initial residual = 0.0155277, Final residual = 0.00137103, No Iterations 3
 time step continuity errors : sum local = 0.00100476, global = 0.000192538, cumulative = -0.000125556
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0116408, Final residual = 4.94376e-10, No Iterations 6
-ExecutionTime = 0.15 s  ClockTime = 0 s
+ExecutionTime = 0.16 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -531,7 +531,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0974434, Final residual = 4
 GAMG:  Solving for p, Initial residual = 0.0149385, Final residual = 0.00116302, No Iterations 3
 time step continuity errors : sum local = 0.000936318, global = 0.000186067, cumulative = 6.05106e-05
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0105423, Final residual = 7.99895e-09, No Iterations 5
-ExecutionTime = 0.16 s  ClockTime = 0 s
+ExecutionTime = 0.17 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -583,7 +583,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0864354, Final residual = 1
 GAMG:  Solving for p, Initial residual = 0.0137797, Final residual = 0.0013413, No Iterations 2
 time step continuity errors : sum local = 0.00127091, global = -0.000231317, cumulative = 5.33131e-06
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00901247, Final residual = 8.31123e-09, No Iterations 5
-ExecutionTime = 0.17 s  ClockTime = 0 s
+ExecutionTime = 0.18 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -635,7 +635,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0737466, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.0129383, Final residual = 0.00121263, No Iterations 2
 time step continuity errors : sum local = 0.00130549, global = -0.000274362, cumulative = -0.000547809
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00797141, Final residual = 8.86978e-09, No Iterations 5
-ExecutionTime = 0.18 s  ClockTime = 0 s
+ExecutionTime = 0.19 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -661,7 +661,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0706918, Final residual = 1
 GAMG:  Solving for p, Initial residual = 0.012374, Final residual = 0.0010753, No Iterations 2
 time step continuity errors : sum local = 0.00123875, global = -0.000240475, cumulative = -0.000788284
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0075529, Final residual = 1.2378e-09, No Iterations 5
-ExecutionTime = 0.19 s  ClockTime = 0 s
+ExecutionTime = 0.2 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -687,7 +687,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0660235, Final residual = 1
 GAMG:  Solving for p, Initial residual = 0.0118856, Final residual = 0.000963136, No Iterations 2
 time step continuity errors : sum local = 0.00118096, global = -0.000205155, cumulative = -0.000993439
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00717802, Final residual = 2.1731e-09, No Iterations 5
-ExecutionTime = 0.19 s  ClockTime = 0 s
+ExecutionTime = 0.21 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -713,7 +713,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0610494, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.0114288, Final residual = 0.00087827, No Iterations 2
 time step continuity errors : sum local = 0.00113961, global = -0.000177593, cumulative = -0.00117103
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00683313, Final residual = 5.42856e-09, No Iterations 5
-ExecutionTime = 0.19 s  ClockTime = 0 s
+ExecutionTime = 0.21 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -739,7 +739,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0563724, Final residual = 3
 GAMG:  Solving for p, Initial residual = 0.0109438, Final residual = 0.000805745, No Iterations 2
 time step continuity errors : sum local = 0.0011013, global = -0.000159531, cumulative = -0.00133056
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00650977, Final residual = 7.72796e-09, No Iterations 5
-ExecutionTime = 0.21 s  ClockTime = 0 s
+ExecutionTime = 0.22 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -765,7 +765,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0520426, Final residual = 4
 GAMG:  Solving for p, Initial residual = 0.010481, Final residual = 0.000744685, No Iterations 2
 time step continuity errors : sum local = 0.00106834, global = -0.000147232, cumulative = -0.0014778
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00620062, Final residual = 3.3856e-09, No Iterations 5
-ExecutionTime = 0.21 s  ClockTime = 0 s
+ExecutionTime = 0.23 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -791,7 +791,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0480745, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.0100283, Final residual = 0.000693226, No Iterations 2
 time step continuity errors : sum local = 0.00104049, global = -0.000140578, cumulative = -0.00161837
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00590364, Final residual = 8.13077e-09, No Iterations 5
-ExecutionTime = 0.21 s  ClockTime = 0 s
+ExecutionTime = 0.23 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -817,7 +817,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0444257, Final residual = 8
 GAMG:  Solving for p, Initial residual = 0.00962074, Final residual = 0.000649442, No Iterations 2
 time step continuity errors : sum local = 0.00101666, global = -0.000136706, cumulative = -0.00175508
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00561781, Final residual = 5.82113e-09, No Iterations 5
-ExecutionTime = 0.22 s  ClockTime = 0 s
+ExecutionTime = 0.24 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -843,7 +843,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0410488, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00920957, Final residual = 0.000610697, No Iterations 2
 time step continuity errors : sum local = 0.000994264, global = -0.00013307, cumulative = -0.00188815
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00534194, Final residual = 4.74132e-09, No Iterations 5
-ExecutionTime = 0.22 s  ClockTime = 0 s
+ExecutionTime = 0.25 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -869,7 +869,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0378949, Final residual = 3
 GAMG:  Solving for p, Initial residual = 0.00881941, Final residual = 0.000571494, No Iterations 2
 time step continuity errors : sum local = 0.000965317, global = -0.000134002, cumulative = -0.00202215
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00507529, Final residual = 4.02215e-09, No Iterations 5
-ExecutionTime = 0.22 s  ClockTime = 0 s
+ExecutionTime = 0.26 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -895,7 +895,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0348756, Final residual = 2
 GAMG:  Solving for p, Initial residual = 0.00844309, Final residual = 0.000537433, No Iterations 2
 time step continuity errors : sum local = 0.000939533, global = -0.000112868, cumulative = -0.00213502
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00481752, Final residual = 3.49509e-09, No Iterations 5
-ExecutionTime = 0.23 s  ClockTime = 0 s
+ExecutionTime = 0.27 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -921,7 +921,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0322969, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.00806387, Final residual = 0.000497512, No Iterations 2
 time step continuity errors : sum local = 0.000898646, global = -9.91444e-05, cumulative = -0.00223416
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00456749, Final residual = 3.10358e-09, No Iterations 5
-ExecutionTime = 0.24 s  ClockTime = 0 s
+ExecutionTime = 0.27 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -947,7 +947,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0296887, Final residual = 4
 GAMG:  Solving for p, Initial residual = 0.00770493, Final residual = 0.000758997, No Iterations 1
 time step continuity errors : sum local = 0.001413, global = 3.83146e-05, cumulative = -0.00219585
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0043259, Final residual = 2.77629e-09, No Iterations 5
-ExecutionTime = 0.24 s  ClockTime = 0 s
+ExecutionTime = 0.28 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -973,7 +973,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.024124, Final residual = 4.
 GAMG:  Solving for p, Initial residual = 0.00759328, Final residual = 0.000605526, No Iterations 2
 time step continuity errors : sum local = 0.0011483, global = -0.00028104, cumulative = -0.00247689
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00409052, Final residual = 2.48059e-09, No Iterations 5
-ExecutionTime = 0.25 s  ClockTime = 0 s
+ExecutionTime = 0.29 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -999,7 +999,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0264802, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00697126, Final residual = 0.000438034, No Iterations 2
 time step continuity errors : sum local = 0.000861615, global = -6.8073e-05, cumulative = -0.00254496
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00386545, Final residual = 2.20698e-09, No Iterations 5
-ExecutionTime = 0.25 s  ClockTime = 0 s
+ExecutionTime = 0.3 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1025,7 +1025,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0250238, Final residual = 4
 GAMG:  Solving for p, Initial residual = 0.00665943, Final residual = 0.000632512, No Iterations 1
 time step continuity errors : sum local = 0.00127837, global = 5.84197e-05, cumulative = -0.00248654
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0036486, Final residual = 1.97806e-09, No Iterations 5
-ExecutionTime = 0.26 s  ClockTime = 0 s
+ExecutionTime = 0.31 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1051,7 +1051,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0197777, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.00654643, Final residual = 0.000474697, No Iterations 2
 time step continuity errors : sum local = 0.000973199, global = -0.000204997, cumulative = -0.00269154
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0034381, Final residual = 1.80136e-09, No Iterations 5
-ExecutionTime = 0.27 s  ClockTime = 0 s
+ExecutionTime = 0.31 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1077,7 +1077,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0202109, Final residual = 6
 GAMG:  Solving for p, Initial residual = 0.00600329, Final residual = 0.000573424, No Iterations 1
 time step continuity errors : sum local = 0.00120777, global = 3.70258e-06, cumulative = -0.00268784
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0032375, Final residual = 1.65147e-09, No Iterations 5
-ExecutionTime = 0.27 s  ClockTime = 0 s
+ExecutionTime = 0.32 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1103,7 +1103,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0166722, Final residual = 8
 GAMG:  Solving for p, Initial residual = 0.00586803, Final residual = 0.000423794, No Iterations 2
 time step continuity errors : sum local = 0.000904866, global = -0.000196418, cumulative = -0.00288425
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00304347, Final residual = 9.21936e-09, No Iterations 4
-ExecutionTime = 0.28 s  ClockTime = 0 s
+ExecutionTime = 0.33 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1129,7 +1129,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0174817, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.00542105, Final residual = 0.000515637, No Iterations 1
 time step continuity errors : sum local = 0.00112738, global = -4.3335e-07, cumulative = -0.00288469
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00285854, Final residual = 8.3549e-09, No Iterations 4
-ExecutionTime = 0.28 s  ClockTime = 0 s
+ExecutionTime = 0.34 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1155,7 +1155,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0142036, Final residual = 9
 GAMG:  Solving for p, Initial residual = 0.00527062, Final residual = 0.00036764, No Iterations 2
 time step continuity errors : sum local = 0.00081344, global = -0.000169297, cumulative = -0.00305398
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00268007, Final residual = 7.569e-09, No Iterations 4
-ExecutionTime = 0.28 s  ClockTime = 0 s
+ExecutionTime = 0.35 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1181,7 +1181,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0146161, Final residual = 7
 GAMG:  Solving for p, Initial residual = 0.00486659, Final residual = 0.000463527, No Iterations 1
 time step continuity errors : sum local = 0.00104587, global = -4.58448e-06, cumulative = -0.00305857
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00251017, Final residual = 6.76669e-09, No Iterations 4
-ExecutionTime = 0.29 s  ClockTime = 0 s
+ExecutionTime = 0.36 s  ClockTime = 0 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1207,7 +1207,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0118665, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00469545, Final residual = 0.00032762, No Iterations 2
 time step continuity errors : sum local = 0.000746896, global = -0.000160255, cumulative = -0.00321882
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00234692, Final residual = 6.05485e-09, No Iterations 4
-ExecutionTime = 0.29 s  ClockTime = 0 s
+ExecutionTime = 0.36 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1233,7 +1233,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0121138, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00434448, Final residual = 0.000423406, No Iterations 1
 time step continuity errors : sum local = 0.00098051, global = -8.94178e-06, cumulative = -0.00322777
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00219177, Final residual = 5.389e-09, No Iterations 4
-ExecutionTime = 0.3 s  ClockTime = 0 s
+ExecutionTime = 0.37 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1259,7 +1259,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00989907, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00416144, Final residual = 0.000296405, No Iterations 2
 time step continuity errors : sum local = 0.000692794, global = -0.00017158, cumulative = -0.00339935
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00204327, Final residual = 4.82055e-09, No Iterations 4
-ExecutionTime = 0.3 s  ClockTime = 0 s
+ExecutionTime = 0.38 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1285,7 +1285,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00995299, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00386632, Final residual = 0.000233849, No Iterations 2
 time step continuity errors : sum local = 0.000553491, global = -7.47054e-05, cumulative = -0.00347405
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00190241, Final residual = 4.30877e-09, No Iterations 4
-ExecutionTime = 0.31 s  ClockTime = 0 s
+ExecutionTime = 0.39 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1311,7 +1311,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00982009, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00365035, Final residual = 0.000353531, No Iterations 1
 time step continuity errors : sum local = 0.000846752, global = 3.87622e-06, cumulative = -0.00347018
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00176843, Final residual = 3.83396e-09, No Iterations 4
-ExecutionTime = 0.31 s  ClockTime = 0 s
+ExecutionTime = 0.4 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1337,7 +1337,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00767076, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00347864, Final residual = 0.000244713, No Iterations 2
 time step continuity errors : sum local = 0.000590328, global = -0.000131256, cumulative = -0.00360143
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00164095, Final residual = 3.43589e-09, No Iterations 4
-ExecutionTime = 0.32 s  ClockTime = 0 s
+ExecutionTime = 0.4 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1363,7 +1363,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00762669, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00323173, Final residual = 0.000202091, No Iterations 2
 time step continuity errors : sum local = 0.000491953, global = -8.70984e-05, cumulative = -0.00368853
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00152041, Final residual = 3.06759e-09, No Iterations 4
-ExecutionTime = 0.32 s  ClockTime = 0 s
+ExecutionTime = 0.41 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1389,7 +1389,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00717804, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00305472, Final residual = 0.000184482, No Iterations 2
 time step continuity errors : sum local = 0.00045277, global = -8.48825e-05, cumulative = -0.00377341
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00140622, Final residual = 2.73586e-09, No Iterations 4
-ExecutionTime = 0.33 s  ClockTime = 0 s
+ExecutionTime = 0.42 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1415,7 +1415,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00651287, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00287404, Final residual = 0.000172892, No Iterations 2
 time step continuity errors : sum local = 0.000427382, global = -7.95397e-05, cumulative = -0.00385295
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00129825, Final residual = 2.43345e-09, No Iterations 4
-ExecutionTime = 0.33 s  ClockTime = 0 s
+ExecutionTime = 0.43 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1441,7 +1441,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00593517, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00269934, Final residual = 0.000162724, No Iterations 2
 time step continuity errors : sum local = 0.000404927, global = -7.26056e-05, cumulative = -0.00392556
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00119632, Final residual = 2.15934e-09, No Iterations 4
-ExecutionTime = 0.34 s  ClockTime = 0 s
+ExecutionTime = 0.44 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1467,7 +1467,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00542079, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00253344, Final residual = 0.000153435, No Iterations 2
 time step continuity errors : sum local = 0.000384134, global = -6.56284e-05, cumulative = -0.00399119
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00110027, Final residual = 9.08843e-09, No Iterations 4
-ExecutionTime = 0.34 s  ClockTime = 0 s
+ExecutionTime = 0.45 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1493,7 +1493,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00495225, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00237524, Final residual = 0.000144747, No Iterations 2
 time step continuity errors : sum local = 0.000364381, global = -5.89267e-05, cumulative = -0.00405011
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.0010099, Final residual = 8.09729e-09, No Iterations 4
-ExecutionTime = 0.35 s  ClockTime = 0 s
+ExecutionTime = 0.46 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1519,7 +1519,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00452584, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00222803, Final residual = 0.000136314, No Iterations 2
 time step continuity errors : sum local = 0.000344862, global = -5.27276e-05, cumulative = -0.00410284
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000925039, Final residual = 7.21606e-09, No Iterations 4
-ExecutionTime = 0.36 s  ClockTime = 0 s
+ExecutionTime = 0.47 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1545,7 +1545,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00413516, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00208637, Final residual = 0.000128188, No Iterations 2
 time step continuity errors : sum local = 0.000325757, global = -6.33046e-05, cumulative = -0.00416614
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000845439, Final residual = 6.42092e-09, No Iterations 4
-ExecutionTime = 0.38 s  ClockTime = 0 s
+ExecutionTime = 0.48 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1571,7 +1571,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0037391, Final residual = 3
 GAMG:  Solving for p, Initial residual = 0.00194886, Final residual = 0.000122303, No Iterations 2
 time step continuity errors : sum local = 0.000311977, global = -6.11809e-05, cumulative = -0.00422733
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000770941, Final residual = 5.70546e-09, No Iterations 4
-ExecutionTime = 0.39 s  ClockTime = 0 s
+ExecutionTime = 0.48 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1597,7 +1597,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00345598, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00182191, Final residual = 0.000115229, No Iterations 2
 time step continuity errors : sum local = 0.000295033, global = -5.86811e-05, cumulative = -0.00428601
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000701336, Final residual = 5.04732e-09, No Iterations 4
-ExecutionTime = 0.4 s  ClockTime = 0 s
+ExecutionTime = 0.49 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1623,7 +1623,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00319079, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00170162, Final residual = 0.000108277, No Iterations 2
 time step continuity errors : sum local = 0.0002782, global = -5.66419e-05, cumulative = -0.00434265
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000636401, Final residual = 4.45378e-09, No Iterations 4
-ExecutionTime = 0.41 s  ClockTime = 0 s
+ExecutionTime = 0.5 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1649,7 +1649,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00292798, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00158607, Final residual = 0.000102176, No Iterations 2
 time step continuity errors : sum local = 0.00026334, global = -5.43361e-05, cumulative = -0.00439699
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000575947, Final residual = 3.91788e-09, No Iterations 4
-ExecutionTime = 0.42 s  ClockTime = 0 s
+ExecutionTime = 0.51 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1675,7 +1675,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0026862, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00147568, Final residual = 9.67413e-05, No Iterations 2
 time step continuity errors : sum local = 0.00025002, global = -5.16927e-05, cumulative = -0.00444868
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000519805, Final residual = 3.44098e-09, No Iterations 4
-ExecutionTime = 0.43 s  ClockTime = 1 s
+ExecutionTime = 0.53 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1701,7 +1701,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0024692, Final residual = 5
 GAMG:  Solving for p, Initial residual = 0.00137133, Final residual = 9.17886e-05, No Iterations 2
 time step continuity errors : sum local = 0.000237793, global = -4.88968e-05, cumulative = -0.00449757
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000467769, Final residual = 3.02053e-09, No Iterations 4
-ExecutionTime = 0.45 s  ClockTime = 1 s
+ExecutionTime = 0.54 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1727,7 +1727,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.002278, Final residual = 5.
 GAMG:  Solving for p, Initial residual = 0.00127317, Final residual = 8.7177e-05, No Iterations 2
 time step continuity errors : sum local = 0.000226324, global = -4.6043e-05, cumulative = -0.00454362
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000419662, Final residual = 2.65403e-09, No Iterations 4
-ExecutionTime = 0.46 s  ClockTime = 1 s
+ExecutionTime = 0.54 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1753,7 +1753,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00211924, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00118016, Final residual = 8.27682e-05, No Iterations 2
 time step continuity errors : sum local = 0.000215276, global = -4.32212e-05, cumulative = -0.00458684
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00037532, Final residual = 2.33824e-09, No Iterations 4
-ExecutionTime = 0.46 s  ClockTime = 1 s
+ExecutionTime = 0.55 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1779,7 +1779,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00198016, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00109272, Final residual = 7.84673e-05, No Iterations 2
 time step continuity errors : sum local = 0.000204423, global = -4.04084e-05, cumulative = -0.00462725
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000334555, Final residual = 9.69263e-09, No Iterations 3
-ExecutionTime = 0.47 s  ClockTime = 1 s
+ExecutionTime = 0.56 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1805,7 +1805,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00185437, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.0010105, Final residual = 7.42987e-05, No Iterations 2
 time step continuity errors : sum local = 0.000193841, global = -3.76191e-05, cumulative = -0.00466487
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000297211, Final residual = 8.56055e-09, No Iterations 3
-ExecutionTime = 0.49 s  ClockTime = 1 s
+ExecutionTime = 0.57 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1831,7 +1831,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0017381, Final residual = 6
 GAMG:  Solving for p, Initial residual = 0.00093326, Final residual = 7.02241e-05, No Iterations 2
 time step continuity errors : sum local = 0.000183438, global = -3.48787e-05, cumulative = -0.00469974
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000263127, Final residual = 7.54628e-09, No Iterations 3
-ExecutionTime = 0.5 s  ClockTime = 1 s
+ExecutionTime = 0.58 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1857,7 +1857,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00162933, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000860921, Final residual = 6.63759e-05, No Iterations 2
 time step continuity errors : sum local = 0.000173571, global = -3.21865e-05, cumulative = -0.00473193
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000232159, Final residual = 6.65636e-09, No Iterations 3
-ExecutionTime = 0.51 s  ClockTime = 1 s
+ExecutionTime = 0.59 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1883,7 +1883,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00152803, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000793045, Final residual = 6.26219e-05, No Iterations 2
 time step continuity errors : sum local = 0.000163906, global = -2.94971e-05, cumulative = -0.00476143
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000204127, Final residual = 5.86899e-09, No Iterations 3
-ExecutionTime = 0.51 s  ClockTime = 1 s
+ExecutionTime = 0.6 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1909,7 +1909,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00143873, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000730747, Final residual = 5.90426e-05, No Iterations 2
 time step continuity errors : sum local = 0.00015466, global = -2.68682e-05, cumulative = -0.0047883
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000178916, Final residual = 5.17275e-09, No Iterations 3
-ExecutionTime = 0.52 s  ClockTime = 1 s
+ExecutionTime = 0.61 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1935,7 +1935,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00136064, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000674165, Final residual = 5.55853e-05, No Iterations 2
 time step continuity errors : sum local = 0.000145701, global = -2.41052e-05, cumulative = -0.0048124
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.00015636, Final residual = 4.56806e-09, No Iterations 3
-ExecutionTime = 0.52 s  ClockTime = 1 s
+ExecutionTime = 0.62 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1961,7 +1961,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0012886, Final residual = 8
 GAMG:  Solving for p, Initial residual = 0.000621178, Final residual = 5.21429e-05, No Iterations 2
 time step continuity errors : sum local = 0.000136754, global = -2.14193e-05, cumulative = -0.00483382
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000136336, Final residual = 4.05696e-09, No Iterations 3
-ExecutionTime = 0.53 s  ClockTime = 1 s
+ExecutionTime = 0.63 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -1987,7 +1987,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00122307, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00057184, Final residual = 4.75938e-05, No Iterations 2
 time step continuity errors : sum local = 0.000124878, global = -1.64233e-05, cumulative = -0.00485024
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000118695, Final residual = 3.6452e-09, No Iterations 3
-ExecutionTime = 0.53 s  ClockTime = 1 s
+ExecutionTime = 0.64 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2013,7 +2013,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00118498, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000526137, Final residual = 4.4173e-05, No Iterations 2
 time step continuity errors : sum local = 0.000115942, global = -1.34472e-05, cumulative = -0.00486369
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 0.000103316, Final residual = 3.33323e-09, No Iterations 3
-ExecutionTime = 0.54 s  ClockTime = 1 s
+ExecutionTime = 0.65 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2039,7 +2039,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00112005, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.00048294, Final residual = 4.0931e-05, No Iterations 2
 time step continuity errors : sum local = 0.000107464, global = -1.07158e-05, cumulative = -0.00487441
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 9.00483e-05, Final residual = 3.14602e-09, No Iterations 3
-ExecutionTime = 0.54 s  ClockTime = 1 s
+ExecutionTime = 0.66 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2065,7 +2065,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00107083, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000443051, Final residual = 3.86105e-05, No Iterations 2
 time step continuity errors : sum local = 0.000101392, global = -8.98722e-06, cumulative = -0.00488339
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 7.87714e-05, Final residual = 3.16671e-09, No Iterations 3
-ExecutionTime = 0.55 s  ClockTime = 1 s
+ExecutionTime = 0.67 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2091,7 +2091,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00102597, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000406247, Final residual = 3.65126e-05, No Iterations 2
 time step continuity errors : sum local = 9.58951e-05, global = -6.98066e-06, cumulative = -0.00489038
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.93265e-05, Final residual = 3.30749e-09, No Iterations 3
-ExecutionTime = 0.55 s  ClockTime = 1 s
+ExecutionTime = 0.68 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2117,7 +2117,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000985396, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000372563, Final residual = 3.46727e-05, No Iterations 2
 time step continuity errors : sum local = 9.10679e-05, global = -5.08645e-06, cumulative = -0.00489546
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.16387e-05, Final residual = 3.5259e-09, No Iterations 3
-ExecutionTime = 0.56 s  ClockTime = 1 s
+ExecutionTime = 0.68 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2143,7 +2143,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000944253, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000341496, Final residual = 3.30301e-05, No Iterations 2
 time step continuity errors : sum local = 8.67534e-05, global = -3.61549e-06, cumulative = -0.00489908
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.55072e-05, Final residual = 3.81076e-09, No Iterations 3
-ExecutionTime = 0.56 s  ClockTime = 1 s
+ExecutionTime = 0.69 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2169,7 +2169,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000904179, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000313156, Final residual = 1.58877e-05, No Iterations 3
 time step continuity errors : sum local = 4.17269e-05, global = -9.67606e-07, cumulative = -0.00490004
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.08226e-05, Final residual = 4.15508e-09, No Iterations 3
-ExecutionTime = 0.57 s  ClockTime = 1 s
+ExecutionTime = 0.7 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2195,7 +2195,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000922092, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000292937, Final residual = 1.5056e-05, No Iterations 3
 time step continuity errors : sum local = 3.95385e-05, global = 5.4326e-08, cumulative = -0.00489999
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.74978e-05, Final residual = 4.68485e-09, No Iterations 3
-ExecutionTime = 0.57 s  ClockTime = 1 s
+ExecutionTime = 0.72 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2221,7 +2221,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000870019, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000265443, Final residual = 1.42654e-05, No Iterations 3
 time step continuity errors : sum local = 3.74587e-05, global = 5.91032e-07, cumulative = -0.0048994
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.53897e-05, Final residual = 5.44229e-09, No Iterations 3
-ExecutionTime = 0.58 s  ClockTime = 1 s
+ExecutionTime = 0.73 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2247,7 +2247,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000827377, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000242443, Final residual = 1.31517e-05, No Iterations 3
 time step continuity errors : sum local = 3.45289e-05, global = -1.60685e-06, cumulative = -0.00490101
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.44125e-05, Final residual = 6.35201e-09, No Iterations 3
-ExecutionTime = 0.59 s  ClockTime = 1 s
+ExecutionTime = 0.74 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2273,7 +2273,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00079079, Final residual = 
 GAMG:  Solving for p, Initial residual = 0.000222316, Final residual = 1.23924e-05, No Iterations 3
 time step continuity errors : sum local = 3.2529e-05, global = -2.34619e-06, cumulative = -0.00490335
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.45236e-05, Final residual = 6.80492e-09, No Iterations 3
-ExecutionTime = 0.6 s  ClockTime = 1 s
+ExecutionTime = 0.75 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2299,7 +2299,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000747967, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000204403, Final residual = 1.19507e-05, No Iterations 3
 time step continuity errors : sum local = 3.1363e-05, global = -3.30972e-06, cumulative = -0.00490666
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.52449e-05, Final residual = 6.59038e-09, No Iterations 3
-ExecutionTime = 0.6 s  ClockTime = 1 s
+ExecutionTime = 0.77 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2325,7 +2325,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000707635, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000188294, Final residual = 1.15243e-05, No Iterations 3
 time step continuity errors : sum local = 3.02372e-05, global = -3.87406e-06, cumulative = -0.00491054
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.62145e-05, Final residual = 5.9535e-09, No Iterations 3
-ExecutionTime = 0.61 s  ClockTime = 1 s
+ExecutionTime = 0.78 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2351,7 +2351,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000671066, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000174075, Final residual = 1.10192e-05, No Iterations 3
 time step continuity errors : sum local = 2.89049e-05, global = -4.11351e-06, cumulative = -0.00491465
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.72637e-05, Final residual = 5.2332e-09, No Iterations 3
-ExecutionTime = 0.62 s  ClockTime = 1 s
+ExecutionTime = 0.79 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2377,7 +2377,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000635643, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000161875, Final residual = 1.05507e-05, No Iterations 3
 time step continuity errors : sum local = 2.7669e-05, global = -4.25888e-06, cumulative = -0.00491891
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.82718e-05, Final residual = 4.60878e-09, No Iterations 3
-ExecutionTime = 0.63 s  ClockTime = 1 s
+ExecutionTime = 0.8 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2403,7 +2403,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000603069, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000151459, Final residual = 1.01449e-05, No Iterations 3
 time step continuity errors : sum local = 2.6598e-05, global = -4.3605e-06, cumulative = -0.00492327
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.91435e-05, Final residual = 4.12919e-09, No Iterations 3
-ExecutionTime = 0.64 s  ClockTime = 1 s
+ExecutionTime = 0.81 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2429,7 +2429,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000572312, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000143601, Final residual = 9.69437e-06, No Iterations 3
 time step continuity errors : sum local = 2.541e-05, global = -4.27923e-06, cumulative = -0.00492755
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.98049e-05, Final residual = 3.75064e-09, No Iterations 3
-ExecutionTime = 0.65 s  ClockTime = 1 s
+ExecutionTime = 0.82 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2455,7 +2455,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000541904, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000137439, Final residual = 9.18653e-06, No Iterations 3
 time step continuity errors : sum local = 2.40724e-05, global = -4.0627e-06, cumulative = -0.00493161
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.02044e-05, Final residual = 3.44329e-09, No Iterations 3
-ExecutionTime = 0.67 s  ClockTime = 1 s
+ExecutionTime = 0.83 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2481,7 +2481,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000516451, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000132146, Final residual = 8.69135e-06, No Iterations 3
 time step continuity errors : sum local = 2.27685e-05, global = -3.80108e-06, cumulative = -0.00493541
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.03297e-05, Final residual = 3.18427e-09, No Iterations 3
-ExecutionTime = 0.68 s  ClockTime = 1 s
+ExecutionTime = 0.84 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2507,7 +2507,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000492229, Final residual =
 GAMG:  Solving for p, Initial residual = 0.00012725, Final residual = 8.23103e-06, No Iterations 3
 time step continuity errors : sum local = 2.15567e-05, global = -3.56671e-06, cumulative = -0.00493898
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.01731e-05, Final residual = 2.95733e-09, No Iterations 3
-ExecutionTime = 0.69 s  ClockTime = 1 s
+ExecutionTime = 0.85 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2533,7 +2533,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000468477, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000122655, Final residual = 7.76476e-06, No Iterations 3
 time step continuity errors : sum local = 2.033e-05, global = -3.31551e-06, cumulative = -0.00494229
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.97536e-05, Final residual = 2.74884e-09, No Iterations 3
-ExecutionTime = 0.7 s  ClockTime = 1 s
+ExecutionTime = 0.86 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2559,7 +2559,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000445949, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000118507, Final residual = 7.32155e-06, No Iterations 3
 time step continuity errors : sum local = 1.91644e-05, global = -3.03474e-06, cumulative = -0.00494533
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.90988e-05, Final residual = 2.55619e-09, No Iterations 3
-ExecutionTime = 0.72 s  ClockTime = 1 s
+ExecutionTime = 0.87 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2585,7 +2585,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000424015, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000114536, Final residual = 6.8864e-06, No Iterations 3
 time step continuity errors : sum local = 1.80205e-05, global = -2.78966e-06, cumulative = -0.00494812
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.8236e-05, Final residual = 2.37731e-09, No Iterations 3
-ExecutionTime = 0.73 s  ClockTime = 1 s
+ExecutionTime = 0.89 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2611,7 +2611,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000402849, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000110797, Final residual = 1.07565e-05, No Iterations 2
 time step continuity errors : sum local = 2.81405e-05, global = 2.41097e-06, cumulative = -0.00494571
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.71998e-05, Final residual = 2.21568e-09, No Iterations 3
-ExecutionTime = 0.74 s  ClockTime = 1 s
+ExecutionTime = 0.91 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2637,7 +2637,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000343512, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000106418, Final residual = 6.5893e-06, No Iterations 3
 time step continuity errors : sum local = 1.72359e-05, global = -2.7468e-06, cumulative = -0.00494845
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.60002e-05, Final residual = 2.05345e-09, No Iterations 3
-ExecutionTime = 0.75 s  ClockTime = 1 s
+ExecutionTime = 0.92 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2663,7 +2663,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000389555, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000105794, Final residual = 9.92723e-06, No Iterations 2
 time step continuity errors : sum local = 2.59573e-05, global = 2.20168e-06, cumulative = -0.00494625
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.46876e-05, Final residual = 1.91344e-09, No Iterations 3
-ExecutionTime = 0.76 s  ClockTime = 1 s
+ExecutionTime = 0.93 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2689,7 +2689,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000325382, Final residual =
 GAMG:  Solving for p, Initial residual = 0.000100993, Final residual = 9.88009e-06, No Iterations 2
 time step continuity errors : sum local = 2.583e-05, global = 3.11649e-06, cumulative = -0.00494314
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.32616e-05, Final residual = 1.77602e-09, No Iterations 3
-ExecutionTime = 0.77 s  ClockTime = 1 s
+ExecutionTime = 0.94 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2715,7 +2715,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000310828, Final residual =
 GAMG:  Solving for p, Initial residual = 9.78619e-05, Final residual = 9.37021e-06, No Iterations 2
 time step continuity errors : sum local = 2.44909e-05, global = 2.6922e-06, cumulative = -0.00494044
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.17643e-05, Final residual = 1.64764e-09, No Iterations 3
-ExecutionTime = 0.78 s  ClockTime = 1 s
+ExecutionTime = 0.95 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2741,7 +2741,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000311055, Final residual =
 GAMG:  Solving for p, Initial residual = 9.53334e-05, Final residual = 8.86641e-06, No Iterations 2
 time step continuity errors : sum local = 2.31682e-05, global = 2.50502e-06, cumulative = -0.00493794
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.02074e-05, Final residual = 1.52782e-09, No Iterations 3
-ExecutionTime = 0.79 s  ClockTime = 1 s
+ExecutionTime = 0.96 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2767,7 +2767,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000291755, Final residual =
 GAMG:  Solving for p, Initial residual = 9.23954e-05, Final residual = 8.3724e-06, No Iterations 2
 time step continuity errors : sum local = 2.18724e-05, global = 2.1009e-06, cumulative = -0.00493584
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.86049e-05, Final residual = 1.41867e-09, No Iterations 3
-ExecutionTime = 0.8 s  ClockTime = 1 s
+ExecutionTime = 0.97 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2793,7 +2793,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000279712, Final residual =
 GAMG:  Solving for p, Initial residual = 8.93794e-05, Final residual = 7.86686e-06, No Iterations 2
 time step continuity errors : sum local = 2.0547e-05, global = 2.31824e-06, cumulative = -0.00493352
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.69747e-05, Final residual = 1.31705e-09, No Iterations 3
-ExecutionTime = 0.8 s  ClockTime = 1 s
+ExecutionTime = 0.99 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2819,7 +2819,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0002553, Final residual = 4
 GAMG:  Solving for p, Initial residual = 8.61562e-05, Final residual = 7.42587e-06, No Iterations 2
 time step continuity errors : sum local = 1.93915e-05, global = 2.07299e-06, cumulative = -0.00493145
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.53317e-05, Final residual = 1.22211e-09, No Iterations 3
-ExecutionTime = 0.81 s  ClockTime = 1 s
+ExecutionTime = 1 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2845,7 +2845,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000243594, Final residual =
 GAMG:  Solving for p, Initial residual = 8.30354e-05, Final residual = 7.00142e-06, No Iterations 2
 time step continuity errors : sum local = 1.82795e-05, global = 2.11277e-06, cumulative = -0.00492933
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.3685e-05, Final residual = 1.13379e-09, No Iterations 3
-ExecutionTime = 0.82 s  ClockTime = 1 s
+ExecutionTime = 1.01 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2871,7 +2871,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000229516, Final residual =
 GAMG:  Solving for p, Initial residual = 7.99731e-05, Final residual = 6.62363e-06, No Iterations 2
 time step continuity errors : sum local = 1.729e-05, global = 2.05621e-06, cumulative = -0.00492728
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.20461e-05, Final residual = 1.05168e-09, No Iterations 3
-ExecutionTime = 0.82 s  ClockTime = 1 s
+ExecutionTime = 1.03 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2897,7 +2897,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000217199, Final residual =
 GAMG:  Solving for p, Initial residual = 7.69201e-05, Final residual = 6.26289e-06, No Iterations 2
 time step continuity errors : sum local = 1.63454e-05, global = 2.02288e-06, cumulative = -0.00492526
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.04253e-05, Final residual = 9.75199e-10, No Iterations 3
-ExecutionTime = 0.83 s  ClockTime = 1 s
+ExecutionTime = 1.04 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2923,7 +2923,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000205275, Final residual =
 GAMG:  Solving for p, Initial residual = 7.38639e-05, Final residual = 5.92062e-06, No Iterations 2
 time step continuity errors : sum local = 1.54495e-05, global = 1.94946e-06, cumulative = -0.00492331
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.88312e-05, Final residual = 9.03604e-10, No Iterations 3
-ExecutionTime = 0.84 s  ClockTime = 1 s
+ExecutionTime = 1.06 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2949,7 +2949,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000194023, Final residual =
 GAMG:  Solving for p, Initial residual = 7.08314e-05, Final residual = 5.59417e-06, No Iterations 2
 time step continuity errors : sum local = 1.45952e-05, global = 1.8698e-06, cumulative = -0.00492144
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.72709e-05, Final residual = 8.36571e-10, No Iterations 3
-ExecutionTime = 0.85 s  ClockTime = 1 s
+ExecutionTime = 1.07 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -2975,7 +2975,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000183231, Final residual =
 GAMG:  Solving for p, Initial residual = 6.78571e-05, Final residual = 5.29309e-06, No Iterations 2
 time step continuity errors : sum local = 1.38075e-05, global = 1.78171e-06, cumulative = -0.00491965
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.57505e-05, Final residual = 7.74467e-10, No Iterations 3
-ExecutionTime = 0.86 s  ClockTime = 1 s
+ExecutionTime = 1.08 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3001,7 +3001,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00017285, Final residual = 
 GAMG:  Solving for p, Initial residual = 6.49293e-05, Final residual = 5.00909e-06, No Iterations 2
 time step continuity errors : sum local = 1.30648e-05, global = 1.69174e-06, cumulative = -0.00491796
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.42747e-05, Final residual = 7.16135e-10, No Iterations 3
-ExecutionTime = 0.87 s  ClockTime = 1 s
+ExecutionTime = 1.1 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3027,7 +3027,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000162981, Final residual =
 GAMG:  Solving for p, Initial residual = 6.20712e-05, Final residual = 4.74149e-06, No Iterations 2
 time step continuity errors : sum local = 1.23651e-05, global = 1.60288e-06, cumulative = -0.00491636
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.28473e-05, Final residual = 6.61488e-10, No Iterations 3
-ExecutionTime = 0.88 s  ClockTime = 1 s
+ExecutionTime = 1.11 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3053,7 +3053,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000153616, Final residual =
 GAMG:  Solving for p, Initial residual = 5.92778e-05, Final residual = 4.49328e-06, No Iterations 2
 time step continuity errors : sum local = 1.17162e-05, global = 1.51705e-06, cumulative = -0.00491484
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.14712e-05, Final residual = 6.10562e-10, No Iterations 3
-ExecutionTime = 0.88 s  ClockTime = 1 s
+ExecutionTime = 1.12 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3079,7 +3079,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000144796, Final residual =
 GAMG:  Solving for p, Initial residual = 5.659e-05, Final residual = 4.25869e-06, No Iterations 2
 time step continuity errors : sum local = 1.11031e-05, global = 1.43504e-06, cumulative = -0.00491341
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.01487e-05, Final residual = 9.47751e-09, No Iterations 3
-ExecutionTime = 0.9 s  ClockTime = 1 s
+ExecutionTime = 1.13 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3105,7 +3105,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000136502, Final residual =
 GAMG:  Solving for p, Initial residual = 5.39799e-05, Final residual = 4.03722e-06, No Iterations 2
 time step continuity errors : sum local = 1.05245e-05, global = 1.35707e-06, cumulative = -0.00491205
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.88802e-05, Final residual = 8.85746e-09, No Iterations 3
-ExecutionTime = 0.92 s  ClockTime = 1 s
+ExecutionTime = 1.14 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3131,7 +3131,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000128692, Final residual =
 GAMG:  Solving for p, Initial residual = 5.14588e-05, Final residual = 3.82687e-06, No Iterations 2
 time step continuity errors : sum local = 9.97505e-06, global = 1.28289e-06, cumulative = -0.00491077
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.76681e-05, Final residual = 8.26686e-09, No Iterations 3
-ExecutionTime = 0.93 s  ClockTime = 1 s
+ExecutionTime = 1.15 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3157,7 +3157,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00012131, Final residual = 
 GAMG:  Solving for p, Initial residual = 4.90087e-05, Final residual = 3.63329e-06, No Iterations 2
 time step continuity errors : sum local = 9.46947e-06, global = 1.23645e-06, cumulative = -0.00490953
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.65127e-05, Final residual = 7.70659e-09, No Iterations 3
-ExecutionTime = 0.93 s  ClockTime = 1 s
+ExecutionTime = 1.16 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3183,7 +3183,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000114357, Final residual =
 GAMG:  Solving for p, Initial residual = 4.6623e-05, Final residual = 3.44769e-06, No Iterations 2
 time step continuity errors : sum local = 8.98485e-06, global = 1.16967e-06, cumulative = -0.00490836
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.5414e-05, Final residual = 7.17575e-09, No Iterations 3
-ExecutionTime = 0.94 s  ClockTime = 1 s
+ExecutionTime = 1.18 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3209,7 +3209,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000107913, Final residual =
 GAMG:  Solving for p, Initial residual = 4.43331e-05, Final residual = 3.26911e-06, No Iterations 2
 time step continuity errors : sum local = 8.51868e-06, global = 1.08149e-06, cumulative = -0.00490728
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.43715e-05, Final residual = 6.67406e-09, No Iterations 3
-ExecutionTime = 0.95 s  ClockTime = 1 s
+ExecutionTime = 1.19 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3235,7 +3235,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000101893, Final residual =
 GAMG:  Solving for p, Initial residual = 4.21464e-05, Final residual = 3.09972e-06, No Iterations 2
 time step continuity errors : sum local = 8.07656e-06, global = 1.01715e-06, cumulative = -0.00490626
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.33843e-05, Final residual = 6.20123e-09, No Iterations 3
-ExecutionTime = 0.97 s  ClockTime = 1 s
+ExecutionTime = 1.2 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3261,7 +3261,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 9.6187e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 4.004e-05, Final residual = 2.93669e-06, No Iterations 2
 time step continuity errors : sum local = 7.65116e-06, global = 9.59955e-07, cumulative = -0.0049053
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.24513e-05, Final residual = 5.75634e-09, No Iterations 3
-ExecutionTime = 0.99 s  ClockTime = 1 s
+ExecutionTime = 1.23 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3287,7 +3287,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 9.08678e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.80153e-05, Final residual = 2.78317e-06, No Iterations 2
 time step continuity errors : sum local = 7.25063e-06, global = 9.06855e-07, cumulative = -0.0049044
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.15712e-05, Final residual = 5.33806e-09, No Iterations 3
-ExecutionTime = 1.02 s  ClockTime = 1 s
+ExecutionTime = 1.3 s  ClockTime = 1 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3313,7 +3313,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 8.58932e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.61061e-05, Final residual = 2.66354e-06, No Iterations 2
 time step continuity errors : sum local = 6.93847e-06, global = 8.5733e-07, cumulative = -0.00490354
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.07427e-05, Final residual = 4.94591e-09, No Iterations 3
-ExecutionTime = 1.05 s  ClockTime = 1 s
+ExecutionTime = 1.43 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3339,7 +3339,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 8.12687e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.43062e-05, Final residual = 2.56788e-06, No Iterations 2
 time step continuity errors : sum local = 6.68884e-06, global = 7.9953e-07, cumulative = -0.00490274
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 9.96496e-06, Final residual = 4.59022e-09, No Iterations 3
-ExecutionTime = 1.09 s  ClockTime = 1 s
+ExecutionTime = 1.61 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3365,7 +3365,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 7.66852e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.25775e-05, Final residual = 2.47014e-06, No Iterations 2
 time step continuity errors : sum local = 6.43384e-06, global = 7.57005e-07, cumulative = -0.00490198
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 9.23304e-06, Final residual = 4.24187e-09, No Iterations 3
-ExecutionTime = 1.13 s  ClockTime = 1 s
+ExecutionTime = 1.69 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3391,7 +3391,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 7.25727e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.092e-05, Final residual = 2.37748e-06, No Iterations 2
 time step continuity errors : sum local = 6.19213e-06, global = 7.20349e-07, cumulative = -0.00490126
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 8.54671e-06, Final residual = 3.91526e-09, No Iterations 3
-ExecutionTime = 1.14 s  ClockTime = 1 s
+ExecutionTime = 1.71 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3417,7 +3417,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 6.86966e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 2.93372e-05, Final residual = 2.29214e-06, No Iterations 2
 time step continuity errors : sum local = 5.96954e-06, global = 6.92936e-07, cumulative = -0.00490057
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 7.90478e-06, Final residual = 3.61221e-09, No Iterations 3
-ExecutionTime = 1.15 s  ClockTime = 1 s
+ExecutionTime = 1.72 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3443,7 +3443,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 6.49313e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 2.78235e-05, Final residual = 2.20323e-06, No Iterations 2
 time step continuity errors : sum local = 5.73769e-06, global = 6.67385e-07, cumulative = -0.0048999
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 7.30558e-06, Final residual = 3.33125e-09, No Iterations 3
-ExecutionTime = 1.16 s  ClockTime = 1 s
+ExecutionTime = 1.73 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3469,7 +3469,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 6.15418e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 2.63687e-05, Final residual = 2.11632e-06, No Iterations 2
 time step continuity errors : sum local = 5.51109e-06, global = 6.43926e-07, cumulative = -0.00489926
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.74723e-06, Final residual = 3.07055e-09, No Iterations 3
-ExecutionTime = 1.17 s  ClockTime = 1 s
+ExecutionTime = 1.75 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3495,7 +3495,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 5.841e-05, Final residual = 7
 GAMG:  Solving for p, Initial residual = 2.49821e-05, Final residual = 2.03518e-06, No Iterations 2
 time step continuity errors : sum local = 5.29955e-06, global = 6.2143e-07, cumulative = -0.00489864
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.22772e-06, Final residual = 2.82859e-09, No Iterations 3
-ExecutionTime = 1.18 s  ClockTime = 1 s
+ExecutionTime = 1.77 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3521,7 +3521,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 5.5454e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 2.36748e-05, Final residual = 1.95495e-06, No Iterations 2
 time step continuity errors : sum local = 5.09044e-06, global = 5.90442e-07, cumulative = -0.00489805
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.74505e-06, Final residual = 2.60416e-09, No Iterations 3
-ExecutionTime = 1.2 s  ClockTime = 1 s
+ExecutionTime = 1.78 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3547,7 +3547,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 5.27264e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 2.24371e-05, Final residual = 1.88371e-06, No Iterations 2
 time step continuity errors : sum local = 4.90474e-06, global = 5.86793e-07, cumulative = -0.00489746
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.29706e-06, Final residual = 9.38067e-09, No Iterations 2
-ExecutionTime = 1.21 s  ClockTime = 1 s
+ExecutionTime = 1.79 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3573,7 +3573,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 4.99773e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 2.12599e-05, Final residual = 1.81045e-06, No Iterations 2
 time step continuity errors : sum local = 4.71382e-06, global = 5.59609e-07, cumulative = -0.0048969
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.88166e-06, Final residual = 8.60781e-09, No Iterations 2
-ExecutionTime = 1.25 s  ClockTime = 1 s
+ExecutionTime = 1.8 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3599,7 +3599,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 4.7594e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 2.01625e-05, Final residual = 1.74228e-06, No Iterations 2
 time step continuity errors : sum local = 4.53616e-06, global = 5.35601e-07, cumulative = -0.00489636
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.49732e-06, Final residual = 7.91453e-09, No Iterations 2
-ExecutionTime = 1.29 s  ClockTime = 1 s
+ExecutionTime = 1.82 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3625,7 +3625,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 4.51577e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.91302e-05, Final residual = 1.67526e-06, No Iterations 2
 time step continuity errors : sum local = 4.36154e-06, global = 5.13343e-07, cumulative = -0.00489585
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.14201e-06, Final residual = 7.27813e-09, No Iterations 2
-ExecutionTime = 1.52 s  ClockTime = 2 s
+ExecutionTime = 1.83 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3651,7 +3651,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 4.28625e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.81537e-05, Final residual = 1.61016e-06, No Iterations 2
 time step continuity errors : sum local = 4.19194e-06, global = 4.9422e-07, cumulative = -0.00489536
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.8138e-06, Final residual = 6.69148e-09, No Iterations 2
-ExecutionTime = 1.55 s  ClockTime = 2 s
+ExecutionTime = 1.84 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3677,7 +3677,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 4.0733e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 1.72292e-05, Final residual = 1.5478e-06, No Iterations 2
 time step continuity errors : sum local = 4.02948e-06, global = 4.77902e-07, cumulative = -0.00489488
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.51086e-06, Final residual = 6.15053e-09, No Iterations 2
-ExecutionTime = 1.58 s  ClockTime = 2 s
+ExecutionTime = 1.85 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3703,7 +3703,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.87361e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.63515e-05, Final residual = 1.48814e-06, No Iterations 2
 time step continuity errors : sum local = 3.87406e-06, global = 4.63412e-07, cumulative = -0.00489441
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.23148e-06, Final residual = 5.65223e-09, No Iterations 2
-ExecutionTime = 1.63 s  ClockTime = 2 s
+ExecutionTime = 1.87 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3729,7 +3729,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.68583e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.55175e-05, Final residual = 1.43082e-06, No Iterations 2
 time step continuity errors : sum local = 3.72476e-06, global = 4.49882e-07, cumulative = -0.00489396
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.97403e-06, Final residual = 5.19366e-09, No Iterations 2
-ExecutionTime = 1.74 s  ClockTime = 2 s
+ExecutionTime = 1.88 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3755,7 +3755,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.51172e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.47293e-05, Final residual = 1.37625e-06, No Iterations 2
 time step continuity errors : sum local = 3.58262e-06, global = 4.38428e-07, cumulative = -0.00489353
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.73696e-06, Final residual = 4.77193e-09, No Iterations 2
-ExecutionTime = 1.83 s  ClockTime = 2 s
+ExecutionTime = 1.89 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3781,7 +3781,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.34967e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.39849e-05, Final residual = 1.32422e-06, No Iterations 2
 time step continuity errors : sum local = 3.4471e-06, global = 4.25296e-07, cumulative = -0.0048931
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.51884e-06, Final residual = 4.38445e-09, No Iterations 2
-ExecutionTime = 2 s  ClockTime = 2 s
+ExecutionTime = 1.9 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3807,7 +3807,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.19738e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.32796e-05, Final residual = 1.27435e-06, No Iterations 2
 time step continuity errors : sum local = 3.31721e-06, global = 4.11846e-07, cumulative = -0.00489269
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.31829e-06, Final residual = 4.02866e-09, No Iterations 2
-ExecutionTime = 2.13 s  ClockTime = 2 s
+ExecutionTime = 1.92 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3833,7 +3833,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.05367e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.26141e-05, Final residual = 1.22633e-06, No Iterations 2
 time step continuity errors : sum local = 3.19218e-06, global = 3.9833e-07, cumulative = -0.00489229
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 2.13401e-06, Final residual = 3.70196e-09, No Iterations 2
-ExecutionTime = 2.28 s  ClockTime = 2 s
+ExecutionTime = 1.93 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3859,7 +3859,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.91801e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.19867e-05, Final residual = 1.18062e-06, No Iterations 2
 time step continuity errors : sum local = 3.07312e-06, global = 3.85945e-07, cumulative = -0.00489191
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.96477e-06, Final residual = 3.40206e-09, No Iterations 2
-ExecutionTime = 2.34 s  ClockTime = 2 s
+ExecutionTime = 1.94 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3885,7 +3885,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.78789e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.13959e-05, Final residual = 1.13693e-06, No Iterations 2
 time step continuity errors : sum local = 2.95936e-06, global = 3.73318e-07, cumulative = -0.00489153
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.80944e-06, Final residual = 3.12675e-09, No Iterations 2
-ExecutionTime = 2.36 s  ClockTime = 2 s
+ExecutionTime = 1.96 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3911,7 +3911,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.66606e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.08348e-05, Final residual = 6.96915e-07, No Iterations 3
 time step continuity errors : sum local = 1.814e-06, global = -2.62625e-07, cumulative = -0.00489179
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.66843e-06, Final residual = 2.87993e-09, No Iterations 2
-ExecutionTime = 2.43 s  ClockTime = 2 s
+ExecutionTime = 1.98 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3937,7 +3937,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 3.03301e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 1.05013e-05, Final residual = 9.62468e-07, No Iterations 2
 time step continuity errors : sum local = 2.50517e-06, global = 1.74007e-07, cumulative = -0.00489162
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.53598e-06, Final residual = 2.644e-09, No Iterations 2
-ExecutionTime = 2.48 s  ClockTime = 3 s
+ExecutionTime = 1.99 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3963,7 +3963,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.4588e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 9.79408e-06, Final residual = 9.70494e-07, No Iterations 2
 time step continuity errors : sum local = 2.52603e-06, global = 2.6171e-07, cumulative = -0.00489136
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.41783e-06, Final residual = 2.57871e-09, No Iterations 2
-ExecutionTime = 2.53 s  ClockTime = 3 s
+ExecutionTime = 2.01 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -3989,7 +3989,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.24819e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 9.25575e-06, Final residual = 5.79234e-07, No Iterations 3
 time step continuity errors : sum local = 1.50763e-06, global = -1.88652e-07, cumulative = -0.00489155
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.305e-06, Final residual = 2.20707e-09, No Iterations 2
-ExecutionTime = 2.56 s  ClockTime = 3 s
+ExecutionTime = 2.03 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4015,7 +4015,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.53967e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 8.95878e-06, Final residual = 8.29286e-07, No Iterations 2
 time step continuity errors : sum local = 2.15844e-06, global = 1.63279e-07, cumulative = -0.00489138
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.20387e-06, Final residual = 2.1377e-09, No Iterations 2
-ExecutionTime = 2.58 s  ClockTime = 3 s
+ExecutionTime = 2.05 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4041,7 +4041,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.08936e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 8.36752e-06, Final residual = 5.13176e-07, No Iterations 3
 time step continuity errors : sum local = 1.33567e-06, global = -1.46697e-07, cumulative = -0.00489153
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.11025e-06, Final residual = 1.9527e-09, No Iterations 2
-ExecutionTime = 2.59 s  ClockTime = 3 s
+ExecutionTime = 2.07 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4067,7 +4067,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.27523e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 8.06337e-06, Final residual = 7.54367e-07, No Iterations 2
 time step continuity errors : sum local = 1.96341e-06, global = 1.56369e-07, cumulative = -0.00489137
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 1.02286e-06, Final residual = 1.76249e-09, No Iterations 2
-ExecutionTime = 2.62 s  ClockTime = 3 s
+ExecutionTime = 2.08 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4093,7 +4093,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.89628e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 7.55254e-06, Final residual = 4.66249e-07, No Iterations 3
 time step continuity errors : sum local = 1.21351e-06, global = -1.19723e-07, cumulative = -0.00489149
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 9.45363e-07, Final residual = 1.59931e-09, No Iterations 2
-ExecutionTime = 2.69 s  ClockTime = 3 s
+ExecutionTime = 2.1 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4119,7 +4119,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 2.07171e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 7.28503e-06, Final residual = 6.91365e-07, No Iterations 2
 time step continuity errors : sum local = 1.7994e-06, global = 1.51104e-07, cumulative = -0.00489134
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 8.73345e-07, Final residual = 1.45816e-09, No Iterations 2
-ExecutionTime = 2.76 s  ClockTime = 3 s
+ExecutionTime = 2.13 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4145,7 +4145,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.73582e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 6.83123e-06, Final residual = 4.31096e-07, No Iterations 3
 time step continuity errors : sum local = 1.122e-06, global = -1.04021e-07, cumulative = -0.00489145
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 8.09935e-07, Final residual = 1.33898e-09, No Iterations 2
-ExecutionTime = 2.81 s  ClockTime = 3 s
+ExecutionTime = 2.18 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4171,7 +4171,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.90096e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 6.59323e-06, Final residual = 6.3466e-07, No Iterations 2
 time step continuity errors : sum local = 1.65179e-06, global = 1.58718e-07, cumulative = -0.00489129
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 7.50613e-07, Final residual = 1.23168e-09, No Iterations 2
-ExecutionTime = 2.83 s  ClockTime = 3 s
+ExecutionTime = 2.2 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4197,7 +4197,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.59672e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 6.18641e-06, Final residual = 4.03841e-07, No Iterations 3
 time step continuity errors : sum local = 1.05105e-06, global = -9.51855e-08, cumulative = -0.00489138
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.98342e-07, Final residual = 1.13844e-09, No Iterations 2
-ExecutionTime = 2.88 s  ClockTime = 3 s
+ExecutionTime = 2.22 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4223,7 +4223,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.77203e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 5.98087e-06, Final residual = 5.80435e-07, No Iterations 2
 time step continuity errors : sum local = 1.51064e-06, global = 1.39231e-07, cumulative = -0.00489124
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.49047e-07, Final residual = 9.21325e-09, No Iterations 2
-ExecutionTime = 2.91 s  ClockTime = 3 s
+ExecutionTime = 2.23 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4249,7 +4249,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.47893e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 5.62e-06, Final residual = 3.6899e-07, No Iterations 3
 time step continuity errors : sum local = 9.60333e-07, global = -7.22171e-08, cumulative = -0.00489132
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 6.05483e-07, Final residual = 8.2196e-09, No Iterations 2
-ExecutionTime = 2.96 s  ClockTime = 3 s
+ExecutionTime = 2.24 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4275,7 +4275,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.62141e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 5.43294e-06, Final residual = 5.31174e-07, No Iterations 2
 time step continuity errors : sum local = 1.38242e-06, global = 1.25395e-07, cumulative = -0.00489119
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.64073e-07, Final residual = 7.42689e-09, No Iterations 2
-ExecutionTime = 3.03 s  ClockTime = 3 s
+ExecutionTime = 2.25 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4301,7 +4301,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.36503e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 5.12196e-06, Final residual = 3.36825e-07, No Iterations 3
 time step continuity errors : sum local = 8.76612e-07, global = -5.45229e-08, cumulative = -0.00489125
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 5.27356e-07, Final residual = 6.82041e-09, No Iterations 2
-ExecutionTime = 3.09 s  ClockTime = 3 s
+ExecutionTime = 2.28 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4327,7 +4327,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.49066e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 4.99899e-06, Final residual = 4.83241e-07, No Iterations 2
 time step continuity errors : sum local = 1.25766e-06, global = 7.30202e-08, cumulative = -0.00489117
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.94337e-07, Final residual = 5.43416e-09, No Iterations 2
-ExecutionTime = 3.19 s  ClockTime = 3 s
+ExecutionTime = 2.29 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4353,7 +4353,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.25026e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 4.69773e-06, Final residual = 2.92489e-07, No Iterations 3
 time step continuity errors : sum local = 7.61217e-07, global = -1.53858e-08, cumulative = -0.00489119
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.614e-07, Final residual = 5.04241e-09, No Iterations 2
-ExecutionTime = 3.29 s  ClockTime = 3 s
+ExecutionTime = 2.31 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4379,7 +4379,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.3238e-05, Final residual = 
 GAMG:  Solving for p, Initial residual = 4.50693e-06, Final residual = 4.40938e-07, No Iterations 2
 time step continuity errors : sum local = 1.14756e-06, global = 8.10865e-08, cumulative = -0.00489111
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 4.28675e-07, Final residual = 4.69036e-09, No Iterations 2
-ExecutionTime = 3.32 s  ClockTime = 3 s
+ExecutionTime = 2.32 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4405,7 +4405,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.13716e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 4.25909e-06, Final residual = 2.71731e-07, No Iterations 3
 time step continuity errors : sum local = 7.07189e-07, global = -1.28733e-08, cumulative = -0.00489112
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.98435e-07, Final residual = 9.55775e-09, No Iterations 1
-ExecutionTime = 3.42 s  ClockTime = 3 s
+ExecutionTime = 2.33 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4431,7 +4431,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.22238e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 4.08721e-06, Final residual = 4.04078e-07, No Iterations 2
 time step continuity errors : sum local = 1.05162e-06, global = 7.60371e-08, cumulative = -0.00489104
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.71251e-07, Final residual = 8.85227e-09, No Iterations 1
-ExecutionTime = 3.47 s  ClockTime = 4 s
+ExecutionTime = 2.35 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4457,7 +4457,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.05411e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.87009e-06, Final residual = 2.49815e-07, No Iterations 3
 time step continuity errors : sum local = 6.50148e-07, global = -7.89044e-09, cumulative = -0.00489105
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.46935e-07, Final residual = 8.12297e-09, No Iterations 1
-ExecutionTime = 3.54 s  ClockTime = 4 s
+ExecutionTime = 2.36 s  ClockTime = 2 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4483,7 +4483,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 1.13255e-05, Final residual =
 GAMG:  Solving for p, Initial residual = 3.72523e-06, Final residual = 3.71675e-07, No Iterations 2
 time step continuity errors : sum local = 9.67289e-07, global = 7.21592e-08, cumulative = -0.00489098
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.24486e-07, Final residual = 7.45365e-09, No Iterations 1
-ExecutionTime = 3.55 s  ClockTime = 4 s
+ExecutionTime = 2.37 s  ClockTime = 3 s
 
 forceCoeffs forceCoeffs1 write:
     Coefficient	Total	Pressure	Viscous	Internal
@@ -4509,7 +4509,7 @@ DILUPBiCGStab:  Solving for Uz, Initial residual = 9.81353e-06, Final residual =
 GAMG:  Solving for p, Initial residual = 3.53867e-06, Final residual = 2.3043e-07, No Iterations 3
 time step continuity errors : sum local = 5.99695e-07, global = -3.81588e-09, cumulative = -0.00489098
 DILUPBiCGStab:  Solving for nuTilda, Initial residual = 3.04953e-07, Final residual = 6.87047e-09, No Iterations 1
-ExecutionTime = 3.58 s  ClockTime = 4 s
+ExecutionTime = 2.39 s  ClockTime = 3 s
 
 
 SIMPLE solution converged in 170 iterations

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -13,6 +12,40 @@ from PyFoam.RunDictionary.ParsedParameterFile import ParsedBoundaryDict
 from .of_runner import run_of_command
 
 logger = logging.getLogger(__name__)
+
+MINIMAL_CONTROL_DICT = """/*--------------------------------*- C++ -*----------------------------------*\\
+| =========                 |                                                 |
+| \\\\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\\\    /   O peration     | Version:  v2412                                 |
+|   \\\\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\\\/     M anipulation  |                                                 |
+\\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     rhoSimpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         1;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   1;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+// ************************************************************************* //
+"""
 
 
 def set_patch_type_empty(boundary_file: Path, patch_name: str = "defaultFaces") -> None:
@@ -38,7 +71,7 @@ def set_patch_type_empty(boundary_file: Path, patch_name: str = "defaultFaces") 
 
 
 class MeshManager:
-    """Manage conversion and caching of Plot3D meshes into OpenFOAM polyMesh dirs."""
+    """Manage conversion and caching of Plot3D and pre-built OpenFOAM polyMesh dirs."""
 
     def __init__(
         self,
@@ -53,8 +86,9 @@ class MeshManager:
 
     @staticmethod
     def get_mesh_id(mesh_filename: str) -> str:
-        """Derive a clean folder identifier from a mesh filename."""
-        return Path(mesh_filename).stem
+        """Derive a clean folder identifier from a mesh filename or pre-converted ID."""
+        clean_name = mesh_filename.strip().rstrip("/\\")
+        return Path(clean_name).stem
 
     def get_cached_polymesh_path(self, mesh_filename: str) -> Path:
         """Return the expected path to the cached `polyMesh` directory."""
@@ -62,16 +96,90 @@ class MeshManager:
         return self.converted_dir / mesh_id / "polyMesh"
 
     def is_cached(self, mesh_filename: str) -> bool:
-        """Return True if a converted `polyMesh` already exists in cache."""
+        """Return True if a converted/pre-built `polyMesh` already exists in `converted/`."""
         polymesh_dir = self.get_cached_polymesh_path(mesh_filename)
         return (polymesh_dir / "boundary").is_file()
 
+    def has_raw_source(self, mesh_filename: str) -> bool:
+        """Return True if a raw mesh file exists in `meshes/raw/`."""
+        return (self.raw_dir / mesh_filename).is_file()
+
+    def ensure_check_mesh_log(self, mesh_filename: str, force: bool = False) -> Path:
+        """Ensure `meshes/converted/<mesh_id>/logs/log.checkMesh` exists for post-processing."""
+        mesh_id = self.get_mesh_id(mesh_filename)
+        target_mesh_dir = self.converted_dir / mesh_id
+        polymesh_dir = target_mesh_dir / "polyMesh"
+        target_logs = target_mesh_dir / "logs"
+        check_log = target_logs / "log.checkMesh"
+
+        if not (polymesh_dir / "boundary").is_file():
+            raise FileNotFoundError(f"Cannot run checkMesh: polyMesh not found at {polymesh_dir}")
+
+        if check_log.is_file() and not force:
+            return check_log
+
+        logger.info("Generating missing checkMesh log for '%s'...", mesh_id)
+        with tempfile.TemporaryDirectory(prefix=f"of_check_{mesh_id}_") as tmp:
+            work_dir = Path(tmp) / "case"
+            (work_dir / "system").mkdir(parents=True)
+            (work_dir / "constant").mkdir(parents=True)
+
+            template_ctrl = self.template_dir / "system" / "controlDict"
+            if template_ctrl.is_file():
+                shutil.copy2(template_ctrl, work_dir / "system" / "controlDict")
+            else:
+                (work_dir / "system" / "controlDict").write_text(
+                    MINIMAL_CONTROL_DICT, encoding="utf-8"
+                )
+
+            shutil.copytree(polymesh_dir, work_dir / "constant" / "polyMesh")
+            run_of_command(["checkMesh"], cwd=work_dir, log_name="checkMesh")
+
+            generated_log = work_dir / "log.checkMesh"
+            if generated_log.is_file():
+                target_logs.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(generated_log, check_log)
+
+        return check_log
+
     def ensure_converted(self, mesh_filename: str, force: bool = False) -> Path:
-        """Ensure a raw Plot3D mesh is converted and cached; return its `polyMesh` path."""
+        """Ensure a mesh is ready in `converted/<mesh_id>/polyMesh` and return its path.
+
+        Supports both:
+        - Raw Plot3D meshes in `meshes/raw/<mesh_filename>` (converted & cached).
+        - Pre-built OpenFOAM meshes placed directly in `meshes/converted/<mesh_id>/polyMesh`
+          (e.g., generated via `blockMesh` without a `raw/` source file).
+        """
         polymesh_dir = self.get_cached_polymesh_path(mesh_filename)
-        if self.is_cached(mesh_filename) and not force:
-            logger.info("Using cached polyMesh for '%s': %s", mesh_filename, polymesh_dir)
+        cached = self.is_cached(mesh_filename)
+        has_raw = self.has_raw_source(mesh_filename)
+
+        if cached and not has_raw:
+            if force:
+                logger.info(
+                    "Mesh '%s' is pre-built in %s (no raw source to reconvert); refreshing checkMesh log.",
+                    mesh_filename,
+                    polymesh_dir,
+                )
+            else:
+                logger.info(
+                    "Using pre-converted polyMesh for '%s': %s",
+                    mesh_filename,
+                    polymesh_dir,
+                )
+            self.ensure_check_mesh_log(mesh_filename, force=force)
             return polymesh_dir
+
+        if cached and not force:
+            logger.info("Using cached polyMesh for '%s': %s", mesh_filename, polymesh_dir)
+            self.ensure_check_mesh_log(mesh_filename, force=False)
+            return polymesh_dir
+
+        if not has_raw:
+            raise FileNotFoundError(
+                f"Mesh '{mesh_filename}' not found in raw directory ({self.raw_dir / mesh_filename}) "
+                f"and no pre-converted polyMesh exists at {polymesh_dir}."
+            )
 
         return self._convert_mesh(mesh_filename)
 
@@ -152,7 +260,7 @@ class MeshManager:
         case_dir: Path,
         force_reconvert: bool = False,
     ) -> Path:
-        """Copy the cached `polyMesh` into `<case_dir>/constant/polyMesh`."""
+        """Copy the cached/pre-built `polyMesh` into `<case_dir>/constant/polyMesh`."""
         cached_polymesh = self.ensure_converted(mesh_filename, force=force_reconvert)
         dest_polymesh = Path(case_dir) / "constant" / "polyMesh"
         dest_polymesh.parent.mkdir(parents=True, exist_ok=True)
@@ -164,13 +272,28 @@ class MeshManager:
         logger.info("Copied polyMesh for '%s' into %s", mesh_filename, dest_polymesh)
         return dest_polymesh
 
+    def list_available_meshes(self, raw_pattern: str = "*.p3dfmt") -> list[str]:
+        """List all available raw mesh filenames and standalone pre-converted mesh IDs."""
+        available: dict[str, str] = {}
+
+        if self.raw_dir.is_dir():
+            for raw_file in sorted(self.raw_dir.glob(raw_pattern)):
+                available[raw_file.stem] = raw_file.name
+
+        if self.converted_dir.is_dir():
+            for sub in sorted(self.converted_dir.iterdir()):
+                if sub.is_dir() and (sub / "polyMesh" / "boundary").is_file():
+                    available.setdefault(sub.name, sub.name)
+
+        return list(available.values())
+
     def convert_all_raw(
         self,
         pattern: str = "*.p3dfmt",
         force: bool = False,
     ) -> list[Path]:
         """Batch-convert all matching raw mesh files in `meshes/raw/`."""
-        raw_files = sorted(self.raw_dir.glob(pattern))
+        raw_files = sorted(self.raw_dir.glob(pattern)) if self.raw_dir.is_dir() else []
         if not raw_files:
             logger.warning("No files matching '%s' found in %s", pattern, self.raw_dir)
             return []
@@ -180,7 +303,7 @@ class MeshManager:
 
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Convert and cache NASA TMR Plot3D meshes for OpenFOAM."
+        description="Convert and cache NASA TMR Plot3D meshes (or validate pre-converted polyMesh dirs)."
     )
     parser.add_argument(
         "--meshes-dir",
@@ -192,12 +315,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         "--mesh",
         type=str,
         default=None,
-        help="Single mesh filename inside meshes/raw/ to convert. If omitted, converts all *.p3dfmt.",
+        help="Single mesh filename in raw/ or pre-converted ID in converted/. If omitted, converts all *.p3dfmt.",
     )
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Force reconversion even if a cached polyMesh already exists.",
+        help="Force reconversion (for raw meshes) or refresh checkMesh log (for pre-converted meshes).",
     )
     return parser
 
