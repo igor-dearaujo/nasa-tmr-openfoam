@@ -1,0 +1,116 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       volScalarField;
+    location    "0";
+    object      yPlus;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    outlet
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    top
+    {
+        type            calculated;
+        value           uniform 0;
+    }
+    plate
+    {
+        type            calculated;
+        value           nonuniform List<scalar> 
+56
+(
+78.4967
+73.5849
+69.2909
+66.0337
+63.8099
+62.461
+61.7394
+61.3547
+61.0612
+60.7217
+60.3008
+59.8185
+59.3104
+58.8062
+58.3239
+57.8712
+57.449
+57.0552
+56.6873
+56.3431
+56.0208
+55.7189
+55.446
+55.1923
+54.9352
+54.675
+54.4121
+54.146
+53.8764
+53.6029
+53.3255
+53.0441
+52.7589
+52.4702
+52.1782
+51.8834
+51.5862
+51.2872
+50.9867
+50.6854
+50.3836
+50.0819
+49.7807
+49.4794
+49.1698
+48.8588
+48.5717
+48.3068
+48.0628
+47.8375
+47.6291
+47.4341
+47.2549
+47.0726
+46.9447
+46.6907
+)
+;
+    }
+    symmetry
+    {
+        type            symmetryPlane;
+    }
+    defaultFaces
+    {
+        type            empty;
+    }
+}
+
+
+// ************************************************************************* //

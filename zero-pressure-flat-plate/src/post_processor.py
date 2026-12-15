@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
+
 import numpy as np
 import pandas as pd
 
@@ -18,7 +20,7 @@ from .case_workflow import METADATA_FILENAME, RunConfig, load_study_config
 logger = logging.getLogger(__name__)
 
 # Default NASA TMR 2DZP freestream conditions (M_inf = 0.2, Re_L = 5e6 on L = 1 m)
-DEFAULT_RHO_INF = 1.176592
+DEFAULT_RHO_INF = 1.0 #because OF use kinematic properties
 DEFAULT_U_INF = 69.4448
 DEFAULT_Q_INF = 0.5 * DEFAULT_RHO_INF * (DEFAULT_U_INF**2)
 

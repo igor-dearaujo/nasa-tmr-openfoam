@@ -1,0 +1,13 @@
+{
+  "run_name": "SA_L2",
+  "base_case": "SA",
+  "nasa_level": 2,
+  "target_yplus": 0.3,
+  "init_from": "SA_L1",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA L2 (69x49)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 15.99,
+  "completed_at_utc": "2026-12-15T20:09:47.939328+00:00"
+}

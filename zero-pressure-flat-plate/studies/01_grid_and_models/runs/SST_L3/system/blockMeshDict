@@ -1,0 +1,203 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   0.333333333333333;
+
+// ======================= CONTROLES DA MALHA ============================== //
+// Nivel NASA TMR: 1 (35x25), 2 (69x49), 3 (137x97), 4 (273x193), 5 (545x385)
+nasaLevel       3;
+
+// y+ alvo no centro da 1a celula em xRef
+// Dica: use ~0.3 se quiser garantir y+_max < 1 ate no bordo de ataque;
+//       use 0.05 para reproduzir o padrao fino do tutorial/NASA TMR.
+targetYPlus     0.3;
+
+// Condicoes de referencia (NASA TMR 2DZP: M=0.2, Re_L=5e6 em L=1 m)
+UInf            69.4448;        // [m/s]
+nu              1.388896e-5;    // [m^2/s] (= UInf * 1.0 / 5e6)
+xRef            1.0;            // [m] posicao x usada para estimar Cf e y+
+// ========================================================================= //
+
+// Numero de celulas derivado automaticamente do nivel NASA
+// (ou substitua diretamente por inteiros se quiser uma malha intermediaria)
+nxUpstream      #eval "6  * pow(2, $nasaLevel - 1)";
+nxPlate         #eval "28 * pow(2, $nasaLevel - 1)";
+nz              #eval "24 * pow(2, $nasaLevel - 1)";
+
+// Calcula GRADING exato para atingir targetYPlus na altura fisica Lz = 3*scale
+GRADING #codeStream
+{
+    codeInclude
+    #{
+        #include <cmath>
+    #};
+
+    code
+    #{
+        const scalar targetYPlus = dict.get<scalar>("targetYPlus");
+        const scalar UInf        = dict.get<scalar>("UInf");
+        const scalar nu          = dict.get<scalar>("nu");
+        const scalar xRef        = dict.get<scalar>("xRef");
+        const scalar scaleVal    = dict.get<scalar>("scale");
+        const label  nz          = label(std::round(dict.get<scalar>("nz")));
+
+        const scalar Lz = 3.0 * scaleVal;
+
+        // Correlacao de Schlichting para placa plana turbulenta
+        const scalar Rex  = UInf * xRef / nu;
+        const scalar Cf   = std::pow(2.0 * std::log10(Rex) - 0.65, -2.3);
+        const scalar uTau = UInf * std::sqrt(0.5 * Cf);
+
+        // Altura da 1a celula (centro da celula em dy1/2)
+        const scalar dy1 = 2.0 * targetYPlus * nu / uTau;
+        const scalar S   = Lz / dy1;
+
+        scalar R = 1.0;
+        scalar r = 1.0;
+
+        if (S > scalar(nz))
+        {
+            // Resolve (r^nz - 1)/(r - 1) = S por bisseccao em (1, S^(1/(nz-1)))
+            scalar rLo = 1.0;
+            scalar rHi = std::pow(S, 1.0 / scalar(nz - 1));
+
+            for (int iter = 0; iter < 80; ++iter)
+            {
+                const scalar rMid = 0.5 * (rLo + rHi);
+                const scalar sumVal =
+                    (std::abs(rMid - 1.0) < 1e-12)
+                    ? scalar(nz)
+                    : (std::pow(rMid, nz) - 1.0) / (rMid - 1.0);
+
+                if (sumVal < S)
+                {
+                    rLo = rMid;
+                }
+                else
+                {
+                    rHi = rMid;
+                }
+            }
+
+            r = 0.5 * (rLo + rHi);
+            R = std::pow(r, nz - 1);
+        }
+
+        Info<< nl
+            << "=== blockMeshDict auto-grading ===" << nl
+            << "  nasaLevel      = " << dict.get<scalar>("nasaLevel") << nl
+            << "  nz             = " << nz << nl
+            << "  Re_x(xRef)     = " << Rex << nl
+            << "  Cf_est(xRef)   = " << Cf << nl
+            << "  uTau_est       = " << uTau << " m/s" << nl
+            << "  dy1 (1st cell) = " << dy1 << " m (target y+ = " << targetYPlus << ")" << nl
+            << "  growth ratio r = " << r << " (ideal <= 1.20)" << nl
+            << "  GRADING (R)    = " << R << nl
+            << "==================================" << nl << endl;
+
+        os << R;
+    #};
+};
+
+vertices
+(
+    (-1 -3 0)
+    ( 0 -3 0)
+    ( 6 -3 0)
+    ( 6 -3 3)
+    ( 0 -3 3)
+    (-1 -3 3)
+
+    (-1  0 0)
+    ( 0  0 0)
+    ( 6  0 0)
+    ( 6  0 3)
+    ( 0  0 3)
+    (-1  0 3)
+);
+
+blocks
+(
+    hex (6 7 10 11 0 1 4 5) ($nxUpstream $nz 1) simpleGrading (((1 9 0.15)(0.1 3 0.9)) $GRADING 1)
+    hex (7 8  9 10 1 2 3 4) ($nxPlate    $nz 1) simpleGrading (((0.1 22 1.5)(0.35 23 7)(0.515 12 1)) $GRADING 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (6 0 5 11)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+            (8 9 3 2)
+        );
+    }
+    top
+    {
+        type patch;
+        faces
+        (
+            (11 5 4 10)
+            (10 4 3 9)
+        );
+    }
+    plate
+    {
+        type wall;
+        faces
+        (
+            (7 8 2 1)
+        );
+    }
+    symmetry
+    {
+        type symmetryPlane;
+        faces
+        (
+            (6 7 1 0)
+        );
+    }
+    defaultFaces
+    {
+        type empty;
+        faces
+        (
+            (0 1 4 5)
+            (1 2 3 4)
+            (6 11 10 7)
+            (7 10 9 8)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+
+// ************************************************************************* //

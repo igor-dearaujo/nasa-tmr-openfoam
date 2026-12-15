@@ -52,8 +52,8 @@ boundaryField
 
     plate
     {
-        type            nutUSpaldingWallFunction;
-        value           $internalField;
+        type            nutkWallFunction;
+        value           uniform 0;
 
     }
 

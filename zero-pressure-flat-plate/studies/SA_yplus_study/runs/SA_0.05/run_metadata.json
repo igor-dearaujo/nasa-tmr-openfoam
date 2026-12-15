@@ -1,0 +1,13 @@
+{
+  "run_name": "SA_0.05",
+  "base_case": "SA",
+  "nasa_level": 3,
+  "target_yplus": 0.05,
+  "init_from": null,
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA 0.05 y+",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 21.02,
+  "completed_at_utc": "2026-12-13T18:52:29.744300+00:00"
+}

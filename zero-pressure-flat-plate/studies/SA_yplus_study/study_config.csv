@@ -1,0 +1,8 @@
+run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
+SA_0.05,SA,3,0.05,,4,true,SA 0.05 y+
+SA_0.3,SA,3,0.3,SA_0.05,4,true,SA 0.3 y+
+SA_1.0,SA,3,1.0,SA_0.3,4,true,SA 1.0 y+
+SA_5.0,SA,3,5.0,SA_1.0,4,true,SA 5.0 y+
+SA_10.0,SA,3,10.0,SA_5.0,4,true,SA 10.0 y+
+SA_30.0,SA,3,30.0,SA_10.0,4,true,SA 30.0 y+
+SA_100.0,SA,3,30.0,SA_30.0,4,true,SA 100.0 y+

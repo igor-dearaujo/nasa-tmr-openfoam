@@ -1,0 +1,13 @@
+{
+  "run_name": "Ke_L5",
+  "base_case": "kEpsilon",
+  "nasa_level": 5,
+  "target_yplus": 50.0,
+  "init_from": "Ke_L4",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "Ke_L5 (545x385)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 158.85,
+  "completed_at_utc": "2026-12-13T20:46:17.899576+00:00"
+}

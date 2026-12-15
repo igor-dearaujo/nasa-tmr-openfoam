@@ -1,0 +1,13 @@
+{
+  "run_name": "SA_100.0",
+  "base_case": "SA",
+  "nasa_level": 3,
+  "target_yplus": 30.0,
+  "init_from": "SA_30.0",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SA 100.0 y+",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 10.49,
+  "completed_at_utc": "2026-12-13T19:06:12.119822+00:00"
+}
