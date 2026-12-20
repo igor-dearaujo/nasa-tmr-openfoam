@@ -1,0 +1,115 @@
+schema_version: 1
+
+datasets:
+  - file: "cf_convergence.dat"
+    label: "NASA TMR — Cf Convergence (x=0.97)"
+    source: "NASA / Exp"
+    category: "Grid Convergence"
+    base_case: "NASA / Exp"
+    format: "tecplot_dat"
+    columns:
+      col_0: "n_cells"
+      col_1: "h_sq"
+      col_2: "h_norm"
+      col_3: "Cf_at_x"
+    zones:
+      - match: "CFL3D"
+        label: "NASA CFL3D — Cf Convergence"
+      - match: "FUN3D"
+        label: "NASA FUN3D — Cf Convergence"
+
+  - file: "drag_convergence.dat"
+    label: "NASA TMR — CD Convergence"
+    source: "NASA / Exp"
+    category: "Grid Convergence"
+    base_case: "NASA / Exp"
+    format: "tecplot_dat"
+    columns:
+      col_0: "n_cells"
+      col_1: "h_sq"
+      col_2: "h_norm"
+      col_3: "Cd"
+    zones:
+      - match: "CFL3D"
+        label: "NASA CFL3D — CD Convergence"
+      - match: "FUN3D"
+        label: "NASA FUN3D — CD Convergence"
+
+  - file: "cf_plate.dat"
+    label: "NASA TMR — Cf along Plate"
+    source: "NASA / Exp"
+    category: "Wall"
+    base_case: "NASA / Exp"
+    format: "tecplot_dat"
+    columns:
+      col_0: "x"
+      col_1: "Cf"
+    zones:
+      - match: "CFL3D"
+        label: "NASA CFL3D — Cf"
+      - match: "FUN3D"
+        label: "NASA FUN3D — Cf"
+
+  - file: "flatplate_u+y+.dat"
+    label: "NASA TMR — Law of the Wall (x=0.97)"
+    source: "NASA / Exp"
+    category: "BL Profile"
+    base_case: "NASA / Exp"
+    station: "x097"
+    x_pos: 0.97008
+    format: "tecplot_dat"
+    columns:
+      col_0: "log10_y_plus"
+      col_1: "u_plus"
+    transforms:
+      - source: "col_0"
+        target: "y_plus"
+        op: "pow10"
+    zones:
+      - match: "0.97008"
+        label: "NASA TMR (x=0.97008)"
+
+  - file: "mut_0.97.dat"
+    label: "NASA TMR — Eddy Viscosity (x=0.97)"
+    source: "NASA / Exp"
+    category: "BL Profile"
+    base_case: "NASA / Exp"
+    station: "x097"
+    x_pos: 0.97008
+    format: "tecplot_dat"
+    columns:
+      col_0: "x"
+      col_1: "z"
+      col_2: "mut_ratio"
+    zones:
+      - match: "CFL3D"
+        label: "NASA CFL3D — μt/μref (x=0.97)"
+      - match: "FUN3D"
+        label: "NASA FUN3D — μt/μref (x=0.97)"
+
+  - file: "u+y+theory.dat"
+    label: "NASA Theory — Law of the Wall"
+    source: "Theoretical"
+    category: "Theoretical"
+    base_case: "Theoretical"
+    format: "tecplot_dat"
+    reference: "White, F. M., Viscous Fluid Flow, McGraw-Hill, 1974"
+    columns:
+      col_0: "u_plus"
+    series:
+      - source: "col_1"
+        target: "y_plus"
+        op: "pow10"
+        label: "NASA Theory: Inner Law (u+ = y+)"
+      - source: "col_2"
+        target: "y_plus"
+        op: "pow10"
+        label: "NASA Theory: Log Law (κ=0.41, B=5.0)"
+      - source: "col_3"
+        target: "y_plus"
+        op: "pow10"
+        label: "NASA Theory: Spalding (κ=0.40, B=5.5)"
+      - source: "col_4"
+        target: "y_plus"
+        op: "pow10"
+        label: "NASA Theory: Spalding (κ=0.41, B=5.0)"

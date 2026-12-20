@@ -1,0 +1,13 @@
+{
+  "run_name": "Ke_L1",
+  "base_case": "kEpsilon",
+  "nasa_level": 1,
+  "target_yplus": 50.0,
+  "init_from": null,
+  "n_procs": 4,
+  "enabled": true,
+  "label": "k-eps L1 (y+=50)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 8.89,
+  "completed_at_utc": "2026-12-15T20:46:39.575996+00:00"
+}

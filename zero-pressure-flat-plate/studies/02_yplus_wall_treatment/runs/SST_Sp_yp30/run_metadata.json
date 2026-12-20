@@ -1,0 +1,13 @@
+{
+  "run_name": "SST_Sp_yp30",
+  "base_case": "kOmegaSST_Spalding",
+  "nasa_level": 3,
+  "target_yplus": 30.0,
+  "init_from": "SST_Sp_yp15",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SST Spalding (y+=30)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 12.98,
+  "completed_at_utc": "2026-12-15T20:20:16.168972+00:00"
+}

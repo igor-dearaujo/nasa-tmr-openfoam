@@ -1,4 +1,4 @@
-"""Plotting utilities for 2DZP flat plate SA studies and NASA TMR reference data."""
+"""Plotting utilities for 2DZP flat plate studies and NASA TMR reference data."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
 
 from .post_processor import DEFAULT_RHO_INF, DEFAULT_U_INF, RunPostProcessData
 
@@ -77,13 +78,13 @@ def _parse_numeric_blocks(dat_path: Path) -> list[tuple[str, pd.DataFrame]]:
     _flush()
     return blocks
 
+
 def _load_force_coeffs_history(case_dir: Path) -> pd.DataFrame:
     """Load iteration history from any forceCoeffs `.dat` inside `case_dir/postProcessing`."""
     post_dir = Path(case_dir) / "postProcessing"
     if not post_dir.is_dir():
         return pd.DataFrame()
 
-    # Localiza o primeiro functionObject que contenha coefficient.dat ou forceCoeffs.dat
     func_dir: Path | None = None
     for candidate in sorted(post_dir.iterdir()):
         if not candidate.is_dir():
@@ -95,7 +96,6 @@ def _load_force_coeffs_history(case_dir: Path) -> pd.DataFrame:
     if func_dir is None:
         return pd.DataFrame()
 
-    # Ordena subpastas numéricas de tempo (lida com restarts automaticamente)
     time_dirs: list[tuple[float, Path]] = []
     for sub in func_dir.iterdir():
         if sub.is_dir():
@@ -150,7 +150,7 @@ def _load_force_coeffs_history(case_dir: Path) -> pd.DataFrame:
 
 
 class StudyPlotter:
-    """Generate convergence, wall, and boundary-layer plots for 2DZP SA studies."""
+    """Generate convergence, wall, and boundary-layer plots for 2DZP studies."""
 
     def __init__(
         self,
@@ -158,7 +158,7 @@ class StudyPlotter:
         include_nasa: bool = True,
         u_inf: float = DEFAULT_U_INF,
         rho_inf: float = DEFAULT_RHO_INF,
-        mu_ref: float = 1.634163e-5,
+        mu_ref: float = 1.388e-05,
         cf_target_x: float = 0.97008,
     ) -> None:
         self.nasa_ref_dir = Path(nasa_ref_dir) if nasa_ref_dir else None
@@ -310,6 +310,11 @@ class StudyPlotter:
             generated.append(p_cf_plate)
 
         generated.extend(self._plot_profiles(results, out_dir))
+
+        p_uplus = self.plot_uplus_vs_yplus(results, positions=[0.97], out_dir=out_dir, rho=1.0)
+        if p_uplus:
+            generated.append(p_uplus)
+
         return generated
 
     def _plot_cd_convergence(
@@ -356,6 +361,7 @@ class StudyPlotter:
         ax.set_xlim(left=0.0)
         ax.set_xlabel(r"$h = (1/N)^{1/2}$")
         ax.set_ylabel(r"$C_D$")
+        ax.set_ylim(bottom= 0.0026, top= 0.003)
         ax.set_title(r"Drag Coefficient Convergence ($M=0.2$, $Re_L=5\times 10^6$)")
         ax.grid(True, linestyle=":", alpha=0.6)
         ax.legend(fontsize=8)
@@ -441,6 +447,7 @@ class StudyPlotter:
             return None
 
         ax.set_xlim(left=0.0)
+        ax.set_ylim(bottom= 0.0025, top= 0.0028)
         ax.set_xlabel(r"$h = (1/N)^{1/2}$")
         ax.set_ylabel(rf"$C_f$ at $x = {self.cf_target_x:.5f}$")
         ax.set_title(rf"Skin Friction Convergence at $x = {self.cf_target_x:.5f}$")
@@ -590,6 +597,7 @@ class StudyPlotter:
                 fig_m.savefig(m_path)
                 saved.append(m_path)
                 logger.info("Saved plot: %s", m_path)
+            plt.close(fig_m)
 
         return saved
 
@@ -631,7 +639,6 @@ class StudyPlotter:
             )
 
             ax_val.plot(t, val, linewidth=1.5, color="tab:blue", label=f"{col} (final = {val[-1]:.6g})")
-            # Ajusta ylim pelos últimos 80% das iterações para evitar que picos iniciais esmaguem o gráfico
             if len(val) >= 20:
                 tail = val[int(0.2 * len(val)) :]
                 vmin, vmax = float(np.nanmin(tail)), float(np.nanmax(tail))
@@ -667,3 +674,121 @@ class StudyPlotter:
             saved.append(out_path)
 
         return saved
+
+    @staticmethod
+    def _read_kinematic_viscosity(case_dir: Path, default_nu: float = 1.388896e-5) -> float:
+        """Read `nu` from `constant/transportProperties`, falling back to `default_nu`."""
+        tp_file = case_dir / "constant" / "transportProperties"
+        if tp_file.is_file():
+            transport_props = ParsedParameterFile(str(tp_file))
+            if "nu" in transport_props and transport_props["nu"] is not None:
+                nu = transport_props["nu"]
+                return float(nu.val if hasattr(nu, "val") else nu)
+
+        return default_nu
+
+    def plot_uplus_vs_yplus(
+        self,
+        results: dict[str, RunPostProcessData],
+        positions: list[float],
+        out_dir: Path,
+        rho: float = 1.0,
+        default_nu: float = 1.388896e-5,
+    ) -> Path | None:
+        """Plot u+ vs y+ (log scale) to verify boundary layer subregions at each x in `positions`."""
+        fig, ax = plt.subplots(figsize=(7.4, 4.8), dpi=150)
+        plotted = False
+
+        yplus_visc = np.logspace(-1, np.log10(12.0), 100)
+        ax.plot(yplus_visc, yplus_visc, "k--", lw=1.0, alpha=0.7, label=r"$u^+ = y^+$")
+
+        kappa, B = 0.41, 5.0
+        yplus_log = np.logspace(np.log10(10.0), 4.0, 200)
+        ax.plot(
+            yplus_log,
+            (1.0 / kappa) * np.log(yplus_log) + B,
+            "k:",
+            lw=1.2,
+            alpha=0.8,
+            label=rf"$u^+ = \frac{{1}}{{{kappa}}}\ln(y^+) + {B}$",
+        )
+
+        for run_name, run_data in results.items():
+            wall_df = run_data.wall_df
+            profiles_df = run_data.profiles_df
+
+            if wall_df.empty or profiles_df.empty:
+                logger.warning("Skipping '%s' in u+ vs y+: missing wall or profile data.", run_name)
+                continue
+            if not {"x", "wallShearStress_x"}.issubset(wall_df.columns):
+                logger.warning("Skipping '%s': wall_df missing x or wallShearStress_x.", run_name)
+                continue
+            if not {"coord", "x_pos", "U_x"}.issubset(profiles_df.columns):
+                logger.warning("Skipping '%s': profiles_df missing coord, x_pos, or U_x.", run_name)
+                continue
+
+            nu = self._read_kinematic_viscosity(run_data.case_dir, default_nu=default_nu)
+
+            wall_sorted = wall_df.sort_values("x")
+            x_wall = wall_sorted["x"].to_numpy(dtype=float)
+            wss_x = wall_sorted["wallShearStress_x"].to_numpy(dtype=float)
+
+            run_label = str(run_data.summary.get("label") or run_name)
+
+            for pos in positions:
+                if not (x_wall[0] <= pos <= x_wall[-1]):
+                    logger.warning(
+                        "Position x=%.4g outside wall range [%.4g, %.4g] for '%s'.",
+                        pos, x_wall[0], x_wall[-1], run_name,
+                    )
+                    continue
+
+                tau_w = abs(float(np.interp(pos, x_wall, wss_x)))
+                if tau_w <= 0.0:
+                    logger.warning("Non-positive tau_w at x=%.4g for '%s'.", pos, run_name)
+                    continue
+
+                u_tau = float(np.sqrt(tau_w / rho))
+
+                prof = profiles_df[np.isclose(profiles_df["x_pos"], pos, atol=1e-3)]
+                if prof.empty:
+                    logger.warning("No profile found near x=%.4g for '%s'.", pos, run_name)
+                    continue
+
+                prof = prof.sort_values("coord")
+                y = prof["coord"].to_numpy(dtype=float)
+                u = prof["U_x"].to_numpy(dtype=float)
+
+                mask = y > 0.0
+                if not np.any(mask):
+                    continue
+
+                y_plus = y[mask] * u_tau / nu
+                u_plus = u[mask] / u_tau
+
+                curve_label = f"{run_label} (x={pos:g})" if len(positions) > 1 else run_label
+                ax.plot(y_plus, u_plus, lw=1.6, label=curve_label)
+                plotted = True
+
+        if not plotted:
+            plt.close(fig)
+            return None
+
+        ax.set_xscale("log")
+        ax.set_xlim(left=1e-1)
+        ax.set_ylim(bottom=0.0)
+        ax.set_xlabel(r"$y^+$")
+        ax.set_ylabel(r"$u^+$")
+        title_pos = ", ".join(f"x={p:g}" for p in positions)
+        ax.set_title(f"Law of the Wall ($u^+$ vs $y^+$) at {title_pos}")
+        ax.grid(True, which="both", linestyle="--", alpha=0.35)
+        ax.legend(fontsize=8.5, loc="upper left")
+        fig.tight_layout()
+
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "uplus_vs_yplus.png"
+        fig.savefig(out_path)
+        plt.close(fig)
+        logger.info("Saved u+ vs y+ plot to %s", out_path)
+        return out_path

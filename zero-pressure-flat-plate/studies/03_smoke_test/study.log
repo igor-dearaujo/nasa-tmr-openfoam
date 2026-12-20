@@ -1,0 +1,137 @@
+21:44:53 | INFO    | === Starting run 'SA_L1' (base=SA, nasaLevel=1, y+=1.0, init_from=none, n_procs=1) ===
+21:44:53 | INFO    | [SA_L1] Cloned base case 'SA'
+21:44:53 | INFO    | [SA_L1] Configured blockMeshDict (nasaLevel=1, targetYPlus=1.0)
+21:44:53 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 (log: log.blockMesh)
+21:44:57 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 (log: log.checkMesh)
+21:44:57 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 (log: log.simpleFoam)
+21:45:16 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 (log: log.postProcess.sampleWall)
+21:45:16 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 (log: log.postProcess.sampleDict)
+21:45:16 | INFO    | === Finished run 'SA_L1' in 23.1 s ===
+21:45:16 | INFO    | === Starting run 'SA_L2' (base=SA, nasaLevel=2, y+=1.0, init_from=SA_L1, n_procs=4) ===
+21:45:16 | INFO    | [SA_L2] Cloned base case 'SA'
+21:45:16 | INFO    | [SA_L2] Configured blockMeshDict (nasaLevel=2, targetYPlus=1.0)
+21:45:16 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.blockMesh)
+21:45:19 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.checkMesh)
+21:45:20 | INFO    | [SA_L2] Mapping fields from 'SA_L1'
+21:45:20 | INFO    | Running `mapFields /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1 -sourceTime latestTime -consistent` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.mapFields)
+21:45:20 | INFO    | [SA_L2] Set numberOfSubdomains=4
+21:45:20 | INFO    | Running `decomposePar` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.decomposePar)
+21:45:20 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy --proc=4 simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.simpleFoam)
+21:46:00 | INFO    | Running `reconstructPar -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.reconstructPar)
+21:46:00 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.postProcess.sampleWall)
+21:46:00 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2 (log: log.postProcess.sampleDict)
+21:46:00 | INFO    | === Finished run 'SA_L2' in 44.2 s ===
+21:46:00 | INFO    | === Starting run 'SST_lowRe_L1' (base=kOmegaSST_lowRe, nasaLevel=1, y+=1.0, init_from=none, n_procs=4) ===
+21:46:00 | INFO    | [SST_lowRe_L1] Cloned base case 'kOmegaSST_lowRe'
+21:46:00 | INFO    | [SST_lowRe_L1] Configured blockMeshDict (nasaLevel=1, targetYPlus=1.0)
+21:46:00 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.blockMesh)
+21:46:04 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.checkMesh)
+21:46:04 | INFO    | [SST_lowRe_L1] Set numberOfSubdomains=4
+21:46:04 | INFO    | Running `decomposePar` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.decomposePar)
+21:46:04 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy --proc=4 simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.simpleFoam)
+21:46:13 | INFO    | Running `reconstructPar -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.reconstructPar)
+21:46:13 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.postProcess.sampleWall)
+21:46:13 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1 (log: log.postProcess.sampleDict)
+21:46:13 | INFO    | === Finished run 'SST_lowRe_L1' in 12.8 s ===
+21:46:13 | INFO    | === Starting run 'SST_WF_L1' (base=kOmegaSST_WF, nasaLevel=1, y+=40.0, init_from=none, n_procs=4) ===
+21:46:13 | INFO    | [SST_WF_L1] Cloned base case 'kOmegaSST_WF'
+21:46:13 | INFO    | [SST_WF_L1] Configured blockMeshDict (nasaLevel=1, targetYPlus=40.0)
+21:46:13 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.blockMesh)
+21:46:16 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.checkMesh)
+21:46:16 | INFO    | [SST_WF_L1] Set numberOfSubdomains=4
+21:46:16 | INFO    | Running `decomposePar` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.decomposePar)
+21:46:16 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy --proc=4 simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.simpleFoam)
+21:46:21 | INFO    | Running `reconstructPar -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.reconstructPar)
+21:46:21 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.postProcess.sampleWall)
+21:46:21 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1 (log: log.postProcess.sampleDict)
+21:46:21 | INFO    | === Finished run 'SST_WF_L1' in 7.8 s ===
+21:46:21 | INFO    | === Starting run 'SST_Sp_L1' (base=kOmegaSST_Spalding, nasaLevel=1, y+=15.0, init_from=none, n_procs=4) ===
+21:46:21 | INFO    | [SST_Sp_L1] Cloned base case 'kOmegaSST_Spalding'
+21:46:21 | INFO    | [SST_Sp_L1] Configured blockMeshDict (nasaLevel=1, targetYPlus=15.0)
+21:46:21 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.blockMesh)
+21:46:24 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.checkMesh)
+21:46:24 | INFO    | [SST_Sp_L1] Set numberOfSubdomains=4
+21:46:24 | INFO    | Running `decomposePar` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.decomposePar)
+21:46:24 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy --proc=4 simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.simpleFoam)
+21:46:30 | INFO    | Running `reconstructPar -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.reconstructPar)
+21:46:30 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.postProcess.sampleWall)
+21:46:30 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1 (log: log.postProcess.sampleDict)
+21:46:30 | INFO    | === Finished run 'SST_Sp_L1' in 9.2 s ===
+21:46:30 | INFO    | === Starting run 'Ke_L1' (base=kEpsilon, nasaLevel=1, y+=50.0, init_from=none, n_procs=4) ===
+21:46:30 | INFO    | [Ke_L1] Cloned base case 'kEpsilon'
+21:46:30 | INFO    | [Ke_L1] Configured blockMeshDict (nasaLevel=1, targetYPlus=50.0)
+21:46:30 | INFO    | Running `blockMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.blockMesh)
+21:46:33 | INFO    | Running `checkMesh` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.checkMesh)
+21:46:33 | INFO    | [Ke_L1] Set numberOfSubdomains=4
+21:46:33 | INFO    | Running `decomposePar` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.decomposePar)
+21:46:33 | INFO    | Running `env MPLBACKEND=Agg pyFoamPlotRunner.py --implementation=matplotlib --hardcopy --proc=4 simpleFoam` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.simpleFoam)
+21:46:39 | INFO    | Running `reconstructPar -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.reconstructPar)
+21:46:39 | INFO    | Running `postProcess -func sampleWall -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.postProcess.sampleWall)
+21:46:39 | INFO    | Running `postProcess -func sampleDict -latestTime` in /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1 (log: log.postProcess.sampleDict)
+21:46:39 | INFO    | === Finished run 'Ke_L1' in 8.9 s ===
+21:46:39 | INFO    | Study finished | completed=6, skipped=0, postprocessed=0
+21:46:39 | INFO    | Wrote study summary to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/summary.csv
+21:46:40 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cd_convergence.png
+21:46:40 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_x097_convergence.png
+21:46:40 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_plate.png
+21:46:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x097.png
+21:46:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x097.png
+21:46:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x190.png
+21:46:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x190.png
+21:46:42 | INFO    | Saved u+ vs y+ plot to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/uplus_vs_yplus.png
+21:46:43 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1/cd_history.png
+21:46:44 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2/cd_history.png
+21:46:44 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1/cd_history.png
+21:46:44 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1/cd_history.png
+21:46:45 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1/cd_history.png
+21:46:45 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1/cd_history.png
+21:48:59 | INFO    | [SA_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | [SA_L2] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | [SST_lowRe_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | [SST_WF_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | [SST_Sp_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | [Ke_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:48:59 | INFO    | Study finished | completed=0, skipped=6, postprocessed=0
+21:48:59 | INFO    | Wrote study summary to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/summary.csv
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cd_convergence.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_x097_convergence.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_plate.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x097.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x097.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x190.png
+21:49:00 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x190.png
+21:49:01 | INFO    | Saved u+ vs y+ plot to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/uplus_vs_yplus.png
+21:49:01 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1/cd_history.png
+21:49:02 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2/cd_history.png
+21:49:02 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1/cd_history.png
+21:49:02 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1/cd_history.png
+21:49:03 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1/cd_history.png
+21:49:03 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1/cd_history.png
+21:50:38 | INFO    | [1/6] Processing 'SA_L1'
+21:50:38 | INFO    | [SA_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | [2/6] Processing 'SA_L2'
+21:50:38 | INFO    | [SA_L2] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | [3/6] Processing 'SST_lowRe_L1'
+21:50:38 | INFO    | [SST_lowRe_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | [4/6] Processing 'SST_WF_L1'
+21:50:38 | INFO    | [SST_WF_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | [5/6] Processing 'SST_Sp_L1'
+21:50:38 | INFO    | [SST_Sp_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | [6/6] Processing 'Ke_L1'
+21:50:38 | INFO    | [Ke_L1] Already completed (run_metadata.json exists). Skipping (use --force to re-run).
+21:50:38 | INFO    | Study finished | completed=0, skipped=6, postprocessed=0
+21:50:38 | INFO    | Wrote study summary to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/summary.csv
+21:50:39 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cd_convergence.png
+21:50:39 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_x097_convergence.png
+21:50:39 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/cf_plate.png
+21:50:40 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x097.png
+21:50:40 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x097.png
+21:50:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/velocity_x190.png
+21:50:41 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/eddy_viscosity_x190.png
+21:50:43 | INFO    | Saved u+ vs y+ plot to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/plots/uplus_vs_yplus.png
+21:50:45 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L1/cd_history.png
+21:50:45 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SA_L2/cd_history.png
+21:50:46 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_lowRe_L1/cd_history.png
+21:50:47 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_WF_L1/cd_history.png
+21:50:47 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/SST_Sp_L1/cd_history.png
+21:50:48 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/03_smoke_test/runs/Ke_L1/cd_history.png

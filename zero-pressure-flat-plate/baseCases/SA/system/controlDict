@@ -81,8 +81,8 @@ functions
                 type            average;
                 functionObject  forceCoeffs1;
                 fields          (Cd);
-                tolerance       1e-7;
-                window          100;
+                tolerance       1e-8;
+                window          250;
                 windowType      exact;
             }
         }
