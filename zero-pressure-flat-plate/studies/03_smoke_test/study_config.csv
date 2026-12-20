@@ -1,0 +1,8 @@
+run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
+SA_L1,SA,1,1,,1,true,SA L1 (serial)
+SA_L2,SA,2,1,SA_L1,4,true,SA L2 (init L1)
+SST_lowRe_L1,kOmegaSST_lowRe,1,1,,4,true,SST low-Re L1
+SST_WF_L1,kOmegaSST_WF,1,40,,4,true,SST WF (y+=40)
+SST_Sp_L1,kOmegaSST_Spalding,1,15,,4,true,SST Spalding (y+=15)
+Ke_L1,kEpsilon,1,50,,4,true,k-eps L1 (y+=50)
+Ke_L2_off,kEpsilon,2,50,Ke_L1,4,false,k-eps L2 (disabled)

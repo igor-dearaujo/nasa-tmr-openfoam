@@ -1,4 +1,4 @@
-"""Post-processing utilities for extracting OpenFOAM run, wall, profile, and mesh data."""
+"""Post-processing utilities for extracting OpenFOAM run, wall, profile, force, and mesh data."""
 
 from __future__ import annotations
 
@@ -10,19 +10,20 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
-
 import numpy as np
 import pandas as pd
+from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
 
 from .case_workflow import METADATA_FILENAME, RunConfig, load_study_config
 
 logger = logging.getLogger(__name__)
 
 # Default NASA TMR 2DZP freestream conditions (M_inf = 0.2, Re_L = 5e6 on L = 1 m)
-DEFAULT_RHO_INF = 1.0 #because OF use kinematic properties
+DEFAULT_RHO_INF = 1.0  # OpenFOAM incompressible solvers use kinematic properties
 DEFAULT_U_INF = 69.4448
 DEFAULT_Q_INF = 0.5 * DEFAULT_RHO_INF * (DEFAULT_U_INF**2)
+DEFAULT_NU = 1.388e-05
+DEFAULT_CF_TARGET_X = 0.97008
 
 KNOWN_VECTOR_FIELDS = {"U", "wallShearStress", "vorticity"}
 
@@ -35,6 +36,7 @@ class MeshMetrics:
     n_points: int | None = None
     n_faces: int | None = None
     h_norm: float | None = None
+    h_sq: float | None = None
     mesh_ok: bool = False
 
 
@@ -47,6 +49,7 @@ class RunPostProcessData:
     summary: dict[str, Any]
     profiles_df: pd.DataFrame = field(default_factory=pd.DataFrame)
     wall_df: pd.DataFrame = field(default_factory=pd.DataFrame)
+    history_df: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
 def _find_latest_time_dir(base_dir: Path) -> tuple[str | None, Path | None]:
@@ -73,8 +76,119 @@ def _find_latest_time_dir(base_dir: Path) -> tuple[str | None, Path | None]:
     return time_label, latest_path
 
 
+def _time_sort_key(path: Path, root: Path) -> tuple[float, str]:
+    """Sort OpenFOAM postProcessing files numerically by their leading time directory."""
+    rel_parts = path.relative_to(root).parts
+    try:
+        return (float(rel_parts[0]), path.as_posix())
+    except (IndexError, ValueError):
+        return (float("-inf"), path.as_posix())
+
+
+def read_kinematic_viscosity(case_dir: Path, default_nu: float = DEFAULT_NU) -> float:
+    """Extract laminar kinematic viscosity `nu` from `constant/transportProperties`."""
+    tp_path = Path(case_dir) / "constant" / "transportProperties"
+    if not tp_path.is_file():
+        logger.warning(
+            "transportProperties not found at %s; using default nu=%g.",
+            tp_path,
+            default_nu,
+        )
+        return default_nu
+
+    try:
+        tp = ParsedParameterFile(str(tp_path))
+        if "nu" in tp:
+            val = tp["nu"]
+            if isinstance(val, (int, float)):
+                return float(val)
+            if isinstance(val, (list, tuple)) and val:
+                for item in reversed(val):
+                    try:
+                        return float(item)
+                    except (TypeError, ValueError):
+                        continue
+    except Exception:
+        pass
+
+    text = tp_path.read_text(encoding="utf-8", errors="replace")
+    match = re.search(
+        r"\bnu\b[^;]*?([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*;",
+        text,
+    )
+    if match:
+        try:
+            return float(match.group(1))
+        except ValueError:
+            pass
+
+    logger.warning(
+        "Could not parse 'nu' from %s; using default nu=%g.",
+        tp_path,
+        default_nu,
+    )
+    return default_nu
+
+
+def interpolate_at_x(
+    wall_df: pd.DataFrame,
+    col: str,
+    target_x: float = DEFAULT_CF_TARGET_X,
+) -> float | None:
+    """Interpolate a wall variable at a given streamwise station `target_x`."""
+    if wall_df.empty or not {"x", col}.issubset(wall_df.columns):
+        return None
+    clean = wall_df[["x", col]].dropna().sort_values("x", kind="mergesort")
+    if len(clean) < 2:
+        return None
+    x_vals = clean["x"].to_numpy(dtype=float)
+    y_vals = clean[col].to_numpy(dtype=float)
+    ux, idx = np.unique(x_vals, return_index=True)
+    if len(ux) < 2 or not (ux[0] <= target_x <= ux[-1]):
+        return None
+    return float(np.interp(target_x, ux, y_vals[idx]))
+
+
+def enrich_profile_df(
+    prof_df: pd.DataFrame,
+    wall_df: pd.DataFrame,
+    x_pos: float | None,
+    nu: float,
+    u_inf: float,
+    q_inf: float,
+) -> pd.DataFrame:
+    """Compute dimensionless boundary-layer variables (`z`, `u_norm`, `y_plus`, `u_plus`, `mut_ratio`)."""
+    df = prof_df.copy()
+    if "coord" in df.columns and "z" not in df.columns:
+        df["z"] = df["coord"]
+
+    if "U_x" in df.columns and u_inf > 0:
+        df["u_norm"] = df["U_x"] / u_inf
+
+    if "nut" in df.columns and nu > 0:
+        df["mut_ratio"] = df["nut"] / nu
+
+    if x_pos is not None and "z" in df.columns and "U_x" in df.columns and nu > 0:
+        tau_rho: float | None = None
+        if "wallShearStress_x" in wall_df.columns:
+            wss_x = interpolate_at_x(wall_df, "wallShearStress_x", target_x=float(x_pos))
+            if wss_x is not None:
+                tau_rho = -wss_x
+        elif "Cf" in wall_df.columns:
+            cf_val = interpolate_at_x(wall_df, "Cf", target_x=float(x_pos))
+            if cf_val is not None:
+                tau_rho = cf_val * q_inf
+
+        if tau_rho is not None and tau_rho > 0.0:
+            u_tau = math.sqrt(tau_rho)
+            df["y_plus"] = df["z"] * u_tau / nu
+            df["u_plus"] = df["U_x"] / u_tau
+
+    return df
+
+
 def parse_check_mesh(log_path: Path) -> MeshMetrics:
-    """Parse cell/point/face counts and compute characteristic grid size h = 1/sqrt(N_cells)."""
+    """Parse cell/point/face counts and compute grid sizes `h = 1/sqrt(N)` and `h^2 = 1/N`."""
     log_path = Path(log_path)
     metrics = MeshMetrics()
 
@@ -94,6 +208,7 @@ def parse_check_mesh(log_path: Path) -> MeshMetrics:
             setattr(metrics, attr, int(match.group(1)))
 
     if metrics.n_cells and metrics.n_cells > 0:
+        metrics.h_sq = 1.0 / float(metrics.n_cells)
         metrics.h_norm = 1.0 / math.sqrt(float(metrics.n_cells))
 
     metrics.mesh_ok = bool(re.search(r"(?m)^\s*Mesh OK\.?\s*$", text))
@@ -101,7 +216,11 @@ def parse_check_mesh(log_path: Path) -> MeshMetrics:
 
 
 def _infer_station_from_stem(stem: str) -> tuple[str, float | None]:
-    """Extract station identifier and numeric x coordinate from a sample set stem."""
+    """Extract station identifier and numeric x coordinate from a sample set stem.
+
+    Note: assumes a single integer digit before the decimal point (e.g. `x097` -> `0.97`,
+    `x190` -> `1.90`), which holds for the 0 <= x < 10 m flat-plate domain.
+    """
     match = re.search(r"(?:^|_)(x(\d+))(?:_|$)", stem)
     if not match:
         return stem, None
@@ -231,6 +350,14 @@ def parse_sample_dict(run_dir: Path) -> tuple[pd.DataFrame, str | None]:
             if len(parsed) == len(existing):
                 for col in value_cols:
                     existing[col] = parsed[col].to_numpy()
+            else:
+                logger.warning(
+                    "Skipping '%s' for station '%s': expected %d rows, got %d.",
+                    xy_file.name,
+                    station_name,
+                    len(existing),
+                    len(parsed),
+                )
 
     if not station_frames:
         return pd.DataFrame(), time_label
@@ -288,6 +415,8 @@ def _parse_raw_surface_file(raw_path: Path) -> pd.DataFrame:
 def parse_sample_wall(
     run_dir: Path,
     q_inf: float = DEFAULT_Q_INF,
+    nu: float | None = None,
+    u_inf: float | None = None,
 ) -> tuple[pd.DataFrame, dict[str, float | None], str | None]:
     """Parse wall data (`p`, `wallShearStress`, `yPlus`) from latest `sampleWall` time dir."""
     wall_root = Path(run_dir) / "postProcessing" / "sampleWall"
@@ -325,7 +454,13 @@ def parse_sample_wall(
                 if col not in merged.columns:
                     merged[col] = df[col].to_numpy()
         else:
-            merged = pd.concat([merged, df], ignore_index=True)
+            logger.warning(
+                "Wall sample length mismatch in '%s' (%d vs %d rows); concatenating rows.",
+                raw_file.name,
+                len(df),
+                len(merged),
+            )
+            merged = pd.concat([merged, df[coord_cols + value_cols]], ignore_index=True)
 
     if merged is None or merged.empty:
         return pd.DataFrame(), stats, time_label
@@ -342,35 +477,83 @@ def parse_sample_wall(
         stats["yPlus_mean"] = float(np.nanmean(yplus_vals))
 
     if "x" in merged.columns:
+        if nu is not None and nu > 0 and u_inf is not None and u_inf > 0:
+            merged["Re_x"] = (u_inf * merged["x"]) / nu
         merged = merged.sort_values("x", kind="mergesort").reset_index(drop=True)
 
     merged["time"] = time_label
     return merged, stats, time_label
 
 
-def parse_latest_cd(run_dir: Path) -> float | None:
-    """Read the final `Cd` value from `postProcessing/forceCoeffs1/*/coefficient.dat`."""
+def _read_coefficient_dat(dat_path: Path) -> pd.DataFrame:
+    """Read a single OpenFOAM `coefficient.dat` file into a DataFrame."""
+    header_tokens: list[str] | None = None
+    rows: list[list[float]] = []
+
+    for raw_line in dat_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = raw_line.strip()
+        if not stripped:
+            continue
+        if stripped.startswith("#"):
+            tokens = stripped.lstrip("#").strip().split()
+            if tokens and tokens[0].lower() == "time":
+                header_tokens = tokens
+            continue
+        try:
+            rows.append([float(tok) for tok in stripped.split()])
+        except ValueError:
+            continue
+
+    if not rows:
+        return pd.DataFrame()
+
+    ncols = len(rows[0])
+    valid_rows = [r for r in rows if len(r) == ncols]
+    if header_tokens and len(header_tokens) == ncols:
+        columns = header_tokens
+    else:
+        base = ["Time", "Cd"]
+        columns = base[:ncols] + [f"col_{idx}" for idx in range(len(base), ncols)]
+
+    return pd.DataFrame(valid_rows, columns=columns)
+
+
+def parse_force_coeffs_history(run_dir: Path) -> pd.DataFrame:
+    """Load and merge all `postProcessing/forceCoeffs1/*/coefficient.dat` files in numeric time order."""
     fc_root = Path(run_dir) / "postProcessing" / "forceCoeffs1"
     if not fc_root.is_dir():
-        return None
+        return pd.DataFrame()
 
-    dat_files = sorted(fc_root.rglob("coefficient.dat"))
+    dat_files = sorted(
+        fc_root.rglob("coefficient.dat"),
+        key=lambda p: _time_sort_key(p, fc_root),
+    )
     if not dat_files:
-        return None
+        return pd.DataFrame()
 
-    last_cd: float | None = None
-    for dat_file in dat_files:
-        for line in dat_file.read_text(encoding="utf-8", errors="replace").splitlines():
-            stripped = line.strip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            parts = stripped.split()
-            if len(parts) >= 2:
-                try:
-                    last_cd = float(parts[1])
-                except ValueError:
-                    continue
-    return last_cd
+    frames = [df for dat_file in dat_files if not (df := _read_coefficient_dat(dat_file)).empty]
+    if not frames:
+        return pd.DataFrame()
+
+    combined = pd.concat(frames, ignore_index=True)
+    if "Time" in combined.columns:
+        combined["Time"] = pd.to_numeric(combined["Time"], errors="coerce")
+        combined = (
+            combined.dropna(subset=["Time"])
+            .drop_duplicates(subset=["Time"], keep="last")
+            .sort_values("Time", kind="mergesort")
+            .reset_index(drop=True)
+        )
+    return combined
+
+
+def parse_latest_cd(run_dir: Path) -> float | None:
+    """Read the final `Cd` value from `postProcessing/forceCoeffs1/*/coefficient.dat`."""
+    hist_df = parse_force_coeffs_history(run_dir)
+    if hist_df.empty or "Cd" not in hist_df.columns:
+        return None
+    valid_cd = pd.to_numeric(hist_df["Cd"], errors="coerce").dropna()
+    return float(valid_cd.iloc[-1]) if not valid_cd.empty else None
 
 
 class PostProcessor:
@@ -378,10 +561,20 @@ class PostProcessor:
 
     def __init__(
         self,
-        q_inf: float = DEFAULT_Q_INF,
+        q_inf: float | None = None,
+        u_inf: float = DEFAULT_U_INF,
+        rho_inf: float = DEFAULT_RHO_INF,
+        cf_target_x: float = DEFAULT_CF_TARGET_X,
         output_subdir: str = "post_processed",
     ) -> None:
-        self.q_inf = float(q_inf)
+        self.u_inf = float(u_inf)
+        self.rho_inf = float(rho_inf)
+        self.q_inf = (
+            float(q_inf)
+            if q_inf is not None
+            else 0.5 * self.rho_inf * (self.u_inf**2)
+        )
+        self.cf_target_x = float(cf_target_x)
         self.output_subdir = output_subdir
 
     def process_run(
@@ -390,7 +583,7 @@ class PostProcessor:
         config: RunConfig | None = None,
         save_csv: bool = True,
     ) -> RunPostProcessData:
-        """Extract profile, wall, force, and mesh data for a single run directory."""
+        """Extract enriched profile, wall, force history, and mesh data for a single run."""
         case_dir = Path(case_dir).resolve()
         if not case_dir.is_dir():
             raise FileNotFoundError(f"Run directory not found: {case_dir}")
@@ -409,10 +602,45 @@ class PostProcessor:
         label = config.label if config else str(meta.get("label") or run_name)
         n_procs = config.n_procs if config else int(meta.get("n_procs") or 1)
 
+        nu = read_kinematic_viscosity(case_dir)
         mesh_metrics = parse_check_mesh(case_dir / "log.checkMesh")
         profiles_df, dict_time = parse_sample_dict(case_dir)
-        wall_df, wall_stats, wall_time = parse_sample_wall(case_dir, q_inf=self.q_inf)
-        cd_val = parse_latest_cd(case_dir)
+        wall_df, wall_stats, wall_time = parse_sample_wall(
+            case_dir,
+            q_inf=self.q_inf,
+            nu=nu,
+            u_inf=self.u_inf,
+        )
+
+        # Enrich boundary-layer profiles per station using local wall shear stress
+        if not profiles_df.empty:
+            enriched_groups: list[pd.DataFrame] = []
+            for _, sdf in profiles_df.groupby("station", sort=False):
+                x_pos = (
+                    float(sdf["x_pos"].iloc[0])
+                    if "x_pos" in sdf.columns and pd.notna(sdf["x_pos"].iloc[0])
+                    else None
+                )
+                enriched_groups.append(
+                    enrich_profile_df(
+                        sdf,
+                        wall_df=wall_df,
+                        x_pos=x_pos,
+                        nu=nu,
+                        u_inf=self.u_inf,
+                        q_inf=self.q_inf,
+                    )
+                )
+            profiles_df = pd.concat(enriched_groups, ignore_index=True)
+
+        history_df = parse_force_coeffs_history(case_dir)
+        if not history_df.empty and "Cd" in history_df.columns:
+            valid_cd = pd.to_numeric(history_df["Cd"], errors="coerce").dropna()
+            cd_val = float(valid_cd.iloc[-1]) if not valid_cd.empty else None
+        else:
+            cd_val = None
+
+        cf_at_x = interpolate_at_x(wall_df, "Cf", target_x=self.cf_target_x)
 
         if save_csv:
             out_dir = case_dir / self.output_subdir
@@ -421,6 +649,8 @@ class PostProcessor:
                 profiles_df.to_csv(out_dir / "profiles.csv", index=False)
             if not wall_df.empty:
                 wall_df.to_csv(out_dir / "wall.csv", index=False)
+            if not history_df.empty:
+                history_df.to_csv(out_dir / "history.csv", index=False)
 
         summary: dict[str, Any] = {
             "run_name": run_name,
@@ -431,10 +661,17 @@ class PostProcessor:
             "n_procs": n_procs,
             "n_cells": mesh_metrics.n_cells,
             "h_norm": mesh_metrics.h_norm,
+            "h_sq": mesh_metrics.h_sq,
             "mesh_ok": mesh_metrics.mesh_ok,
+            "u_inf": self.u_inf,
+            "rho_inf": self.rho_inf,
+            "q_inf": self.q_inf,
+            "nu": nu,
+            "cf_target_x": self.cf_target_x,
             "sample_dict_time": dict_time,
             "sample_wall_time": wall_time,
             "Cd": cd_val,
+            "Cf_at_x": cf_at_x,
             **wall_stats,
             "elapsed_seconds": meta.get("elapsed_seconds"),
         }
@@ -445,6 +682,7 @@ class PostProcessor:
             summary=summary,
             profiles_df=profiles_df,
             wall_df=wall_df,
+            history_df=history_df,
         )
 
     def process_study(
@@ -483,4 +721,4 @@ class PostProcessor:
             summary_df.to_csv(summary_path, index=False)
             logger.info("Wrote study summary to %s", summary_path)
 
-        return results, summary_df
+        return results, summary_df  

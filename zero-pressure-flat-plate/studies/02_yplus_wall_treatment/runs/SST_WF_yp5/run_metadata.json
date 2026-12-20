@@ -1,0 +1,13 @@
+{
+  "run_name": "SST_WF_yp5",
+  "base_case": "kOmegaSST_WF",
+  "nasa_level": 3,
+  "target_yplus": 5.0,
+  "init_from": "SST_WF_yp1",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SST WF (y+=5)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 21.36,
+  "completed_at_utc": "2026-12-15T20:18:17.355792+00:00"
+}

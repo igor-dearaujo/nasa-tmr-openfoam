@@ -1,6 +1,0 @@
-run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
-SA_L1,SA,2,0.3,,4,true,SA L1 (35x25)
-SA_L2,SA,2,0.3,SA_L1,4,true,SA L2 (69x49)
-SA_L3,SA,3,0.3,SA_L2,4,true,SA L3 (137x97)
-SA_L4,SA,4,0.3,SA_L3,4,true,SA L4 (273x193)
-SA_L5,SA,5,0.3,SA_L4,4,true,SA L5 (545x385)

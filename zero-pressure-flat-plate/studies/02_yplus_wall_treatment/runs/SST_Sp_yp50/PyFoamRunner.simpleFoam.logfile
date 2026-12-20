@@ -1,0 +1,3318 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2412                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _b8cf4d35-20260127 OPENFOAM=2412 patch=260127 version=2412
+Arch   : "LSB;label=32;scalar=64"
+Exec   : /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/bin/simpleFoam -parallel
+Date   : Dec 15 2026
+Time   : 21:20:22
+Host   : IgordeAraujo
+PID    : 26184
+I/O    : uncollated
+Case   : /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp50
+nProcs : 4
+Hosts  :
+(
+    (IgordeAraujo 4)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    maxCommsSize       : 0
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-05
+    field U	 tolerance 1e-05
+    field "(k|epsilon|omega|nuTilda|phit|f)"	 tolerance 1e-05
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+bounding k, min: 0 max: 33.0524 average: 1.33696
+RAS
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              0.31;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+No finite volume options present
+
+Starting time loop
+
+forceCoeffs forceCoeffs1:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.225
+    Not including porosity effects
+    magUInf: 69.4448
+    lRef   : 1
+    Aref   : 2
+    rhoInf : 1.225
+    Selecting all coefficients
+    - Drag force: Cd
+    - Drag force front: Cd(f)
+    - Drag force rear: Cd(r)
+    - Lift force: Cl
+    - Lift force front: Cl(f)
+    - Lift force rear: Cl(r)
+    - Pitch moment: CmPitch
+    - Roll moment: CmRoll
+    - Yaw moment: CmYaw
+    - Side force: Cs
+    - Side force front: Cs(f)
+    - Side force rear: Cs(r)
+
+
+runTimeControl sstopOnCd:
+Selecting runTimeCondition average
+
+wallShearStress wallShearStress1:
+    processing (1) wall patches:
+        plate
+
+Time = 1
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0121274, Final residual = 6.77553e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0298208, Final residual = 7.76505e-10, No Iterations 6
+GAMG:  Solving for p, Initial residual = 0.0582354, Final residual = 0.00240815, No Iterations 1
+time step continuity errors : sum local = 0.00674378, global = -0.000446178, cumulative = -0.000446178
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.00423033, Final residual = 9.71607e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.00383079, Final residual = 5.63697e-10, No Iterations 3
+bounding k, min: 0 max: 35.0459 average: 1.33321
+ExecutionTime = 0.1 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00265584	0	0.00265584	0
+    Cd(f):	0.00165166	0.000324234	0.00132742	0
+    Cd(r):	0.00100419	-0.000324234	0.00132842	0
+    Cl:	-0.00064747	-0.000648469	9.99131e-07	0
+    Cl(f):	-0.000216003	-0.000216378	3.75111e-07	0
+    Cl(r):	-0.000431467	-0.000432091	6.2402e-07	0
+    CmPitch:	0.000107732	0.000107856	-1.24454e-07	0
+    CmRoll:	0.000323735	0.000324234	-4.99565e-07	0
+    CmYaw:	0.00132792	0	0.00132792	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00132792	0	0.00132792	0
+    Cs(r):	-0.00132792	0	-0.00132792	0
+
+    writing force and moment coefficient files.
+
+Time = 2
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00246689, Final residual = 4.31332e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0520594, Final residual = 3.97314e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0464798, Final residual = 0.00238362, No Iterations 1
+time step continuity errors : sum local = 0.00585303, global = -0.00151083, cumulative = -0.00195701
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000865769, Final residual = 5.69593e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.00163166, Final residual = 4.50425e-10, No Iterations 3
+bounding k, min: 0 max: 36.5568 average: 1.33475
+ExecutionTime = 0.11 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00265923	0	0.00265923	0
+    Cd(f):	0.00172474	0.000395627	0.00132911	0
+    Cd(r):	0.000934495	-0.000395627	0.00133012	0
+    Cl:	-0.000790241	-0.000791253	1.01207e-06	0
+    Cl(f):	-0.000172085	-0.00017244	3.55541e-07	0
+    Cl(r):	-0.000618157	-0.000618813	6.56532e-07	0
+    CmPitch:	0.000223036	0.000223187	-1.50495e-07	0
+    CmRoll:	0.000395121	0.000395627	-5.06037e-07	0
+    CmYaw:	0.00132962	0	0.00132962	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00132962	0	0.00132962	0
+    Cs(r):	-0.00132962	0	-0.00132962	0
+
+    writing force and moment coefficient files.
+
+Time = 3
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00123857, Final residual = 3.81702e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0296112, Final residual = 9.65085e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0338366, Final residual = 0.0018318, No Iterations 1
+time step continuity errors : sum local = 0.00475162, global = 0.000415584, cumulative = -0.00154143
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000393732, Final residual = 3.21953e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000808317, Final residual = 3.57962e-10, No Iterations 3
+bounding k, min: 0 max: 37.2232 average: 1.33745
+ExecutionTime = 0.13 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00267512	0	0.00267512	0
+    Cd(f):	0.00176515	0.000428088	0.00133706	0
+    Cd(r):	0.000909971	-0.000428088	0.00133806	0
+    Cl:	-0.00085518	-0.000856175	9.95079e-07	0
+    Cl(f):	-0.000151085	-0.000151434	3.49254e-07	0
+    Cl(r):	-0.000704096	-0.000704741	6.45825e-07	0
+    CmPitch:	0.000276505	0.000276654	-1.48286e-07	0
+    CmRoll:	0.00042759	0.000428088	-4.9754e-07	0
+    CmYaw:	0.00133756	0	0.00133756	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00133756	0	0.00133756	0
+    Cs(r):	-0.00133756	0	-0.00133756	0
+
+    writing force and moment coefficient files.
+
+Time = 4
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000864411, Final residual = 4.39603e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0286365, Final residual = 4.26444e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0288878, Final residual = 0.00170474, No Iterations 1
+time step continuity errors : sum local = 0.00451243, global = 0.00134194, cumulative = -0.000199483
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000268993, Final residual = 3.0059e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000573478, Final residual = 9.33138e-09, No Iterations 2
+bounding k, min: 0 max: 37.4228 average: 1.34053
+ExecutionTime = 0.14 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00269317	0	0.00269317	0
+    Cd(f):	0.00178567	0.000439576	0.00134609	0
+    Cd(r):	0.000907502	-0.000439576	0.00134708	0
+    Cl:	-0.000878166	-0.000879152	9.86536e-07	0
+    Cl(f):	-0.000141416	-0.000141759	3.42447e-07	0
+    Cl(r):	-0.000736749	-0.000737394	6.44089e-07	0
+    CmPitch:	0.000297667	0.000297817	-1.50821e-07	0
+    CmRoll:	0.000439083	0.000439576	-4.93268e-07	0
+    CmYaw:	0.00134658	0	0.00134658	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00134658	0	0.00134658	0
+    Cs(r):	-0.00134658	0	-0.00134658	0
+
+    writing force and moment coefficient files.
+
+Time = 5
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000706887, Final residual = 8.86738e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0229297, Final residual = 4.26362e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0247171, Final residual = 0.00155656, No Iterations 1
+time step continuity errors : sum local = 0.00414748, global = 0.00122188, cumulative = 0.0010224
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000193338, Final residual = 2.65944e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000473811, Final residual = 5.15709e-09, No Iterations 2
+bounding k, min: 0 max: 37.4368 average: 1.3436
+ExecutionTime = 0.15 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00270955	0	0.00270955	0
+    Cd(f):	0.00179298	0.000438695	0.00135428	0
+    Cd(r):	0.000916574	-0.000438695	0.00135527	0
+    Cl:	-0.000876404	-0.000877389	9.85583e-07	0
+    Cl(f):	-0.000137468	-0.000137806	3.37844e-07	0
+    Cl(r):	-0.000738936	-0.000739584	6.4774e-07	0
+    CmPitch:	0.000300734	0.000300889	-1.54948e-07	0
+    CmRoll:	0.000438202	0.000438695	-4.92792e-07	0
+    CmYaw:	0.00135478	0	0.00135478	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00135478	0	0.00135478	0
+    Cs(r):	-0.00135478	0	-0.00135478	0
+
+    writing force and moment coefficient files.
+
+Time = 6
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000649908, Final residual = 3.28116e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0198628, Final residual = 3.23769e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0221052, Final residual = 0.00140075, No Iterations 1
+time step continuity errors : sum local = 0.00373135, global = 0.000699684, cumulative = 0.00172208
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000143213, Final residual = 2.05434e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000392797, Final residual = 4.12202e-09, No Iterations 2
+bounding k, min: 0 max: 37.399 average: 1.34646
+ExecutionTime = 0.17 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00272339	0	0.00272339	0
+    Cd(f):	0.00179389	0.000432688	0.0013612	0
+    Cd(r):	0.000929502	-0.000432688	0.00136219	0
+    Cl:	-0.000864386	-0.000865376	9.89787e-07	0
+    Cl(f):	-0.000135728	-0.000136064	3.35981e-07	0
+    Cl(r):	-0.000728657	-0.000729311	6.53807e-07	0
+    CmPitch:	0.000296464	0.000296623	-1.58913e-07	0
+    CmRoll:	0.000432193	0.000432688	-4.94894e-07	0
+    CmYaw:	0.00136169	0	0.00136169	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00136169	0	0.00136169	0
+    Cs(r):	-0.00136169	0	-0.00136169	0
+
+    writing force and moment coefficient files.
+
+Time = 7
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000605683, Final residual = 9.68224e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0184798, Final residual = 3.08348e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.019359, Final residual = 0.0012905, No Iterations 1
+time step continuity errors : sum local = 0.0034261, global = 0.000345802, cumulative = 0.00206788
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000113706, Final residual = 1.92531e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000325173, Final residual = 3.84572e-09, No Iterations 2
+bounding k, min: 0 max: 37.358 average: 1.34903
+ExecutionTime = 0.18 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00273477	0	0.00273477	0
+    Cd(f):	0.0017937	0.000426817	0.00136689	0
+    Cd(r):	0.000941067	-0.000426817	0.00136788	0
+    Cl:	-0.000852638	-0.000853635	9.96991e-07	0
+    Cl(f):	-0.000134674	-0.00013501	3.36044e-07	0
+    Cl(r):	-0.000717964	-0.000718625	6.60946e-07	0
+    CmPitch:	0.000291645	0.000291808	-1.62451e-07	0
+    CmRoll:	0.000426319	0.000426817	-4.98495e-07	0
+    CmYaw:	0.00136739	0	0.00136739	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00136739	0	0.00136739	0
+    Cs(r):	-0.00136739	0	-0.00136739	0
+
+    writing force and moment coefficient files.
+
+Time = 8
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000553925, Final residual = 7.93764e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0167284, Final residual = 4.15208e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0170915, Final residual = 0.00124295, No Iterations 1
+time step continuity errors : sum local = 0.00328669, global = 0.000144205, cumulative = 0.00221209
+DILUPBiCGStab:  Solving for omega, Initial residual = 0.000102447, Final residual = 1.84576e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000270181, Final residual = 3.81674e-09, No Iterations 2
+bounding k, min: 0 max: 37.3271 average: 1.35128
+ExecutionTime = 0.21 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00274405	0	0.00274405	0
+    Cd(f):	0.00179506	0.000423535	0.00137152	0
+    Cd(r):	0.000948993	-0.000423535	0.00137253	0
+    Cl:	-0.000846065	-0.00084707	1.00515e-06	0
+    Cl(f):	-0.000134254	-0.000134591	3.371e-07	0
+    Cl(r):	-0.000711811	-0.000712479	6.68046e-07	0
+    CmPitch:	0.000288779	0.000288944	-1.65473e-07	0
+    CmRoll:	0.000423032	0.000423535	-5.02573e-07	0
+    CmYaw:	0.00137202	0	0.00137202	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00137202	0	0.00137202	0
+    Cs(r):	-0.00137202	0	-0.00137202	0
+
+    writing force and moment coefficient files.
+
+Time = 9
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000515588, Final residual = 4.41167e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0150459, Final residual = 5.30603e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0152837, Final residual = 0.00120034, No Iterations 1
+time step continuity errors : sum local = 0.00316995, global = 2.4113e-05, cumulative = 0.0022362
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.3562e-05, Final residual = 1.81097e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000226645, Final residual = 3.86579e-09, No Iterations 2
+bounding k, min: 0 max: 37.3071 average: 1.35325
+ExecutionTime = 0.22 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00275162	0	0.00275162	0
+    Cd(f):	0.0017985	0.000423197	0.0013753	0
+    Cd(r):	0.000953117	-0.000423197	0.00137631	0
+    Cl:	-0.000845382	-0.000846395	1.01283e-06	0
+    Cl(f):	-0.000133828	-0.000134166	3.3846e-07	0
+    Cl(r):	-0.000711554	-0.000712228	6.74366e-07	0
+    CmPitch:	0.000288863	0.000289031	-1.67953e-07	0
+    CmRoll:	0.000422691	0.000423197	-5.06413e-07	0
+    CmYaw:	0.00137581	0	0.00137581	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00137581	0	0.00137581	0
+    Cs(r):	-0.00137581	0	-0.00137581	0
+
+    writing force and moment coefficient files.
+
+Time = 10
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000481792, Final residual = 3.68313e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0138047, Final residual = 5.30657e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0137291, Final residual = 0.00114235, No Iterations 1
+time step continuity errors : sum local = 0.00301887, global = -5.50743e-05, cumulative = 0.00218113
+DILUPBiCGStab:  Solving for omega, Initial residual = 8.46633e-05, Final residual = 1.86968e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000190662, Final residual = 3.7781e-09, No Iterations 2
+bounding k, min: 0 max: 37.2955 average: 1.35495
+ExecutionTime = 0.24 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00275781	0	0.00275781	0
+    Cd(f):	0.00180398	0.000425587	0.00137839	0
+    Cd(r):	0.000953825	-0.000425587	0.00137941	0
+    Cl:	-0.000850155	-0.000851175	1.01934e-06	0
+    Cl(f):	-0.000132957	-0.000133297	3.39721e-07	0
+    Cl(r):	-0.000717198	-0.000717878	6.79618e-07	0
+    CmPitch:	0.00029212	0.00029229	-1.69949e-07	0
+    CmRoll:	0.000425078	0.000425587	-5.0967e-07	0
+    CmYaw:	0.0013789	0	0.0013789	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013789	0	0.0013789	0
+    Cs(r):	-0.0013789	0	-0.0013789	0
+
+    writing force and moment coefficient files.
+
+Time = 11
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000447417, Final residual = 9.59511e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0126164, Final residual = 4.83031e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0123402, Final residual = 0.00106645, No Iterations 1
+time step continuity errors : sum local = 0.00282645, global = -0.000113584, cumulative = 0.00206754
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.64154e-05, Final residual = 2.96404e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000161811, Final residual = 3.39328e-09, No Iterations 2
+bounding k, min: 0 max: 37.2895 average: 1.35642
+ExecutionTime = 0.25 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00276289	0	0.00276289	0
+    Cd(f):	0.0018109	0.000429968	0.00138093	0
+    Cd(r):	0.000951988	-0.000429968	0.00138196	0
+    Cl:	-0.000858911	-0.000859935	1.0245e-06	0
+    Cl(f):	-0.000131741	-0.000132082	3.40703e-07	0
+    Cl(r):	-0.000727169	-0.000727853	6.83796e-07	0
+    CmPitch:	0.000297714	0.000297886	-1.71546e-07	0
+    CmRoll:	0.000429455	0.000429968	-5.12249e-07	0
+    CmYaw:	0.00138144	0	0.00138144	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138144	0	0.00138144	0
+    Cs(r):	-0.00138144	0	-0.00138144	0
+
+    writing force and moment coefficient files.
+
+Time = 12
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000418632, Final residual = 4.49827e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0115884, Final residual = 4.01041e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.011104, Final residual = 0.000967066, No Iterations 1
+time step continuity errors : sum local = 0.00257706, global = -0.000162925, cumulative = 0.00190462
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.12112e-05, Final residual = 6.87163e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000138352, Final residual = 2.70934e-09, No Iterations 2
+bounding k, min: 0 max: 37.287 average: 1.3577
+ExecutionTime = 0.27 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00276707	0	0.00276707	0
+    Cd(f):	0.00181802	0.000434996	0.00138302	0
+    Cd(r):	0.000949054	-0.000434996	0.00138405	0
+    Cl:	-0.000868963	-0.000869991	1.02839e-06	0
+    Cl(f):	-0.000130623	-0.000130964	3.41377e-07	0
+    Cl(r):	-0.00073834	-0.000739027	6.87011e-07	0
+    CmPitch:	0.000303859	0.000304031	-1.72817e-07	0
+    CmRoll:	0.000434481	0.000434996	-5.14194e-07	0
+    CmYaw:	0.00138354	0	0.00138354	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138354	0	0.00138354	0
+    Cs(r):	-0.00138354	0	-0.00138354	0
+
+    writing force and moment coefficient files.
+
+Time = 13
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000397504, Final residual = 2.23811e-09, No Iterations 6
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010633, Final residual = 3.02667e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00991743, Final residual = 0.000854807, No Iterations 1
+time step continuity errors : sum local = 0.00229456, global = -0.000183526, cumulative = 0.00172109
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.65824e-05, Final residual = 9.18118e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000121282, Final residual = 1.98959e-09, No Iterations 2
+bounding k, min: 0 max: 37.2865 average: 1.35881
+ExecutionTime = 0.29 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00277052	0	0.00277052	0
+    Cd(f):	0.00182491	0.000440166	0.00138474	0
+    Cd(r):	0.000945609	-0.000440166	0.00138578	0
+    Cl:	-0.000879301	-0.000880333	1.0312e-06	0
+    Cl(f):	-0.000129785	-0.000130127	3.41785e-07	0
+    Cl(r):	-0.000749516	-0.000750206	6.89417e-07	0
+    CmPitch:	0.000309866	0.00031004	-1.73816e-07	0
+    CmRoll:	0.000439651	0.000440166	-5.15601e-07	0
+    CmYaw:	0.00138526	0	0.00138526	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138526	0	0.00138526	0
+    Cs(r):	-0.00138526	0	-0.00138526	0
+
+    writing force and moment coefficient files.
+
+Time = 14
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000381192, Final residual = 4.17134e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00966529, Final residual = 2.51759e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0087705, Final residual = 0.000750067, No Iterations 1
+time step continuity errors : sum local = 0.00203034, global = -0.000174408, cumulative = 0.00154669
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.19408e-05, Final residual = 6.15273e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 0.000108328, Final residual = 1.47528e-09, No Iterations 2
+bounding k, min: 0 max: 37.287 average: 1.35977
+ExecutionTime = 0.3 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00277336	0	0.00277336	0
+    Cd(f):	0.0018312	0.000445034	0.00138617	0
+    Cd(r):	0.000942164	-0.000445034	0.0013872	0
+    Cl:	-0.000889034	-0.000890068	1.03316e-06	0
+    Cl(f):	-0.000129654	-0.000129996	3.4199e-07	0
+    Cl(r):	-0.00075938	-0.000760071	6.91172e-07	0
+    CmPitch:	0.000314863	0.000315037	-1.74591e-07	0
+    CmRoll:	0.000444517	0.000445034	-5.16581e-07	0
+    CmYaw:	0.00138668	0	0.00138668	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138668	0	0.00138668	0
+    Cs(r):	-0.00138668	0	-0.00138668	0
+
+    writing force and moment coefficient files.
+
+Time = 15
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000362525, Final residual = 7.04214e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00871512, Final residual = 9.32915e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0076743, Final residual = 0.000654387, No Iterations 1
+time step continuity errors : sum local = 0.00178743, global = -0.000153962, cumulative = 0.00139272
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.73165e-05, Final residual = 2.85304e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 9.76358e-05, Final residual = 1.18561e-09, No Iterations 2
+bounding k, min: 0 max: 37.2879 average: 1.3606
+ExecutionTime = 0.32 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00277571	0	0.00277571	0
+    Cd(f):	0.00183626	0.000448928	0.00138734	0
+    Cd(r):	0.000939443	-0.000448928	0.00138837	0
+    Cl:	-0.000896821	-0.000897856	1.03445e-06	0
+    Cl(f):	-0.000130391	-0.000130733	3.42048e-07	0
+    Cl(r):	-0.00076643	-0.000767122	6.92406e-07	0
+    CmPitch:	0.000318019	0.000318195	-1.75179e-07	0
+    CmRoll:	0.000448411	0.000448928	-5.17227e-07	0
+    CmYaw:	0.00138785	0	0.00138785	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138785	0	0.00138785	0
+    Cs(r):	-0.00138785	0	-0.00138785	0
+
+    writing force and moment coefficient files.
+
+Time = 16
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000337489, Final residual = 4.80824e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00781437, Final residual = 9.15131e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00673635, Final residual = 0.000569276, No Iterations 1
+time step continuity errors : sum local = 0.00156905, global = -0.000122618, cumulative = 0.00127011
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.26555e-05, Final residual = 1.25594e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 8.86101e-05, Final residual = 1.00825e-09, No Iterations 2
+bounding k, min: 0 max: 37.2888 average: 1.36132
+ExecutionTime = 0.33 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00277764	0	0.00277764	0
+    Cd(f):	0.0018402	0.000451897	0.0013883	0
+    Cd(r):	0.000937438	-0.000451897	0.00138934	0
+    Cl:	-0.000902759	-0.000903794	1.03523e-06	0
+    Cl(f):	-0.000131578	-0.00013192	3.42005e-07	0
+    Cl(r):	-0.000771181	-0.000771874	6.93224e-07	0
+    CmPitch:	0.000319802	0.000319977	-1.75609e-07	0
+    CmRoll:	0.000451379	0.000451897	-5.17614e-07	0
+    CmYaw:	0.00138882	0	0.00138882	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138882	0	0.00138882	0
+    Cs(r):	-0.00138882	0	-0.00138882	0
+
+    writing force and moment coefficient files.
+
+Time = 17
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000308115, Final residual = 3.55422e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00700737, Final residual = 9.01069e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.0059193, Final residual = 0.000504344, No Iterations 1
+time step continuity errors : sum local = 0.00140223, global = -9.05748e-05, cumulative = 0.00117953
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.84155e-05, Final residual = 7.85091e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 8.08246e-05, Final residual = 8.97414e-10, No Iterations 2
+bounding k, min: 0 max: 37.2894 average: 1.36195
+ExecutionTime = 0.35 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00277922	0	0.00277922	0
+    Cd(f):	0.00184303	0.000453936	0.00138909	0
+    Cd(r):	0.000936191	-0.000453936	0.00139013	0
+    Cl:	-0.000906836	-0.000907872	1.03559e-06	0
+    Cl(f):	-0.000132827	-0.000133169	3.41888e-07	0
+    Cl(r):	-0.00077401	-0.000774703	6.93705e-07	0
+    CmPitch:	0.000320591	0.000320767	-1.75908e-07	0
+    CmRoll:	0.000453418	0.000453936	-5.17796e-07	0
+    CmYaw:	0.00138961	0	0.00138961	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00138961	0	0.00138961	0
+    Cs(r):	-0.00138961	0	-0.00138961	0
+
+    writing force and moment coefficient files.
+
+Time = 18
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000277649, Final residual = 2.77071e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00635723, Final residual = 8.65836e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00522277, Final residual = 0.000455173, No Iterations 1
+time step continuity errors : sum local = 0.00127537, global = -6.61085e-05, cumulative = 0.00111342
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.41266e-05, Final residual = 7.54216e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 7.454e-05, Final residual = 9.12401e-10, No Iterations 2
+bounding k, min: 0 max: 37.2896 average: 1.36249
+ExecutionTime = 0.37 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278051	0	0.00278051	0
+    Cd(f):	0.0018448	0.000455065	0.00138974	0
+    Cd(r):	0.000935709	-0.000455065	0.00139077	0
+    Cl:	-0.000909095	-0.000910131	1.03563e-06	0
+    Cl(f):	-0.000133857	-0.000134199	3.41713e-07	0
+    Cl(r):	-0.000775238	-0.000775932	6.93918e-07	0
+    CmPitch:	0.00032069	0.000320866	-1.76103e-07	0
+    CmRoll:	0.000454548	0.000455065	-5.17816e-07	0
+    CmYaw:	0.00139026	0	0.00139026	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139026	0	0.00139026	0
+    Cs(r):	-0.00139026	0	-0.00139026	0
+
+    writing force and moment coefficient files.
+
+Time = 19
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0002483, Final residual = 2.33888e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00591218, Final residual = 7.75434e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00466888, Final residual = 0.000418657, No Iterations 1
+time step continuity errors : sum local = 0.00118048, global = -4.86285e-05, cumulative = 0.00106479
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.00125e-05, Final residual = 7.62461e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 6.90651e-05, Final residual = 9.60603e-10, No Iterations 2
+bounding k, min: 0 max: 37.2895 average: 1.36297
+ExecutionTime = 0.39 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278157	0	0.00278157	0
+    Cd(f):	0.00184578	0.000455517	0.00139027	0
+    Cd(r):	0.000935786	-0.000455517	0.0013913	0
+    Cl:	-0.000909999	-0.000911034	1.03542e-06	0
+    Cl(f):	-0.000134478	-0.00013482	3.4149e-07	0
+    Cl(r):	-0.000775521	-0.000776215	6.93927e-07	0
+    CmPitch:	0.000320521	0.000320698	-1.76218e-07	0
+    CmRoll:	0.000454999	0.000455517	-5.17709e-07	0
+    CmYaw:	0.00139079	0	0.00139079	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139079	0	0.00139079	0
+    Cs(r):	-0.00139079	0	-0.00139079	0
+
+    writing force and moment coefficient files.
+
+Time = 20
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0002251, Final residual = 1.90088e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00568268, Final residual = 6.43862e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00419874, Final residual = 0.000390253, No Iterations 1
+time step continuity errors : sum local = 0.00110576, global = -3.69952e-05, cumulative = 0.0010278
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.6189e-05, Final residual = 7.77317e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 6.42324e-05, Final residual = 1.03025e-09, No Iterations 2
+bounding k, min: 0 max: 37.2892 average: 1.36337
+ExecutionTime = 0.41 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278243	0	0.00278243	0
+    Cd(f):	0.00184622	0.000455522	0.0013907	0
+    Cd(r):	0.000936212	-0.000455522	0.00139173	0
+    Cl:	-0.00091001	-0.000911045	1.03503e-06	0
+    Cl(f):	-0.000134718	-0.000135059	3.41232e-07	0
+    Cl(r):	-0.000775291	-0.000775985	6.93794e-07	0
+    CmPitch:	0.000320287	0.000320463	-1.76281e-07	0
+    CmRoll:	0.000455005	0.000455522	-5.17513e-07	0
+    CmYaw:	0.00139122	0	0.00139122	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139122	0	0.00139122	0
+    Cs(r):	-0.00139122	0	-0.00139122	0
+
+    writing force and moment coefficient files.
+
+Time = 21
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0002085, Final residual = 1.61481e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00542273, Final residual = 5.23709e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00380265, Final residual = 0.000364522, No Iterations 1
+time step continuity errors : sum local = 0.00103653, global = -3.03819e-05, cumulative = 0.000997417
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.27364e-05, Final residual = 8.22123e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 5.99515e-05, Final residual = 1.11669e-09, No Iterations 2
+bounding k, min: 0 max: 37.2888 average: 1.36373
+ExecutionTime = 0.43 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278314	0	0.00278314	0
+    Cd(f):	0.00184625	0.000455195	0.00139105	0
+    Cd(r):	0.00093689	-0.000455195	0.00139209	0
+    Cl:	-0.000909356	-0.000910391	1.03453e-06	0
+    Cl(f):	-0.000134768	-0.000135109	3.40957e-07	0
+    Cl(r):	-0.000774588	-0.000775282	6.93575e-07	0
+    CmPitch:	0.00031991	0.000320086	-1.76309e-07	0
+    CmRoll:	0.000454678	0.000455195	-5.17266e-07	0
+    CmYaw:	0.00139157	0	0.00139157	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139157	0	0.00139157	0
+    Cs(r):	-0.00139157	0	-0.00139157	0
+
+    writing force and moment coefficient files.
+
+Time = 22
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000194955, Final residual = 1.40947e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00509389, Final residual = 4.4625e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00344687, Final residual = 0.000340542, No Iterations 1
+time step continuity errors : sum local = 0.000970643, global = -1.77299e-05, cumulative = 0.000979687
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.96775e-05, Final residual = 1.41101e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 5.61333e-05, Final residual = 1.27353e-09, No Iterations 2
+bounding k, min: 0 max: 37.2884 average: 1.36404
+ExecutionTime = 0.44 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278371	0	0.00278371	0
+    Cd(f):	0.00184615	0.000454809	0.00139134	0
+    Cd(r):	0.000937562	-0.000454809	0.00139237	0
+    Cl:	-0.000908584	-0.000909618	1.034e-06	0
+    Cl(f):	-0.000134688	-0.000135029	3.4068e-07	0
+    Cl(r):	-0.000773896	-0.00077459	6.93316e-07	0
+    CmPitch:	0.000319604	0.000319781	-1.76318e-07	0
+    CmRoll:	0.000454292	0.000454809	-5.16998e-07	0
+    CmYaw:	0.00139185	0	0.00139185	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139185	0	0.00139185	0
+    Cs(r):	-0.00139185	0	-0.00139185	0
+
+    writing force and moment coefficient files.
+
+Time = 23
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000182777, Final residual = 1.22033e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00472114, Final residual = 4.25953e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00311477, Final residual = 0.000113254, No Iterations 2
+time step continuity errors : sum local = 0.000323281, global = -7.28215e-05, cumulative = 0.000906865
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.68763e-05, Final residual = 1.83941e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 5.27577e-05, Final residual = 1.66957e-09, No Iterations 2
+bounding k, min: 0 max: 37.288 average: 1.36431
+ExecutionTime = 0.47 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278417	0	0.00278417	0
+    Cd(f):	0.00184513	0.00045356	0.00139157	0
+    Cd(r):	0.000939043	-0.00045356	0.0013926	0
+    Cl:	-0.000906086	-0.00090712	1.03343e-06	0
+    Cl(f):	-0.000132703	-0.000133043	3.40404e-07	0
+    Cl(r):	-0.000773384	-0.000774077	6.93024e-07	0
+    CmPitch:	0.000320341	0.000320517	-1.7631e-07	0
+    CmRoll:	0.000453043	0.00045356	-5.16714e-07	0
+    CmYaw:	0.00139209	0	0.00139209	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139209	0	0.00139209	0
+    Cs(r):	-0.00139209	0	-0.00139209	0
+
+    writing force and moment coefficient files.
+
+Time = 24
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000187562, Final residual = 1.13093e-09, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00496328, Final residual = 4.22659e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.002774, Final residual = 0.000249261, No Iterations 1
+time step continuity errors : sum local = 0.000710957, global = 6.38417e-05, cumulative = 0.000970707
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.44343e-05, Final residual = 7.89548e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 4.97472e-05, Final residual = 3.53172e-09, No Iterations 2
+bounding k, min: 0 max: 37.288 average: 1.36455
+ExecutionTime = 0.48 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278455	0	0.00278455	0
+    Cd(f):	0.00184535	0.000453588	0.00139176	0
+    Cd(r):	0.000939205	-0.000453588	0.00139279	0
+    Cl:	-0.000906142	-0.000907175	1.03287e-06	0
+    Cl(f):	-0.000133709	-0.000134049	3.40147e-07	0
+    Cl(r):	-0.000772434	-0.000773126	6.9272e-07	0
+    CmPitch:	0.000319362	0.000319539	-1.76287e-07	0
+    CmRoll:	0.000453071	0.000453588	-5.16433e-07	0
+    CmYaw:	0.00139228	0	0.00139228	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139228	0	0.00139228	0
+    Cs(r):	-0.00139228	0	-0.00139228	0
+
+    writing force and moment coefficient files.
+
+Time = 25
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000160887, Final residual = 8.8991e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00403872, Final residual = 4.37565e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00250215, Final residual = 0.000245855, No Iterations 1
+time step continuity errors : sum local = 0.000702161, global = 8.50152e-05, cumulative = 0.00105572
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.21928e-05, Final residual = 8.04958e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 4.70478e-05, Final residual = 9.87205e-09, No Iterations 2
+bounding k, min: 0 max: 37.288 average: 1.36475
+ExecutionTime = 0.5 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278486	0	0.00278486	0
+    Cd(f):	0.00184517	0.00045325	0.00139192	0
+    Cd(r):	0.000939698	-0.00045325	0.00139295	0
+    Cl:	-0.000905468	-0.000906501	1.03243e-06	0
+    Cl(f):	-0.000134848	-0.000135187	3.3993e-07	0
+    Cl(r):	-0.000770621	-0.000771313	6.92504e-07	0
+    CmPitch:	0.000317887	0.000318063	-1.76287e-07	0
+    CmRoll:	0.000452734	0.00045325	-5.16217e-07	0
+    CmYaw:	0.00139243	0	0.00139243	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139243	0	0.00139243	0
+    Cs(r):	-0.00139243	0	-0.00139243	0
+
+    writing force and moment coefficient files.
+
+Time = 26
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000150348, Final residual = 8.40813e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00358344, Final residual = 4.35359e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00223125, Final residual = 0.000218903, No Iterations 1
+time step continuity errors : sum local = 0.000625554, global = 0.000102744, cumulative = 0.00115847
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.03153e-05, Final residual = 8.14785e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 4.45608e-05, Final residual = 1.6697e-09, No Iterations 2
+bounding k, min: 0 max: 37.2882 average: 1.36494
+ExecutionTime = 0.52 s  ClockTime = 0 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278512	0	0.00278512	0
+    Cd(f):	0.00184432	0.000452276	0.00139204	0
+    Cd(r):	0.000940799	-0.000452276	0.00139307	0
+    Cl:	-0.000903519	-0.000904551	1.03207e-06	0
+    Cl(f):	-0.000135786	-0.000136126	3.39771e-07	0
+    Cl(r):	-0.000767733	-0.000768425	6.92303e-07	0
+    CmPitch:	0.000315973	0.000316149	-1.76266e-07	0
+    CmRoll:	0.000451759	0.000452276	-5.16037e-07	0
+    CmYaw:	0.00139256	0	0.00139256	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139256	0	0.00139256	0
+    Cs(r):	-0.00139256	0	-0.00139256	0
+
+    writing force and moment coefficient files.
+
+Time = 27
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00013852, Final residual = 6.79723e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00331851, Final residual = 3.98878e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00198817, Final residual = 0.000198453, No Iterations 1
+time step continuity errors : sum local = 0.000566973, global = 0.000119643, cumulative = 0.00127811
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.87029e-05, Final residual = 8.13856e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 4.22162e-05, Final residual = 1.14051e-09, No Iterations 2
+bounding k, min: 0 max: 37.2884 average: 1.3651
+ExecutionTime = 0.53 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278532	0	0.00278532	0
+    Cd(f):	0.0018428	0.000450654	0.00139215	0
+    Cd(r):	0.000942523	-0.000450654	0.00139318	0
+    Cl:	-0.000900277	-0.000901309	1.03175e-06	0
+    Cl(f):	-0.00013663	-0.00013697	3.39638e-07	0
+    Cl(r):	-0.000763647	-0.000764339	6.92108e-07	0
+    CmPitch:	0.000313509	0.000313685	-1.76235e-07	0
+    CmRoll:	0.000450138	0.000450654	-5.15873e-07	0
+    CmYaw:	0.00139266	0	0.00139266	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139266	0	0.00139266	0
+    Cs(r):	-0.00139266	0	-0.00139266	0
+
+    writing force and moment coefficient files.
+
+Time = 28
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000127204, Final residual = 5.13121e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00309532, Final residual = 3.36839e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00179572, Final residual = 9.67487e-05, No Iterations 2
+time step continuity errors : sum local = 0.000276185, global = -2.17143e-05, cumulative = 0.00125639
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.72825e-05, Final residual = 8.01237e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 4.00719e-05, Final residual = 1.04766e-09, No Iterations 2
+bounding k, min: 0 max: 37.2887 average: 1.36525
+ExecutionTime = 0.55 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278549	0	0.00278549	0
+    Cd(f):	0.00183641	0.000444187	0.00139223	0
+    Cd(r):	0.000949071	-0.000444187	0.00139326	0
+    Cl:	-0.000887343	-0.000888375	1.03146e-06	0
+    Cl(f):	-0.00013802	-0.000138359	3.39543e-07	0
+    Cl(r):	-0.000749323	-0.000750015	6.91918e-07	0
+    CmPitch:	0.000305652	0.000305828	-1.76188e-07	0
+    CmRoll:	0.000443672	0.000444187	-5.1573e-07	0
+    CmYaw:	0.00139274	0	0.00139274	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139274	0	0.00139274	0
+    Cs(r):	-0.00139274	0	-0.00139274	0
+
+    writing force and moment coefficient files.
+
+Time = 29
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000123093, Final residual = 4.34873e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00390825, Final residual = 2.83809e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00163492, Final residual = 0.000140351, No Iterations 1
+time step continuity errors : sum local = 0.00039821, global = 1.05654e-05, cumulative = 0.00126696
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.59748e-05, Final residual = 7.72892e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.80436e-05, Final residual = 9.91196e-10, No Iterations 2
+bounding k, min: 0 max: 37.2891 average: 1.36538
+ExecutionTime = 0.57 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278562	0	0.00278562	0
+    Cd(f):	0.00183628	0.000443979	0.0013923	0
+    Cd(r):	0.000949349	-0.000443979	0.00139333	0
+    Cl:	-0.000886927	-0.000887958	1.03118e-06	0
+    Cl(f):	-0.000137882	-0.000138221	3.39485e-07	0
+    Cl(r):	-0.000749045	-0.000749737	6.91697e-07	0
+    CmPitch:	0.000305582	0.000305758	-1.76106e-07	0
+    CmRoll:	0.000443463	0.000443979	-5.15591e-07	0
+    CmYaw:	0.00139281	0	0.00139281	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139281	0	0.00139281	0
+    Cs(r):	-0.00139281	0	-0.00139281	0
+
+    writing force and moment coefficient files.
+
+Time = 30
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000107049, Final residual = 2.52086e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00304096, Final residual = 2.57367e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00148788, Final residual = 0.000141845, No Iterations 1
+time step continuity errors : sum local = 0.000402764, global = 1.15362e-05, cumulative = 0.0012785
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.4822e-05, Final residual = 7.30596e-10, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.62123e-05, Final residual = 9.44923e-10, No Iterations 2
+bounding k, min: 0 max: 37.2894 average: 1.3655
+ExecutionTime = 0.59 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278574	0	0.00278574	0
+    Cd(f):	0.001836	0.000443646	0.00139235	0
+    Cd(r):	0.000949739	-0.000443646	0.00139338	0
+    Cl:	-0.00088626	-0.000887291	1.03095e-06	0
+    Cl(f):	-0.000137738	-0.000138077	3.39441e-07	0
+    Cl(r):	-0.000748523	-0.000749214	6.91506e-07	0
+    CmPitch:	0.000305392	0.000305568	-1.76033e-07	0
+    CmRoll:	0.00044313	0.000443646	-5.15473e-07	0
+    CmYaw:	0.00139287	0	0.00139287	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139287	0	0.00139287	0
+    Cs(r):	-0.00139287	0	-0.00139287	0
+
+    writing force and moment coefficient files.
+
+Time = 31
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.000101152, Final residual = 9.86706e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00246767, Final residual = 2.5979e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00136293, Final residual = 0.000133726, No Iterations 1
+time step continuity errors : sum local = 0.000380019, global = 1.66862e-05, cumulative = 0.00129518
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.37612e-05, Final residual = 9.62221e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.45983e-05, Final residual = 8.97517e-10, No Iterations 2
+bounding k, min: 0 max: 37.2896 average: 1.36562
+ExecutionTime = 0.61 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278583	0	0.00278583	0
+    Cd(f):	0.00183575	0.000443344	0.0013924	0
+    Cd(r):	0.000950088	-0.000443344	0.00139343	0
+    Cl:	-0.000885657	-0.000886688	1.03074e-06	0
+    Cl(f):	-0.000137541	-0.000137881	3.39428e-07	0
+    Cl(r):	-0.000748115	-0.000748807	6.9131e-07	0
+    CmPitch:	0.000305287	0.000305463	-1.75941e-07	0
+    CmRoll:	0.000442828	0.000443344	-5.15369e-07	0
+    CmYaw:	0.00139292	0	0.00139292	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139292	0	0.00139292	0
+    Cs(r):	-0.00139292	0	-0.00139292	0
+
+    writing force and moment coefficient files.
+
+Time = 32
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.59949e-05, Final residual = 7.61217e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00212907, Final residual = 2.93855e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00124919, Final residual = 0.000124106, No Iterations 1
+time step continuity errors : sum local = 0.000352948, global = 1.82279e-05, cumulative = 0.00131341
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.27791e-05, Final residual = 8.95293e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.30556e-05, Final residual = 8.48523e-10, No Iterations 2
+bounding k, min: 0 max: 37.2898 average: 1.36572
+ExecutionTime = 0.63 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278591	0	0.00278591	0
+    Cd(f):	0.00183554	0.000443103	0.00139244	0
+    Cd(r):	0.000950368	-0.000443103	0.00139347	0
+    Cl:	-0.000885176	-0.000886207	1.03055e-06	0
+    Cl(f):	-0.00013728	-0.00013762	3.39448e-07	0
+    Cl(r):	-0.000747896	-0.000748587	6.91106e-07	0
+    CmPitch:	0.000305308	0.000305484	-1.75829e-07	0
+    CmRoll:	0.000442588	0.000443103	-5.15277e-07	0
+    CmYaw:	0.00139296	0	0.00139296	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139296	0	0.00139296	0
+    Cs(r):	-0.00139296	0	-0.00139296	0
+
+    writing force and moment coefficient files.
+
+Time = 33
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.11976e-05, Final residual = 6.47898e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00188644, Final residual = 3.41516e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00114167, Final residual = 5.4834e-05, No Iterations 2
+time step continuity errors : sum local = 0.000156055, global = 6.87768e-06, cumulative = 0.00132029
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.18977e-05, Final residual = 8.25922e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.1608e-05, Final residual = 7.98886e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36582
+ExecutionTime = 0.65 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278598	0	0.00278598	0
+    Cd(f):	0.00183492	0.000442447	0.00139247	0
+    Cd(r):	0.000951057	-0.000442447	0.0013935	0
+    Cl:	-0.000883863	-0.000884894	1.03043e-06	0
+    Cl(f):	-0.000137114	-0.000137454	3.39491e-07	0
+    Cl(r):	-0.000746749	-0.00074744	6.90934e-07	0
+    CmPitch:	0.000304817	0.000304993	-1.75722e-07	0
+    CmRoll:	0.000441932	0.000442447	-5.15213e-07	0
+    CmYaw:	0.00139299	0	0.00139299	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139299	0	0.00139299	0
+    Cs(r):	-0.00139299	0	-0.00139299	0
+
+    writing force and moment coefficient files.
+
+Time = 34
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.39875e-05, Final residual = 6.13357e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00196072, Final residual = 3.55752e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.00103715, Final residual = 9.27106e-05, No Iterations 1
+time step continuity errors : sum local = 0.000264102, global = -3.15286e-05, cumulative = 0.00128876
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.10929e-05, Final residual = 7.54079e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 3.02341e-05, Final residual = 7.47157e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36591
+ExecutionTime = 0.67 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278603	0	0.00278603	0
+    Cd(f):	0.00183503	0.000442531	0.0013925	0
+    Cd(r):	0.000951	-0.000442531	0.00139353	0
+    Cl:	-0.000884031	-0.000885061	1.03032e-06	0
+    Cl(f):	-0.000136369	-0.000136709	3.39545e-07	0
+    Cl(r):	-0.000747662	-0.000748353	6.90774e-07	0
+    CmPitch:	0.000305646	0.000305822	-1.75614e-07	0
+    CmRoll:	0.000442016	0.000442531	-5.15159e-07	0
+    CmYaw:	0.00139302	0	0.00139302	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139302	0	0.00139302	0
+    Cs(r):	-0.00139302	0	-0.00139302	0
+
+    writing force and moment coefficient files.
+
+Time = 35
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 8.19876e-05, Final residual = 5.29483e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00162697, Final residual = 2.725e-09, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.000961254, Final residual = 4.55287e-05, No Iterations 2
+time step continuity errors : sum local = 0.000129755, global = -1.39888e-05, cumulative = 0.00127477
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.03464e-05, Final residual = 6.8438e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.89049e-05, Final residual = 6.97009e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.366
+ExecutionTime = 0.7 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278607	0	0.00278607	0
+    Cd(f):	0.00183579	0.000443268	0.00139252	0
+    Cd(r):	0.000950284	-0.000443268	0.00139355	0
+    Cl:	-0.000885507	-0.000886537	1.03021e-06	0
+    Cl(f):	-0.000134234	-0.000134574	3.39601e-07	0
+    Cl(r):	-0.000751273	-0.000751963	6.90606e-07	0
+    CmPitch:	0.000308519	0.000308695	-1.75503e-07	0
+    CmRoll:	0.000442753	0.000443268	-5.15104e-07	0
+    CmYaw:	0.00139304	0	0.00139304	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139304	0	0.00139304	0
+    Cs(r):	-0.00139304	0	-0.00139304	0
+
+    writing force and moment coefficient files.
+
+Time = 36
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 7.99303e-05, Final residual = 8.80253e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00166264, Final residual = 6.58039e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000866232, Final residual = 8.19909e-05, No Iterations 1
+time step continuity errors : sum local = 0.000233815, global = -3.4795e-05, cumulative = 0.00123998
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.67959e-06, Final residual = 6.1945e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.7635e-05, Final residual = 9.44543e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36608
+ExecutionTime = 0.72 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278611	0	0.00278611	0
+    Cd(f):	0.00183607	0.000443528	0.00139254	0
+    Cd(r):	0.000950041	-0.000443528	0.00139357	0
+    Cl:	-0.000886025	-0.000887055	1.03011e-06	0
+    Cl(f):	-0.000133667	-0.000134007	3.39654e-07	0
+    Cl(r):	-0.000752358	-0.000753048	6.90456e-07	0
+    CmPitch:	0.000309345	0.000309521	-1.75401e-07	0
+    CmRoll:	0.000443013	0.000443528	-5.15055e-07	0
+    CmYaw:	0.00139305	0	0.00139305	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139305	0	0.00139305	0
+    Cs(r):	-0.00139305	0	-0.00139305	0
+
+    writing force and moment coefficient files.
+
+Time = 37
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.95519e-05, Final residual = 9.95234e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00138141, Final residual = 5.3848e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000801842, Final residual = 3.89555e-05, No Iterations 2
+time step continuity errors : sum local = 0.000111149, global = -1.52926e-05, cumulative = 0.00122468
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.06236e-06, Final residual = 5.59377e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.64157e-05, Final residual = 8.77207e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36616
+ExecutionTime = 0.75 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278614	0	0.00278614	0
+    Cd(f):	0.00183726	0.000444705	0.00139255	0
+    Cd(r):	0.000948878	-0.000444705	0.00139358	0
+    Cl:	-0.00088838	-0.00088941	1.03002e-06	0
+    Cl(f):	-0.000132495	-0.000132835	3.39717e-07	0
+    Cl(r):	-0.000755885	-0.000756575	6.90307e-07	0
+    CmPitch:	0.000311695	0.00031187	-1.75295e-07	0
+    CmRoll:	0.00044419	0.000444705	-5.15012e-07	0
+    CmYaw:	0.00139307	0	0.00139307	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139307	0	0.00139307	0
+    Cs(r):	-0.00139307	0	-0.00139307	0
+
+    writing force and moment coefficient files.
+
+Time = 38
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.92708e-05, Final residual = 7.41468e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00135664, Final residual = 5.15484e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000729711, Final residual = 6.52381e-05, No Iterations 1
+time step continuity errors : sum local = 0.000186332, global = -2.20133e-05, cumulative = 0.00120267
+DILUPBiCGStab:  Solving for omega, Initial residual = 8.50547e-06, Final residual = 5.0541e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.52513e-05, Final residual = 8.17511e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36624
+ExecutionTime = 0.77 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278616	0	0.00278616	0
+    Cd(f):	0.0018375	0.000444934	0.00139256	0
+    Cd(r):	0.00094866	-0.000444934	0.00139359	0
+    Cl:	-0.000888837	-0.000889867	1.02997e-06	0
+    Cl(f):	-0.000132304	-0.000132644	3.3978e-07	0
+    Cl(r):	-0.000756533	-0.000757223	6.90186e-07	0
+    CmPitch:	0.000312114	0.00031229	-1.75203e-07	0
+    CmRoll:	0.000444419	0.000444934	-5.14983e-07	0
+    CmYaw:	0.00139308	0	0.00139308	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139308	0	0.00139308	0
+    Cs(r):	-0.00139308	0	-0.00139308	0
+
+    writing force and moment coefficient files.
+
+Time = 39
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.1541e-05, Final residual = 7.819e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0011183, Final residual = 5.27543e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000677864, Final residual = 3.33127e-05, No Iterations 2
+time step continuity errors : sum local = 9.51952e-05, global = -6.68872e-06, cumulative = 0.00119598
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.96757e-06, Final residual = 4.55929e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.41435e-05, Final residual = 7.66024e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36631
+ExecutionTime = 0.8 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278617	0	0.00278617	0
+    Cd(f):	0.00183844	0.000445865	0.00139257	0
+    Cd(r):	0.000947736	-0.000445865	0.0013936	0
+    Cl:	-0.0008907	-0.00089173	1.02992e-06	0
+    Cl(f):	-0.000132159	-0.000132499	3.39847e-07	0
+    Cl(r):	-0.000758542	-0.000759232	6.90069e-07	0
+    CmPitch:	0.000313192	0.000313367	-1.75111e-07	0
+    CmRoll:	0.00044535	0.000445865	-5.14958e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 40
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.14384e-05, Final residual = 4.14064e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00111576, Final residual = 4.49983e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000624871, Final residual = 5.45418e-05, No Iterations 1
+time step continuity errors : sum local = 0.000156032, global = -1.20766e-06, cumulative = 0.00119477
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.48937e-06, Final residual = 4.12044e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.30813e-05, Final residual = 7.21383e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36638
+ExecutionTime = 0.82 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278618	0	0.00278618	0
+    Cd(f):	0.00183847	0.000445894	0.00139258	0
+    Cd(r):	0.000947713	-0.000445894	0.00139361	0
+    Cl:	-0.000890758	-0.000891788	1.02988e-06	0
+    Cl(f):	-0.000132193	-0.000132533	3.39912e-07	0
+    Cl(r):	-0.000758565	-0.000759255	6.89971e-07	0
+    CmPitch:	0.000313186	0.000313361	-1.75029e-07	0
+    CmRoll:	0.000445379	0.000445894	-5.14941e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 41
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 5.44783e-05, Final residual = 6.5286e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000929599, Final residual = 4.00416e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000579686, Final residual = 2.82918e-05, No Iterations 2
+time step continuity errors : sum local = 8.09612e-05, global = 2.07616e-06, cumulative = 0.00119685
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.03336e-06, Final residual = 3.71544e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.20641e-05, Final residual = 6.91769e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36645
+ExecutionTime = 0.86 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278619	0	0.00278619	0
+    Cd(f):	0.00183818	0.000445605	0.00139258	0
+    Cd(r):	0.000948005	-0.000445605	0.00139361	0
+    Cl:	-0.00089018	-0.00089121	1.02985e-06	0
+    Cl(f):	-0.000132843	-0.000133183	3.3998e-07	0
+    Cl(r):	-0.000757337	-0.000758027	6.89874e-07	0
+    CmPitch:	0.000312247	0.000312422	-1.74947e-07	0
+    CmRoll:	0.00044509	0.000445605	-5.14927e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 42
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 5.41504e-05, Final residual = 9.39228e-11, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000992952, Final residual = 4.17359e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000532113, Final residual = 4.94856e-05, No Iterations 1
+time step continuity errors : sum local = 0.000141664, global = 1.647e-05, cumulative = 0.00121332
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.609e-06, Final residual = 3.37499e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.10899e-05, Final residual = 6.21429e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36651
+ExecutionTime = 0.88 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278619	0	0.00278619	0
+    Cd(f):	0.00183803	0.00044545	0.00139258	0
+    Cd(r):	0.000948161	-0.00044545	0.00139361	0
+    Cl:	-0.000889869	-0.000890899	1.02982e-06	0
+    Cl(f):	-0.000133	-0.00013334	3.40044e-07	0
+    Cl(r):	-0.000756869	-0.000757559	6.89781e-07	0
+    CmPitch:	0.000311935	0.00031211	-1.74868e-07	0
+    CmRoll:	0.000444935	0.00044545	-5.14912e-07	0
+    CmYaw:	0.0013931	0	0.0013931	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013931	0	0.0013931	0
+    Cs(r):	-0.0013931	0	-0.0013931	0
+
+    writing force and moment coefficient files.
+
+Time = 43
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.80506e-05, Final residual = 7.82703e-11, No Iterations 5
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00083935, Final residual = 4.01316e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000494129, Final residual = 2.88e-05, No Iterations 2
+time step continuity errors : sum local = 8.24558e-05, global = 2.97896e-06, cumulative = 0.0012163
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.22036e-06, Final residual = 3.07551e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 2.01891e-05, Final residual = 7.51435e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36657
+ExecutionTime = 0.91 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278619	0	0.00278619	0
+    Cd(f):	0.00183678	0.000444201	0.00139258	0
+    Cd(r):	0.000949408	-0.000444201	0.00139361	0
+    Cl:	-0.000887372	-0.000888401	1.0298e-06	0
+    Cl(f):	-0.000134187	-0.000134528	3.40111e-07	0
+    Cl(r):	-0.000753184	-0.000753874	6.89691e-07	0
+    CmPitch:	0.000309498	0.000309673	-1.7479e-07	0
+    CmRoll:	0.000443686	0.000444201	-5.14901e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 44
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.87875e-05, Final residual = 4.47719e-09, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000926708, Final residual = 3.20178e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000453582, Final residual = 4.49773e-05, No Iterations 1
+time step continuity errors : sum local = 0.000128727, global = 1.70489e-05, cumulative = 0.00123335
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.85456e-06, Final residual = 2.86388e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.93317e-05, Final residual = 8.36291e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36663
+ExecutionTime = 0.93 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278618	0	0.00278618	0
+    Cd(f):	0.00183653	0.000443955	0.00139258	0
+    Cd(r):	0.000949651	-0.000443955	0.00139361	0
+    Cl:	-0.000886881	-0.000887911	1.02978e-06	0
+    Cl(f):	-0.000134388	-0.000134728	3.40173e-07	0
+    Cl(r):	-0.000752493	-0.000753183	6.89605e-07	0
+    CmPitch:	0.000309053	0.000309227	-1.74716e-07	0
+    CmRoll:	0.00044344	0.000443955	-5.14889e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 45
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.33096e-05, Final residual = 9.54786e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000758743, Final residual = 9.89879e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000421554, Final residual = 2.70305e-05, No Iterations 2
+time step continuity errors : sum local = 7.73631e-05, global = 4.22904e-06, cumulative = 0.00123758
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.5216e-06, Final residual = 3.13908e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.85392e-05, Final residual = 9.94298e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36668
+ExecutionTime = 0.96 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278617	0	0.00278617	0
+    Cd(f):	0.00183522	0.000442646	0.00139257	0
+    Cd(r):	0.000950956	-0.000442646	0.0013936	0
+    Cl:	-0.000884261	-0.000885291	1.02976e-06	0
+    Cl(f):	-0.000135675	-0.000136015	3.40235e-07	0
+    Cl(r):	-0.000748587	-0.000749276	6.89522e-07	0
+    CmPitch:	0.000306456	0.000306631	-1.74643e-07	0
+    CmRoll:	0.000442131	0.000442646	-5.14878e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 46
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.35922e-05, Final residual = 7.45614e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000812822, Final residual = 2.97372e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000387152, Final residual = 2.04349e-05, No Iterations 2
+time step continuity errors : sum local = 5.84586e-05, global = 7.12391e-06, cumulative = 0.0012447
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.21644e-06, Final residual = 1.73457e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.77749e-05, Final residual = 9.65909e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36673
+ExecutionTime = 0.98 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278616	0	0.00278616	0
+    Cd(f):	0.00183461	0.000442043	0.00139257	0
+    Cd(r):	0.000951552	-0.000442043	0.0013936	0
+    Cl:	-0.000883057	-0.000884087	1.02974e-06	0
+    Cl(f):	-0.000136343	-0.000136683	3.40296e-07	0
+    Cl(r):	-0.000746715	-0.000747404	6.89444e-07	0
+    CmPitch:	0.000305186	0.000305361	-1.74574e-07	0
+    CmRoll:	0.000441529	0.000442043	-5.1487e-07	0
+    CmYaw:	0.00139308	0	0.00139308	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139308	0	0.00139308	0
+    Cs(r):	-0.00139308	0	-0.00139308	0
+
+    writing force and moment coefficient files.
+
+Time = 47
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.09126e-05, Final residual = 5.10722e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000722533, Final residual = 2.67162e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000357797, Final residual = 3.34906e-05, No Iterations 1
+time step continuity errors : sum local = 9.57973e-05, global = 1.56393e-05, cumulative = 0.00126034
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.93399e-06, Final residual = 4.37607e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.70385e-05, Final residual = 1.8592e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36678
+ExecutionTime = 1.01 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278615	0	0.00278615	0
+    Cd(f):	0.00183437	0.00044181	0.00139256	0
+    Cd(r):	0.000951778	-0.00044181	0.00139359	0
+    Cl:	-0.00088259	-0.00088362	1.02973e-06	0
+    Cl(f):	-0.0001366	-0.000136941	3.40351e-07	0
+    Cl(r):	-0.00074599	-0.000746679	6.89374e-07	0
+    CmPitch:	0.000304695	0.000304869	-1.74511e-07	0
+    CmRoll:	0.000441295	0.00044181	-5.14863e-07	0
+    CmYaw:	0.00139307	0	0.00139307	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139307	0	0.00139307	0
+    Cs(r):	-0.00139307	0	-0.00139307	0
+
+    writing force and moment coefficient files.
+
+Time = 48
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.60863e-05, Final residual = 3.61366e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000570022, Final residual = 4.63922e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000332218, Final residual = 2.10818e-05, No Iterations 2
+time step continuity errors : sum local = 6.03015e-05, global = 3.5598e-06, cumulative = 0.0012639
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.67985e-06, Final residual = 3.19797e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.63423e-05, Final residual = 9.96587e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36682
+ExecutionTime = 1.03 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278613	0	0.00278613	0
+    Cd(f):	0.00183338	0.000440829	0.00139255	0
+    Cd(r):	0.00095275	-0.000440829	0.00139358	0
+    Cl:	-0.000880628	-0.000881658	1.02972e-06	0
+    Cl(f):	-0.000137995	-0.000138335	3.404e-07	0
+    Cl(r):	-0.000742633	-0.000743323	6.89318e-07	0
+    CmPitch:	0.000302319	0.000302494	-1.74459e-07	0
+    CmRoll:	0.000440314	0.000440829	-5.14859e-07	0
+    CmYaw:	0.00139306	0	0.00139306	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139306	0	0.00139306	0
+    Cs(r):	-0.00139306	0	-0.00139306	0
+
+    writing force and moment coefficient files.
+
+Time = 49
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.56502e-05, Final residual = 3.07778e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000607585, Final residual = 9.29524e-10, No Iterations 5
+GAMG:  Solving for p, Initial residual = 0.000309208, Final residual = 2.74134e-05, No Iterations 1
+time step continuity errors : sum local = 7.83923e-05, global = 1.73356e-05, cumulative = 0.00128124
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.43926e-06, Final residual = 2.73156e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.56493e-05, Final residual = 4.42825e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36687
+ExecutionTime = 1.06 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278611	0	0.00278611	0
+    Cd(f):	0.00183312	0.000440576	0.00139254	0
+    Cd(r):	0.000952993	-0.000440576	0.00139357	0
+    Cl:	-0.000880123	-0.000881152	1.02971e-06	0
+    Cl(f):	-0.000138383	-0.000138723	3.40448e-07	0
+    Cl(r):	-0.00074174	-0.000742429	6.89266e-07	0
+    CmPitch:	0.000301679	0.000301853	-1.74409e-07	0
+    CmRoll:	0.000440061	0.000440576	-5.14857e-07	0
+    CmYaw:	0.00139305	0	0.00139305	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139305	0	0.00139305	0
+    Cs(r):	-0.00139305	0	-0.00139305	0
+
+    writing force and moment coefficient files.
+
+Time = 50
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.19755e-05, Final residual = 6.21144e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000480287, Final residual = 7.34487e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000291694, Final residual = 1.95689e-05, No Iterations 2
+time step continuity errors : sum local = 5.59589e-05, global = 3.00212e-06, cumulative = 0.00128424
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.22204e-06, Final residual = 2.46044e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.49948e-05, Final residual = 2.03199e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36691
+ExecutionTime = 1.1 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278609	0	0.00278609	0
+    Cd(f):	0.00183232	0.000439794	0.00139253	0
+    Cd(r):	0.000953765	-0.000439794	0.00139356	0
+    Cl:	-0.000878558	-0.000879587	1.02972e-06	0
+    Cl(f):	-0.000139872	-0.000140212	3.40479e-07	0
+    Cl(r):	-0.000738686	-0.000739375	6.8924e-07	0
+    CmPitch:	0.000299407	0.000299581	-1.74381e-07	0
+    CmRoll:	0.000439279	0.000439794	-5.1486e-07	0
+    CmYaw:	0.00139304	0	0.00139304	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139304	0	0.00139304	0
+    Cs(r):	-0.00139304	0	-0.00139304	0
+
+    writing force and moment coefficient files.
+
+Time = 51
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.19243e-05, Final residual = 5.97264e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000525918, Final residual = 6.48773e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000270858, Final residual = 2.52699e-05, No Iterations 1
+time step continuity errors : sum local = 7.22539e-05, global = 1.76061e-05, cumulative = 0.00130184
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.01429e-06, Final residual = 2.25474e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.43384e-05, Final residual = 1.46307e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36695
+ExecutionTime = 1.15 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278606	0	0.00278606	0
+    Cd(f):	0.00183203	0.000439514	0.00139252	0
+    Cd(r):	0.000954033	-0.000439514	0.00139355	0
+    Cl:	-0.000877997	-0.000879027	1.02972e-06	0
+    Cl(f):	-0.000140379	-0.000140719	3.4051e-07	0
+    Cl(r):	-0.000737619	-0.000738308	6.89211e-07	0
+    CmPitch:	0.00029862	0.000298795	-1.7435e-07	0
+    CmRoll:	0.000438999	0.000439514	-5.1486e-07	0
+    CmYaw:	0.00139303	0	0.00139303	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139303	0	0.00139303	0
+    Cs(r):	-0.00139303	0	-0.00139303	0
+
+    writing force and moment coefficient files.
+
+Time = 52
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.9106e-05, Final residual = 5.64963e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000417774, Final residual = 5.49096e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000258478, Final residual = 1.93443e-05, No Iterations 2
+time step continuity errors : sum local = 5.53086e-05, global = 9.74519e-07, cumulative = 0.00130282
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.82222e-06, Final residual = 2.09482e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.37147e-05, Final residual = 1.20193e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36699
+ExecutionTime = 1.19 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278604	0	0.00278604	0
+    Cd(f):	0.0018314	0.000438894	0.0013925	0
+    Cd(r):	0.000954641	-0.000438894	0.00139353	0
+    Cl:	-0.000876758	-0.000877787	1.02974e-06	0
+    Cl(f):	-0.000141875	-0.000142216	3.40519e-07	0
+    Cl(r):	-0.000734882	-0.000735571	6.89219e-07	0
+    CmPitch:	0.000296503	0.000296678	-1.7435e-07	0
+    CmRoll:	0.000438379	0.000438894	-5.14869e-07	0
+    CmYaw:	0.00139302	0	0.00139302	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139302	0	0.00139302	0
+    Cs(r):	-0.00139302	0	-0.00139302	0
+
+    writing force and moment coefficient files.
+
+Time = 53
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.94395e-05, Final residual = 5.61228e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00046882, Final residual = 6.01288e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000238376, Final residual = 1.56157e-05, No Iterations 2
+time step continuity errors : sum local = 4.46463e-05, global = -4.56124e-07, cumulative = 0.00130236
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.64235e-06, Final residual = 1.95607e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.30819e-05, Final residual = 1.08304e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36703
+ExecutionTime = 1.23 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278601	0	0.00278601	0
+    Cd(f):	0.00183094	0.000438448	0.00139249	0
+    Cd(r):	0.000955074	-0.000438448	0.00139352	0
+    Cl:	-0.000875866	-0.000876896	1.02975e-06	0
+    Cl(f):	-0.000143	-0.000143341	3.40529e-07	0
+    Cl(r):	-0.000732866	-0.000733555	6.89222e-07	0
+    CmPitch:	0.000294933	0.000295107	-1.74347e-07	0
+    CmRoll:	0.000437933	0.000438448	-5.14875e-07	0
+    CmYaw:	0.00139301	0	0.00139301	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139301	0	0.00139301	0
+    Cs(r):	-0.00139301	0	-0.00139301	0
+
+    writing force and moment coefficient files.
+
+Time = 54
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.83572e-05, Final residual = 5.44783e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000425948, Final residual = 6.50117e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000223237, Final residual = 1.473e-05, No Iterations 2
+time step continuity errors : sum local = 4.21141e-05, global = -5.54731e-07, cumulative = 0.00130181
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.47175e-06, Final residual = 1.83493e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.24609e-05, Final residual = 1.02102e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36706
+ExecutionTime = 1.27 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278599	0	0.00278599	0
+    Cd(f):	0.00183052	0.000438043	0.00139248	0
+    Cd(r):	0.000955466	-0.000438043	0.00139351	0
+    Cl:	-0.000875056	-0.000876086	1.02978e-06	0
+    Cl(f):	-0.000144042	-0.000144383	3.40516e-07	0
+    Cl(r):	-0.000731014	-0.000731704	6.89263e-07	0
+    CmPitch:	0.000293486	0.000293661	-1.74373e-07	0
+    CmRoll:	0.000437528	0.000438043	-5.14889e-07	0
+    CmYaw:	0.00139299	0	0.00139299	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139299	0	0.00139299	0
+    Cs(r):	-0.00139299	0	-0.00139299	0
+
+    writing force and moment coefficient files.
+
+Time = 55
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.72147e-05, Final residual = 5.25509e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00038415, Final residual = 7.75042e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000209457, Final residual = 1.41136e-05, No Iterations 2
+time step continuity errors : sum local = 4.03518e-05, global = -1.17505e-06, cumulative = 0.00130063
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.30915e-06, Final residual = 1.72271e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.18597e-05, Final residual = 9.94149e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.3671
+ExecutionTime = 1.35 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278596	0	0.00278596	0
+    Cd(f):	0.00183016	0.000437698	0.00139247	0
+    Cd(r):	0.000955798	-0.000437698	0.0013935	0
+    Cl:	-0.000874367	-0.000875397	1.02981e-06	0
+    Cl(f):	-0.000144984	-0.000145324	3.40494e-07	0
+    Cl(r):	-0.000729383	-0.000730073	6.89315e-07	0
+    CmPitch:	0.0002922	0.000292374	-1.74411e-07	0
+    CmRoll:	0.000437183	0.000437698	-5.14905e-07	0
+    CmYaw:	0.00139298	0	0.00139298	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139298	0	0.00139298	0
+    Cs(r):	-0.00139298	0	-0.00139298	0
+
+    writing force and moment coefficient files.
+
+Time = 56
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.62224e-05, Final residual = 5.0685e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000349422, Final residual = 8.54193e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000196129, Final residual = 1.35202e-05, No Iterations 2
+time step continuity errors : sum local = 3.86554e-05, global = -1.98094e-06, cumulative = 0.00129865
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.15205e-06, Final residual = 1.62023e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.12736e-05, Final residual = 9.88813e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36714
+ExecutionTime = 1.48 s  ClockTime = 1 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278594	0	0.00278594	0
+    Cd(f):	0.00182988	0.000437428	0.00139245	0
+    Cd(r):	0.000956056	-0.000437428	0.00139348	0
+    Cl:	-0.000873827	-0.000874857	1.02985e-06	0
+    Cl(f):	-0.000145817	-0.000146158	3.40461e-07	0
+    Cl(r):	-0.000728009	-0.000728699	6.89385e-07	0
+    CmPitch:	0.000291096	0.00029127	-1.74462e-07	0
+    CmRoll:	0.000436913	0.000437428	-5.14923e-07	0
+    CmYaw:	0.00139297	0	0.00139297	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139297	0	0.00139297	0
+    Cs(r):	-0.00139297	0	-0.00139297	0
+
+    writing force and moment coefficient files.
+
+Time = 57
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.54174e-05, Final residual = 4.8755e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000319763, Final residual = 7.22191e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000183078, Final residual = 1.2771e-05, No Iterations 2
+time step continuity errors : sum local = 3.6514e-05, global = -2.68433e-06, cumulative = 0.00129597
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.00024e-06, Final residual = 1.52713e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.07021e-05, Final residual = 9.92198e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36717
+ExecutionTime = 1.69 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278591	0	0.00278591	0
+    Cd(f):	0.00182968	0.000437233	0.00139244	0
+    Cd(r):	0.00095624	-0.000437233	0.00139347	0
+    Cl:	-0.000873436	-0.000874466	1.02989e-06	0
+    Cl(f):	-0.000146547	-0.000146887	3.40417e-07	0
+    Cl(r):	-0.000726889	-0.000727578	6.89472e-07	0
+    CmPitch:	0.000290171	0.000290345	-1.74528e-07	0
+    CmRoll:	0.000436718	0.000437233	-5.14945e-07	0
+    CmYaw:	0.00139296	0	0.00139296	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139296	0	0.00139296	0
+    Cs(r):	-0.00139296	0	-0.00139296	0
+
+    writing force and moment coefficient files.
+
+Time = 58
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.4521e-05, Final residual = 4.77507e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000294785, Final residual = 5.31857e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000170149, Final residual = 1.17837e-05, No Iterations 2
+time step continuity errors : sum local = 3.36918e-05, global = -3.32079e-06, cumulative = 0.00129265
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.85439e-06, Final residual = 1.44215e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 1.01479e-05, Final residual = 1.0017e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36721
+ExecutionTime = 1.88 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278589	0	0.00278589	0
+    Cd(f):	0.00182953	0.000437096	0.00139243	0
+    Cd(r):	0.000956365	-0.000437096	0.00139346	0
+    Cl:	-0.000873163	-0.000874192	1.02994e-06	0
+    Cl(f):	-0.00014718	-0.00014752	3.40363e-07	0
+    Cl(r):	-0.000725982	-0.000726672	6.89573e-07	0
+    CmPitch:	0.000289401	0.000289576	-1.74605e-07	0
+    CmRoll:	0.000436581	0.000437096	-5.14968e-07	0
+    CmYaw:	0.00139295	0	0.00139295	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139295	0	0.00139295	0
+    Cs(r):	-0.00139295	0	-0.00139295	0
+
+    writing force and moment coefficient files.
+
+Time = 59
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.3451e-05, Final residual = 4.78402e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000273035, Final residual = 3.96804e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000157472, Final residual = 1.06193e-05, No Iterations 2
+time step continuity errors : sum local = 3.03634e-05, global = -3.83216e-06, cumulative = 0.00128881
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.71129e-06, Final residual = 1.36576e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 9.61023e-06, Final residual = 1.01405e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36724
+ExecutionTime = 1.93 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278587	0	0.00278587	0
+    Cd(f):	0.00182944	0.000437017	0.00139242	0
+    Cd(r):	0.000956434	-0.000437017	0.00139345	0
+    Cl:	-0.000873004	-0.000874034	1.02999e-06	0
+    Cl(f):	-0.000147707	-0.000148047	3.40301e-07	0
+    Cl(r):	-0.000725297	-0.000725987	6.89686e-07	0
+    CmPitch:	0.000288795	0.00028897	-1.74692e-07	0
+    CmRoll:	0.000436502	0.000437017	-5.14993e-07	0
+    CmYaw:	0.00139294	0	0.00139294	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139294	0	0.00139294	0
+    Cs(r):	-0.00139294	0	-0.00139294	0
+
+    writing force and moment coefficient files.
+
+Time = 60
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.22358e-05, Final residual = 4.8486e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000255218, Final residual = 2.97268e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000145344, Final residual = 9.37426e-06, No Iterations 2
+time step continuity errors : sum local = 2.68044e-05, global = -4.23419e-06, cumulative = 0.00128458
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.57112e-06, Final residual = 1.30156e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 9.08677e-06, Final residual = 1.02595e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36728
+ExecutionTime = 1.99 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278586	0	0.00278586	0
+    Cd(f):	0.0018294	0.000436992	0.00139241	0
+    Cd(r):	0.000956451	-0.000436992	0.00139344	0
+    Cl:	-0.000872954	-0.000873984	1.03004e-06	0
+    Cl(f):	-0.000148117	-0.000148457	3.40232e-07	0
+    Cl(r):	-0.000724837	-0.000725526	6.89808e-07	0
+    CmPitch:	0.00028836	0.000288535	-1.74788e-07	0
+    CmRoll:	0.000436477	0.000436992	-5.1502e-07	0
+    CmYaw:	0.00139293	0	0.00139293	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139293	0	0.00139293	0
+    Cs(r):	-0.00139293	0	-0.00139293	0
+
+    writing force and moment coefficient files.
+
+Time = 61
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.09484e-05, Final residual = 4.8298e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000240702, Final residual = 7.7939e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000133768, Final residual = 8.17697e-06, No Iterations 2
+time step continuity errors : sum local = 2.33819e-05, global = -4.54689e-06, cumulative = 0.00128003
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.43496e-06, Final residual = 1.2471e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 8.58105e-06, Final residual = 1.0353e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36731
+ExecutionTime = 2.04 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278584	0	0.00278584	0
+    Cd(f):	0.00182942	0.000437019	0.00139241	0
+    Cd(r):	0.000956416	-0.000437019	0.00139344	0
+    Cl:	-0.000873009	-0.000874039	1.0301e-06	0
+    Cl(f):	-0.000148404	-0.000148744	3.40159e-07	0
+    Cl(r):	-0.000724605	-0.000725295	6.89936e-07	0
+    CmPitch:	0.0002881	0.000288275	-1.74889e-07	0
+    CmRoll:	0.000436504	0.000437019	-5.15048e-07	0
+    CmYaw:	0.00139292	0	0.00139292	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139292	0	0.00139292	0
+    Cs(r):	-0.00139292	0	-0.00139292	0
+
+    writing force and moment coefficient files.
+
+Time = 62
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.96083e-05, Final residual = 4.68585e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000228484, Final residual = 4.6254e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000122847, Final residual = 7.10427e-06, No Iterations 2
+time step continuity errors : sum local = 2.03155e-05, global = -4.08994e-06, cumulative = 0.00127594
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.30063e-06, Final residual = 1.20298e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 8.09829e-06, Final residual = 1.04307e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36735
+ExecutionTime = 2.4 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278583	0	0.00278583	0
+    Cd(f):	0.00182952	0.000437116	0.0013924	0
+    Cd(r):	0.000956313	-0.000437116	0.00139343	0
+    Cl:	-0.000873202	-0.000874232	1.03015e-06	0
+    Cl(f):	-0.000148561	-0.000148901	3.40083e-07	0
+    Cl(r):	-0.000724641	-0.000725331	6.90068e-07	0
+    CmPitch:	0.00028804	0.000288215	-1.74993e-07	0
+    CmRoll:	0.000436601	0.000437116	-5.15075e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 63
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.82417e-05, Final residual = 4.53609e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000223814, Final residual = 2.98507e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.000112958, Final residual = 1.06445e-05, No Iterations 1
+time step continuity errors : sum local = 3.04412e-05, global = -2.00238e-06, cumulative = 0.00127394
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.16949e-06, Final residual = 1.17292e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 7.64072e-06, Final residual = 1.06232e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36738
+ExecutionTime = 2.47 s  ClockTime = 2 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278582	0	0.00278582	0
+    Cd(f):	0.00182953	0.00043714	0.00139239	0
+    Cd(r):	0.000956285	-0.00043714	0.00139342	0
+    Cl:	-0.00087325	-0.00087428	1.03021e-06	0
+    Cl(f):	-0.00014863	-0.00014897	3.40005e-07	0
+    Cl(r):	-0.000724619	-0.000725309	6.90201e-07	0
+    CmPitch:	0.000287994	0.000288169	-1.75098e-07	0
+    CmRoll:	0.000436625	0.00043714	-5.15103e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 64
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.62917e-05, Final residual = 3.41375e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000191532, Final residual = 8.44284e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 0.000104223, Final residual = 6.09251e-06, No Iterations 2
+time step continuity errors : sum local = 1.74234e-05, global = -2.02267e-06, cumulative = 0.00127192
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.04249e-06, Final residual = 1.15316e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 7.21962e-06, Final residual = 1.06074e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36741
+ExecutionTime = 2.55 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278581	0	0.00278581	0
+    Cd(f):	0.00182989	0.000437499	0.00139239	0
+    Cd(r):	0.000955922	-0.000437499	0.00139342	0
+    Cl:	-0.000873968	-0.000874998	1.03026e-06	0
+    Cl(f):	-0.000148375	-0.000148715	3.39927e-07	0
+    Cl(r):	-0.000725593	-0.000726283	6.90332e-07	0
+    CmPitch:	0.000288609	0.000288784	-1.75203e-07	0
+    CmRoll:	0.000436984	0.000437499	-5.1513e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 65
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.57574e-05, Final residual = 4.61139e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000226862, Final residual = 3.0291e-09, No Iterations 4
+GAMG:  Solving for p, Initial residual = 9.64124e-05, Final residual = 8.73003e-06, No Iterations 1
+time step continuity errors : sum local = 2.49694e-05, global = -3.42084e-06, cumulative = 0.0012685
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.92053e-06, Final residual = 1.1418e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 6.82372e-06, Final residual = 1.0889e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36745
+ExecutionTime = 2.59 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278581	0	0.00278581	0
+    Cd(f):	0.00182996	0.000437567	0.00139239	0
+    Cd(r):	0.000955853	-0.000437567	0.00139342	0
+    Cl:	-0.000874103	-0.000875133	1.03031e-06	0
+    Cl(f):	-0.000148353	-0.000148693	3.39851e-07	0
+    Cl(r):	-0.000725749	-0.00072644	6.90461e-07	0
+    CmPitch:	0.000288698	0.000288873	-1.75305e-07	0
+    CmRoll:	0.000437051	0.000437567	-5.15156e-07	0
+    CmYaw:	0.0013929	0	0.0013929	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013929	0	0.0013929	0
+    Cs(r):	-0.0013929	0	-0.0013929	0
+
+    writing force and moment coefficient files.
+
+Time = 66
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.42079e-05, Final residual = 4.39392e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000190833, Final residual = 7.74699e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 9.11053e-05, Final residual = 4.71093e-06, No Iterations 2
+time step continuity errors : sum local = 1.34742e-05, global = -2.93305e-06, cumulative = 0.00126556
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.80509e-06, Final residual = 1.14162e-09, No Iterations 2
+DILUPBiCGStab:  Solving for k, Initial residual = 6.45863e-06, Final residual = 1.10086e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36748
+ExecutionTime = 2.62 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278581	0	0.00278581	0
+    Cd(f):	0.00183031	0.000437924	0.00139239	0
+    Cd(r):	0.000955496	-0.000437924	0.00139342	0
+    Cl:	-0.000874818	-0.000875848	1.03036e-06	0
+    Cl(f):	-0.000147952	-0.000148291	3.39777e-07	0
+    Cl(r):	-0.000726866	-0.000727557	6.90583e-07	0
+    CmPitch:	0.000289457	0.000289633	-1.75403e-07	0
+    CmRoll:	0.000437409	0.000437924	-5.1518e-07	0
+    CmYaw:	0.0013929	0	0.0013929	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013929	0	0.0013929	0
+    Cs(r):	-0.0013929	0	-0.0013929	0
+
+    writing force and moment coefficient files.
+
+Time = 67
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.36575e-05, Final residual = 9.72279e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000209206, Final residual = 5.41824e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 8.52208e-05, Final residual = 7.16117e-06, No Iterations 1
+time step continuity errors : sum local = 2.04841e-05, global = -4.40061e-06, cumulative = 0.00126116
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.69316e-06, Final residual = 9.88272e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 6.11703e-06, Final residual = 1.12347e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36751
+ExecutionTime = 2.65 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278581	0	0.00278581	0
+    Cd(f):	0.00183044	0.000438047	0.00139239	0
+    Cd(r):	0.000955375	-0.000438047	0.00139342	0
+    Cl:	-0.000875063	-0.000876093	1.03041e-06	0
+    Cl(f):	-0.000147839	-0.000148179	3.39704e-07	0
+    Cl(r):	-0.000727223	-0.000727914	6.90704e-07	0
+    CmPitch:	0.000289692	0.000289867	-1.755e-07	0
+    CmRoll:	0.000437531	0.000438047	-5.15204e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 68
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.24244e-05, Final residual = 7.68815e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000176197, Final residual = 4.5871e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 8.23579e-05, Final residual = 4.15501e-06, No Iterations 2
+time step continuity errors : sum local = 1.18856e-05, global = -3.69404e-06, cumulative = 0.00125747
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.5923e-06, Final residual = 9.35875e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.80452e-06, Final residual = 1.11416e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36755
+ExecutionTime = 2.68 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278582	0	0.00278582	0
+    Cd(f):	0.0018308	0.000438409	0.00139239	0
+    Cd(r):	0.000955015	-0.000438409	0.00139342	0
+    Cl:	-0.000875788	-0.000876819	1.03045e-06	0
+    Cl(f):	-0.000147354	-0.000147693	3.39638e-07	0
+    Cl(r):	-0.000728434	-0.000729125	6.90812e-07	0
+    CmPitch:	0.00029054	0.000290716	-1.75587e-07	0
+    CmRoll:	0.000437894	0.000438409	-5.15225e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 69
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.19157e-05, Final residual = 6.40291e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000188269, Final residual = 4.12286e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 7.72557e-05, Final residual = 6.65018e-06, No Iterations 1
+time step continuity errors : sum local = 1.90245e-05, global = -4.01093e-06, cumulative = 0.00125346
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.49426e-06, Final residual = 8.87114e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.51445e-06, Final residual = 1.08684e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36758
+ExecutionTime = 2.71 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278583	0	0.00278583	0
+    Cd(f):	0.00183097	0.000438574	0.0013924	0
+    Cd(r):	0.000954854	-0.000438574	0.00139343	0
+    Cl:	-0.000876117	-0.000877148	1.03049e-06	0
+    Cl(f):	-0.000147163	-0.000147503	3.39572e-07	0
+    Cl(r):	-0.000728954	-0.000729645	6.9092e-07	0
+    CmPitch:	0.000290895	0.000291071	-1.75674e-07	0
+    CmRoll:	0.000438059	0.000438574	-5.15246e-07	0
+    CmYaw:	0.00139291	0	0.00139291	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139291	0	0.00139291	0
+    Cs(r):	-0.00139291	0	-0.00139291	0
+
+    writing force and moment coefficient files.
+
+Time = 70
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.08244e-05, Final residual = 6.47039e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000159422, Final residual = 3.52904e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 7.5777e-05, Final residual = 4.11427e-06, No Iterations 2
+time step continuity errors : sum local = 1.17706e-05, global = -3.86661e-06, cumulative = 0.00124959
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.40564e-06, Final residual = 8.42026e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.24944e-06, Final residual = 1.02145e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36761
+ExecutionTime = 2.74 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278584	0	0.00278584	0
+    Cd(f):	0.00183132	0.000438914	0.0013924	0
+    Cd(r):	0.000954519	-0.000438914	0.00139343	0
+    Cl:	-0.000876798	-0.000877829	1.03053e-06	0
+    Cl(f):	-0.000146646	-0.000146986	3.39514e-07	0
+    Cl(r):	-0.000730152	-0.000730843	6.91013e-07	0
+    CmPitch:	0.000291753	0.000291929	-1.75749e-07	0
+    CmRoll:	0.000438399	0.000438914	-5.15263e-07	0
+    CmYaw:	0.00139292	0	0.00139292	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139292	0	0.00139292	0
+    Cs(r):	-0.00139292	0	-0.00139292	0
+
+    writing force and moment coefficient files.
+
+Time = 71
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.03679e-05, Final residual = 7.76007e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000166171, Final residual = 3.26544e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 7.10669e-05, Final residual = 6.49156e-06, No Iterations 1
+time step continuity errors : sum local = 1.85728e-05, global = -3.60908e-06, cumulative = 0.00124598
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.32071e-06, Final residual = 7.98269e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 4.99554e-06, Final residual = 9.1717e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36764
+ExecutionTime = 2.77 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278585	0	0.00278585	0
+    Cd(f):	0.0018315	0.000439093	0.00139241	0
+    Cd(r):	0.000954347	-0.000439093	0.00139344	0
+    Cl:	-0.000877156	-0.000878186	1.03056e-06	0
+    Cl(f):	-0.000146415	-0.000146754	3.39456e-07	0
+    Cl(r):	-0.000730741	-0.000731432	6.91106e-07	0
+    CmPitch:	0.000292163	0.000292339	-1.75825e-07	0
+    CmRoll:	0.000438578	0.000439093	-5.15281e-07	0
+    CmYaw:	0.00139292	0	0.00139292	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139292	0	0.00139292	0
+    Cs(r):	-0.00139292	0	-0.00139292	0
+
+    writing force and moment coefficient files.
+
+Time = 72
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.4262e-06, Final residual = 3.63891e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000139831, Final residual = 3.00361e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 7.04527e-05, Final residual = 4.04261e-06, No Iterations 2
+time step continuity errors : sum local = 1.1567e-05, global = -3.56804e-06, cumulative = 0.00124241
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.24546e-06, Final residual = 7.57373e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 4.75799e-06, Final residual = 7.94834e-10, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36767
+ExecutionTime = 2.81 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278586	0	0.00278586	0
+    Cd(f):	0.00183182	0.000439404	0.00139242	0
+    Cd(r):	0.000954044	-0.000439404	0.00139345	0
+    Cl:	-0.000877776	-0.000878807	1.03059e-06	0
+    Cl(f):	-0.000145899	-0.000146238	3.39406e-07	0
+    Cl(r):	-0.000731877	-0.000732569	6.91183e-07	0
+    CmPitch:	0.000292989	0.000293165	-1.75889e-07	0
+    CmRoll:	0.000438888	0.000439404	-5.15295e-07	0
+    CmYaw:	0.00139293	0	0.00139293	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139293	0	0.00139293	0
+    Cs(r):	-0.00139293	0	-0.00139293	0
+
+    writing force and moment coefficient files.
+
+Time = 73
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.04901e-06, Final residual = 3.72064e-10, No Iterations 4
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000143743, Final residual = 9.97549e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 6.63246e-05, Final residual = 6.24527e-06, No Iterations 1
+time step continuity errors : sum local = 1.78702e-05, global = -3.50238e-06, cumulative = 0.00123891
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.17376e-06, Final residual = 7.17027e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 4.52423e-06, Final residual = 8.81939e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36769
+ExecutionTime = 2.84 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278588	0	0.00278588	0
+    Cd(f):	0.001832	0.000439575	0.00139242	0
+    Cd(r):	0.00095388	-0.000439575	0.00139346	0
+    Cl:	-0.00087812	-0.000879151	1.03062e-06	0
+    Cl(f):	-0.000145662	-0.000146002	3.39357e-07	0
+    Cl(r):	-0.000732458	-0.000733149	6.91262e-07	0
+    CmPitch:	0.000293398	0.000293574	-1.75953e-07	0
+    CmRoll:	0.00043906	0.000439575	-5.15309e-07	0
+    CmYaw:	0.00139294	0	0.00139294	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139294	0	0.00139294	0
+    Cs(r):	-0.00139294	0	-0.00139294	0
+
+    writing force and moment coefficient files.
+
+Time = 74
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 8.21538e-06, Final residual = 2.90196e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000119453, Final residual = 9.08807e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 6.57608e-05, Final residual = 3.89687e-06, No Iterations 2
+time step continuity errors : sum local = 1.11513e-05, global = -3.11236e-06, cumulative = 0.0012358
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.11097e-06, Final residual = 6.79172e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 4.30518e-06, Final residual = 7.07653e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36772
+ExecutionTime = 2.88 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.0027859	0	0.0027859	0
+    Cd(f):	0.00183229	0.000439854	0.00139243	0
+    Cd(r):	0.00095361	-0.000439854	0.00139346	0
+    Cl:	-0.000878678	-0.000879709	1.03064e-06	0
+    Cl(f):	-0.000145174	-0.000145513	3.39315e-07	0
+    Cl(r):	-0.000733504	-0.000734195	6.91325e-07	0
+    CmPitch:	0.000294165	0.000294341	-1.76005e-07	0
+    CmRoll:	0.000439339	0.000439854	-5.1532e-07	0
+    CmYaw:	0.00139295	0	0.00139295	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139295	0	0.00139295	0
+    Cs(r):	-0.00139295	0	-0.00139295	0
+
+    writing force and moment coefficient files.
+
+Time = 75
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 7.92689e-06, Final residual = 6.87959e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000122992, Final residual = 8.54331e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 6.19955e-05, Final residual = 5.76474e-06, No Iterations 1
+time step continuity errors : sum local = 1.64971e-05, global = -3.44355e-06, cumulative = 0.00123236
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.05185e-06, Final residual = 6.41969e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 4.09e-06, Final residual = 5.80209e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36775
+ExecutionTime = 2.91 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278592	0	0.00278592	0
+    Cd(f):	0.00183245	0.000440009	0.00139244	0
+    Cd(r):	0.000953465	-0.000440009	0.00139347	0
+    Cl:	-0.000878988	-0.000880019	1.03066e-06	0
+    Cl(f):	-0.000144954	-0.000145293	3.39273e-07	0
+    Cl(r):	-0.000734034	-0.000734726	6.9139e-07	0
+    CmPitch:	0.00029454	0.000294717	-1.76059e-07	0
+    CmRoll:	0.000439494	0.000440009	-5.15332e-07	0
+    CmYaw:	0.00139296	0	0.00139296	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139296	0	0.00139296	0
+    Cs(r):	-0.00139296	0	-0.00139296	0
+
+    writing force and moment coefficient files.
+
+Time = 76
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 7.16144e-06, Final residual = 4.16835e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000101225, Final residual = 7.71998e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 6.11089e-05, Final residual = 3.7287e-06, No Iterations 2
+time step continuity errors : sum local = 1.06712e-05, global = -2.61299e-06, cumulative = 0.00122974
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.99511e-07, Final residual = 6.07051e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.89024e-06, Final residual = 4.88167e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36777
+ExecutionTime = 2.93 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278594	0	0.00278594	0
+    Cd(f):	0.00183271	0.000440254	0.00139245	0
+    Cd(r):	0.00095323	-0.000440254	0.00139348	0
+    Cl:	-0.000879478	-0.000880508	1.03068e-06	0
+    Cl(f):	-0.000144511	-0.00014485	3.39238e-07	0
+    Cl(r):	-0.000734967	-0.000735658	6.91442e-07	0
+    CmPitch:	0.000295228	0.000295404	-1.76102e-07	0
+    CmRoll:	0.000439739	0.000440254	-5.1534e-07	0
+    CmYaw:	0.00139297	0	0.00139297	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139297	0	0.00139297	0
+    Cs(r):	-0.00139297	0	-0.00139297	0
+
+    writing force and moment coefficient files.
+
+Time = 77
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.94365e-06, Final residual = 3.41132e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.000105102, Final residual = 7.37012e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 5.75764e-05, Final residual = 5.17856e-06, No Iterations 1
+time step continuity errors : sum local = 1.48212e-05, global = -3.28233e-06, cumulative = 0.00122646
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.49978e-07, Final residual = 5.73039e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.69417e-06, Final residual = 4.14856e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.3678
+ExecutionTime = 2.96 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278596	0	0.00278596	0
+    Cd(f):	0.00183285	0.000440387	0.00139246	0
+    Cd(r):	0.000953108	-0.000440387	0.00139349	0
+    Cl:	-0.000879744	-0.000880774	1.0307e-06	0
+    Cl(f):	-0.000144318	-0.000144657	3.39202e-07	0
+    Cl(r):	-0.000735426	-0.000736118	6.91495e-07	0
+    CmPitch:	0.000295554	0.00029573	-1.76147e-07	0
+    CmRoll:	0.000439872	0.000440387	-5.15349e-07	0
+    CmYaw:	0.00139298	0	0.00139298	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139298	0	0.00139298	0
+    Cs(r):	-0.00139298	0	-0.00139298	0
+
+    writing force and moment coefficient files.
+
+Time = 78
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.26537e-06, Final residual = 3.11145e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 8.56715e-05, Final residual = 6.95054e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 5.63269e-05, Final residual = 3.53319e-06, No Iterations 2
+time step continuity errors : sum local = 1.01127e-05, global = -2.10566e-06, cumulative = 0.00122436
+DILUPBiCGStab:  Solving for omega, Initial residual = 9.05254e-07, Final residual = 5.41036e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.50966e-06, Final residual = 3.59013e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36782
+ExecutionTime = 2.99 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278598	0	0.00278598	0
+    Cd(f):	0.00183307	0.000440596	0.00139247	0
+    Cd(r):	0.00095291	-0.000440596	0.00139351	0
+    Cl:	-0.000880161	-0.000881192	1.03071e-06	0
+    Cl(f):	-0.000143928	-0.000144267	3.39174e-07	0
+    Cl(r):	-0.000736234	-0.000736925	6.91537e-07	0
+    CmPitch:	0.000296153	0.000296329	-1.76182e-07	0
+    CmRoll:	0.000440081	0.000440596	-5.15355e-07	0
+    CmYaw:	0.00139299	0	0.00139299	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139299	0	0.00139299	0
+    Cs(r):	-0.00139299	0	-0.00139299	0
+
+    writing force and moment coefficient files.
+
+Time = 79
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 6.11554e-06, Final residual = 2.97562e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 8.9123e-05, Final residual = 6.83233e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 5.2925e-05, Final residual = 4.62821e-06, No Iterations 1
+time step continuity errors : sum local = 1.32473e-05, global = -3.02465e-06, cumulative = 0.00122133
+DILUPBiCGStab:  Solving for omega, Initial residual = 8.6294e-07, Final residual = 5.10029e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.32999e-06, Final residual = 3.14734e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36785
+ExecutionTime = 3.01 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.002786	0	0.002786	0
+    Cd(f):	0.00183319	0.000440706	0.00139249	0
+    Cd(r):	0.000952811	-0.000440706	0.00139352	0
+    Cl:	-0.00088038	-0.000881411	1.03072e-06	0
+    Cl(f):	-0.000143766	-0.000144105	3.39144e-07	0
+    Cl(r):	-0.000736614	-0.000737306	6.91579e-07	0
+    CmPitch:	0.000296424	0.0002966	-1.76218e-07	0
+    CmRoll:	0.00044019	0.000440706	-5.15362e-07	0
+    CmYaw:	0.001393	0	0.001393	0
+    Cs:	0	0	0	0
+    Cs(f):	0.001393	0	0.001393	0
+    Cs(r):	-0.001393	0	-0.001393	0
+
+    writing force and moment coefficient files.
+
+Time = 80
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 5.52722e-06, Final residual = 2.74095e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 7.20913e-05, Final residual = 6.4169e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 5.13336e-05, Final residual = 3.28727e-06, No Iterations 2
+time step continuity errors : sum local = 9.40966e-06, global = -1.63214e-06, cumulative = 0.0012197
+DILUPBiCGStab:  Solving for omega, Initial residual = 8.24566e-07, Final residual = 4.8093e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 3.16052e-06, Final residual = 2.81275e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36787
+ExecutionTime = 3.04 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278603	0	0.00278603	0
+    Cd(f):	0.00183338	0.000440879	0.0013925	0
+    Cd(r):	0.000952649	-0.000440879	0.00139353	0
+    Cl:	-0.000880728	-0.000881759	1.03073e-06	0
+    Cl(f):	-0.00014343	-0.00014377	3.3912e-07	0
+    Cl(r):	-0.000737298	-0.000737989	6.91612e-07	0
+    CmPitch:	0.000296934	0.00029711	-1.76246e-07	0
+    CmRoll:	0.000440364	0.000440879	-5.15366e-07	0
+    CmYaw:	0.00139301	0	0.00139301	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139301	0	0.00139301	0
+    Cs(r):	-0.00139301	0	-0.00139301	0
+
+    writing force and moment coefficient files.
+
+Time = 81
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 5.42885e-06, Final residual = 2.64584e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 7.55988e-05, Final residual = 6.24645e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 4.80118e-05, Final residual = 4.09238e-06, No Iterations 1
+time step continuity errors : sum local = 1.17146e-05, global = -2.73906e-06, cumulative = 0.00121696
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.87693e-07, Final residual = 4.52807e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.99542e-06, Final residual = 2.55028e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36789
+ExecutionTime = 3.07 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278605	0	0.00278605	0
+    Cd(f):	0.00183348	0.000440966	0.00139251	0
+    Cd(r):	0.000952573	-0.000440966	0.00139354	0
+    Cl:	-0.000880902	-0.000881933	1.03074e-06	0
+    Cl(f):	-0.000143302	-0.000143641	3.39096e-07	0
+    Cl(r):	-0.0007376	-0.000738292	6.91646e-07	0
+    CmPitch:	0.000297149	0.000297326	-1.76275e-07	0
+    CmRoll:	0.000440451	0.000440966	-5.15371e-07	0
+    CmYaw:	0.00139302	0	0.00139302	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139302	0	0.00139302	0
+    Cs(r):	-0.00139302	0	-0.00139302	0
+
+    writing force and moment coefficient files.
+
+Time = 82
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.94263e-06, Final residual = 2.43002e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 6.04935e-05, Final residual = 5.87024e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 4.6321e-05, Final residual = 2.96037e-06, No Iterations 2
+time step continuity errors : sum local = 8.47458e-06, global = -1.21305e-06, cumulative = 0.00121575
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.52867e-07, Final residual = 4.26481e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.84039e-06, Final residual = 2.35384e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36791
+ExecutionTime = 3.1 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278607	0	0.00278607	0
+    Cd(f):	0.00183363	0.000441109	0.00139252	0
+    Cd(r):	0.000952443	-0.000441109	0.00139355	0
+    Cl:	-0.000881186	-0.000882217	1.03075e-06	0
+    Cl(f):	-0.000143018	-0.000143357	3.39077e-07	0
+    Cl(r):	-0.000738168	-0.00073886	6.91671e-07	0
+    CmPitch:	0.000297575	0.000297752	-1.76297e-07	0
+    CmRoll:	0.000440593	0.000441109	-5.15374e-07	0
+    CmYaw:	0.00139304	0	0.00139304	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139304	0	0.00139304	0
+    Cs(r):	-0.00139304	0	-0.00139304	0
+
+    writing force and moment coefficient files.
+
+Time = 83
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.89234e-06, Final residual = 2.34682e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 6.38933e-05, Final residual = 5.79057e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 4.31411e-05, Final residual = 3.51849e-06, No Iterations 1
+time step continuity errors : sum local = 1.00725e-05, global = -2.45841e-06, cumulative = 0.00121329
+DILUPBiCGStab:  Solving for omega, Initial residual = 7.19551e-07, Final residual = 4.00866e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.69205e-06, Final residual = 2.20512e-09, No Iterations 2
+bounding k, min: 0 max: 37.2899 average: 1.36793
+ExecutionTime = 3.13 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278609	0	0.00278609	0
+    Cd(f):	0.00183371	0.000441175	0.00139253	0
+    Cd(r):	0.000952388	-0.000441175	0.00139356	0
+    Cl:	-0.000881319	-0.000882349	1.03075e-06	0
+    Cl(f):	-0.000142919	-0.000143258	3.39058e-07	0
+    Cl(r):	-0.0007384	-0.000739091	6.91697e-07	0
+    CmPitch:	0.00029774	0.000297917	-1.76319e-07	0
+    CmRoll:	0.000440659	0.000441175	-5.15377e-07	0
+    CmYaw:	0.00139305	0	0.00139305	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139305	0	0.00139305	0
+    Cs(r):	-0.00139305	0	-0.00139305	0
+
+    writing force and moment coefficient files.
+
+Time = 84
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.49603e-06, Final residual = 2.15369e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 5.03551e-05, Final residual = 5.556e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 4.13787e-05, Final residual = 2.56162e-06, No Iterations 2
+time step continuity errors : sum local = 7.33356e-06, global = -8.3691e-07, cumulative = 0.00121245
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.87665e-07, Final residual = 3.76925e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.55387e-06, Final residual = 9.79621e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36795
+ExecutionTime = 3.15 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278612	0	0.00278612	0
+    Cd(f):	0.00183383	0.000441289	0.00139254	0
+    Cd(r):	0.000952285	-0.000441289	0.00139357	0
+    Cl:	-0.000881548	-0.000882578	1.03076e-06	0
+    Cl(f):	-0.000142685	-0.000143024	3.39043e-07	0
+    Cl(r):	-0.000738862	-0.000739554	6.91715e-07	0
+    CmPitch:	0.000298088	0.000298265	-1.76336e-07	0
+    CmRoll:	0.000440774	0.000441289	-5.15379e-07	0
+    CmYaw:	0.00139306	0	0.00139306	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139306	0	0.00139306	0
+    Cs(r):	-0.00139306	0	-0.00139306	0
+
+    writing force and moment coefficient files.
+
+Time = 85
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.47066e-06, Final residual = 2.08817e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 5.33457e-05, Final residual = 5.60957e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 3.84142e-05, Final residual = 2.94456e-06, No Iterations 1
+time step continuity errors : sum local = 8.43001e-06, global = -2.17284e-06, cumulative = 0.00121028
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.56503e-07, Final residual = 3.53791e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.42074e-06, Final residual = 9.23427e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36797
+ExecutionTime = 3.18 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278614	0	0.00278614	0
+    Cd(f):	0.00183389	0.000441337	0.00139255	0
+    Cd(r):	0.000952248	-0.000441337	0.00139359	0
+    Cl:	-0.000881644	-0.000882675	1.03076e-06	0
+    Cl(f):	-0.000142612	-0.000142951	3.39027e-07	0
+    Cl(r):	-0.000739033	-0.000739724	6.91734e-07	0
+    CmPitch:	0.00029821	0.000298387	-1.76354e-07	0
+    CmRoll:	0.000440822	0.000441337	-5.15381e-07	0
+    CmYaw:	0.00139307	0	0.00139307	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139307	0	0.00139307	0
+    Cs(r):	-0.00139307	0	-0.00139307	0
+
+    writing force and moment coefficient files.
+
+Time = 86
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.13199e-06, Final residual = 1.90642e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 4.15202e-05, Final residual = 5.55166e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 3.65685e-05, Final residual = 3.48062e-06, No Iterations 1
+time step continuity errors : sum local = 9.96503e-06, global = -1.48879e-06, cumulative = 0.00120879
+DILUPBiCGStab:  Solving for omega, Initial residual = 6.26119e-07, Final residual = 3.31895e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.29598e-06, Final residual = 8.69094e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36798
+ExecutionTime = 3.21 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278616	0	0.00278616	0
+    Cd(f):	0.00183397	0.000441403	0.00139257	0
+    Cd(r):	0.000952194	-0.000441403	0.0013936	0
+    Cl:	-0.000881774	-0.000882805	1.03076e-06	0
+    Cl(f):	-0.000142505	-0.000142844	3.39016e-07	0
+    Cl(r):	-0.00073927	-0.000739961	6.91747e-07	0
+    CmPitch:	0.000298382	0.000298559	-1.76365e-07	0
+    CmRoll:	0.000440887	0.000441403	-5.15381e-07	0
+    CmYaw:	0.00139308	0	0.00139308	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139308	0	0.00139308	0
+    Cs(r):	-0.00139308	0	-0.00139308	0
+
+    writing force and moment coefficient files.
+
+Time = 87
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.95423e-06, Final residual = 1.79165e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 3.85337e-05, Final residual = 5.72743e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 3.46105e-05, Final residual = 2.22347e-06, No Iterations 2
+time step continuity errors : sum local = 6.36602e-06, global = -3.87204e-07, cumulative = 0.0012084
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.96933e-07, Final residual = 3.11218e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.17835e-06, Final residual = 8.17546e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.368
+ExecutionTime = 3.24 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278618	0	0.00278618	0
+    Cd(f):	0.00183405	0.000441472	0.00139258	0
+    Cd(r):	0.000952136	-0.000441472	0.00139361	0
+    Cl:	-0.000881913	-0.000882943	1.03076e-06	0
+    Cl(f):	-0.000142325	-0.000142664	3.39004e-07	0
+    Cl(r):	-0.000739587	-0.000740279	6.9176e-07	0
+    CmPitch:	0.000298631	0.000298807	-1.76378e-07	0
+    CmRoll:	0.000440956	0.000441472	-5.15382e-07	0
+    CmYaw:	0.00139309	0	0.00139309	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139309	0	0.00139309	0
+    Cs(r):	-0.00139309	0	-0.00139309	0
+
+    writing force and moment coefficient files.
+
+Time = 88
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 4.00274e-06, Final residual = 1.73311e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 4.214e-05, Final residual = 5.99959e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 3.16834e-05, Final residual = 2.24888e-06, No Iterations 1
+time step continuity errors : sum local = 6.43878e-06, global = -1.92021e-06, cumulative = 0.00120648
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.6809e-07, Final residual = 2.91169e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 2.06514e-06, Final residual = 7.68741e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36801
+ExecutionTime = 3.26 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278621	0	0.00278621	0
+    Cd(f):	0.00183409	0.000441502	0.00139259	0
+    Cd(r):	0.000952116	-0.000441502	0.00139362	0
+    Cl:	-0.000881973	-0.000883004	1.03076e-06	0
+    Cl(f):	-0.000142275	-0.000142614	3.38995e-07	0
+    Cl(r):	-0.000739698	-0.000740389	6.9177e-07	0
+    CmPitch:	0.000298711	0.000298888	-1.76388e-07	0
+    CmRoll:	0.000440986	0.000441502	-5.15382e-07	0
+    CmYaw:	0.0013931	0	0.0013931	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013931	0	0.0013931	0
+    Cs(r):	-0.0013931	0	-0.0013931	0
+
+    writing force and moment coefficient files.
+
+Time = 89
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.70409e-06, Final residual = 1.57926e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 3.17083e-05, Final residual = 6.14864e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 2.99204e-05, Final residual = 2.55408e-06, No Iterations 1
+time step continuity errors : sum local = 7.31275e-06, global = -1.43422e-06, cumulative = 0.00120505
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.39955e-07, Final residual = 2.72146e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.96054e-06, Final residual = 7.22658e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36803
+ExecutionTime = 3.28 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278623	0	0.00278623	0
+    Cd(f):	0.00183414	0.000441544	0.0013926	0
+    Cd(r):	0.000952085	-0.000441544	0.00139363	0
+    Cl:	-0.000882057	-0.000883088	1.03076e-06	0
+    Cl(f):	-0.000142201	-0.00014254	3.38988e-07	0
+    Cl(r):	-0.000739856	-0.000740548	6.91776e-07	0
+    CmPitch:	0.000298828	0.000299004	-1.76394e-07	0
+    CmRoll:	0.000441029	0.000441544	-5.15382e-07	0
+    CmYaw:	0.00139311	0	0.00139311	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139311	0	0.00139311	0
+    Cs(r):	-0.00139311	0	-0.00139311	0
+
+    writing force and moment coefficient files.
+
+Time = 90
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.53384e-06, Final residual = 1.48691e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 2.88711e-05, Final residual = 6.38492e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 2.81905e-05, Final residual = 2.57994e-06, No Iterations 1
+time step continuity errors : sum local = 7.38698e-06, global = -8.59266e-07, cumulative = 0.00120419
+DILUPBiCGStab:  Solving for omega, Initial residual = 5.12853e-07, Final residual = 2.54261e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.86219e-06, Final residual = 6.79048e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36804
+ExecutionTime = 3.31 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278625	0	0.00278625	0
+    Cd(f):	0.00183419	0.00044158	0.00139261	0
+    Cd(r):	0.000952059	-0.00044158	0.00139364	0
+    Cl:	-0.00088213	-0.000883161	1.03076e-06	0
+    Cl(f):	-0.000142126	-0.000142465	3.38981e-07	0
+    Cl(r):	-0.000740004	-0.000740695	6.91782e-07	0
+    CmPitch:	0.000298939	0.000299115	-1.764e-07	0
+    CmRoll:	0.000441065	0.00044158	-5.15381e-07	0
+    CmYaw:	0.00139312	0	0.00139312	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139312	0	0.00139312	0
+    Cs(r):	-0.00139312	0	-0.00139312	0
+
+    writing force and moment coefficient files.
+
+Time = 91
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.39845e-06, Final residual = 1.40043e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 2.65963e-05, Final residual = 6.57541e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 2.64186e-05, Final residual = 2.46481e-06, No Iterations 1
+time step continuity errors : sum local = 7.05744e-06, global = -5.08757e-07, cumulative = 0.00120368
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.86537e-07, Final residual = 2.37347e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.76915e-06, Final residual = 6.37912e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36806
+ExecutionTime = 3.33 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278627	0	0.00278627	0
+    Cd(f):	0.00183423	0.000441608	0.00139262	0
+    Cd(r):	0.000952041	-0.000441608	0.00139365	0
+    Cl:	-0.000882185	-0.000883216	1.03076e-06	0
+    Cl(f):	-0.00014206	-0.000142399	3.38975e-07	0
+    Cl(r):	-0.000740125	-0.000740817	6.91785e-07	0
+    CmPitch:	0.000299033	0.000299209	-1.76405e-07	0
+    CmRoll:	0.000441092	0.000441608	-5.1538e-07	0
+    CmYaw:	0.00139313	0	0.00139313	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139313	0	0.00139313	0
+    Cs(r):	-0.00139313	0	-0.00139313	0
+
+    writing force and moment coefficient files.
+
+Time = 92
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.27286e-06, Final residual = 1.31718e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 2.44668e-05, Final residual = 6.64458e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 2.46126e-05, Final residual = 2.30196e-06, No Iterations 1
+time step continuity errors : sum local = 6.59124e-06, global = -3.01834e-07, cumulative = 0.00120338
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.61104e-07, Final residual = 2.21414e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.68172e-06, Final residual = 5.99233e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36807
+ExecutionTime = 3.36 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278629	0	0.00278629	0
+    Cd(f):	0.00183426	0.000441629	0.00139263	0
+    Cd(r):	0.00095203	-0.000441629	0.00139366	0
+    Cl:	-0.000882226	-0.000883257	1.03076e-06	0
+    Cl(f):	-0.000142002	-0.000142341	3.38971e-07	0
+    Cl(r):	-0.000740224	-0.000740916	6.91787e-07	0
+    CmPitch:	0.000299111	0.000299288	-1.76408e-07	0
+    CmRoll:	0.000441113	0.000441629	-5.15379e-07	0
+    CmYaw:	0.00139314	0	0.00139314	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139314	0	0.00139314	0
+    Cs(r):	-0.00139314	0	-0.00139314	0
+
+    writing force and moment coefficient files.
+
+Time = 93
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.1511e-06, Final residual = 1.23989e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 2.25967e-05, Final residual = 6.54336e-09, No Iterations 3
+GAMG:  Solving for p, Initial residual = 2.28686e-05, Final residual = 2.12955e-06, No Iterations 1
+time step continuity errors : sum local = 6.09762e-06, global = -1.93842e-07, cumulative = 0.00120318
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.36525e-07, Final residual = 2.06352e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.5987e-06, Final residual = 5.62729e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36808
+ExecutionTime = 3.39 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278631	0	0.00278631	0
+    Cd(f):	0.00183428	0.000441644	0.00139264	0
+    Cd(r):	0.000952024	-0.000441644	0.00139367	0
+    Cl:	-0.000882258	-0.000883288	1.03076e-06	0
+    Cl(f):	-0.000141951	-0.00014229	3.38968e-07	0
+    Cl(r):	-0.000740307	-0.000740999	6.91787e-07	0
+    CmPitch:	0.000299178	0.000299354	-1.7641e-07	0
+    CmRoll:	0.000441129	0.000441644	-5.15378e-07	0
+    CmYaw:	0.00139315	0	0.00139315	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139315	0	0.00139315	0
+    Cs(r):	-0.00139315	0	-0.00139315	0
+
+    writing force and moment coefficient files.
+
+Time = 94
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 3.02698e-06, Final residual = 1.16841e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 2.11197e-05, Final residual = 9.79138e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 2.11988e-05, Final residual = 1.9677e-06, No Iterations 1
+time step continuity errors : sum local = 5.63423e-06, global = -1.4652e-07, cumulative = 0.00120304
+DILUPBiCGStab:  Solving for omega, Initial residual = 4.12835e-07, Final residual = 1.92164e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.51987e-06, Final residual = 5.2818e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.3681
+ExecutionTime = 3.41 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278632	0	0.00278632	0
+    Cd(f):	0.0018343	0.000441656	0.00139265	0
+    Cd(r):	0.000952021	-0.000441656	0.00139368	0
+    Cl:	-0.000882282	-0.000883313	1.03075e-06	0
+    Cl(f):	-0.000141905	-0.000142244	3.38965e-07	0
+    Cl(r):	-0.000740376	-0.000741068	6.91787e-07	0
+    CmPitch:	0.000299235	0.000299412	-1.76411e-07	0
+    CmRoll:	0.000441141	0.000441656	-5.15376e-07	0
+    CmYaw:	0.00139316	0	0.00139316	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139316	0	0.00139316	0
+    Cs(r):	-0.00139316	0	-0.00139316	0
+
+    writing force and moment coefficient files.
+
+Time = 95
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.89958e-06, Final residual = 1.10051e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.9953e-05, Final residual = 9.27738e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.96194e-05, Final residual = 1.8158e-06, No Iterations 1
+time step continuity errors : sum local = 5.19931e-06, global = -1.28494e-07, cumulative = 0.00120291
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.90038e-07, Final residual = 1.78809e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.44539e-06, Final residual = 4.95714e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36811
+ExecutionTime = 3.44 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278634	0	0.00278634	0
+    Cd(f):	0.00183432	0.000441666	0.00139265	0
+    Cd(r):	0.00095202	-0.000441666	0.00139369	0
+    Cl:	-0.000882301	-0.000883332	1.03075e-06	0
+    Cl(f):	-0.000141865	-0.000142204	3.38964e-07	0
+    Cl(r):	-0.000740436	-0.000741128	6.91784e-07	0
+    CmPitch:	0.000299285	0.000299462	-1.7641e-07	0
+    CmRoll:	0.00044115	0.000441666	-5.15374e-07	0
+    CmYaw:	0.00139317	0	0.00139317	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139317	0	0.00139317	0
+    Cs(r):	-0.00139317	0	-0.00139317	0
+
+    writing force and moment coefficient files.
+
+Time = 96
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.76938e-06, Final residual = 1.03524e-09, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.90283e-05, Final residual = 8.74027e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.81269e-05, Final residual = 1.67142e-06, No Iterations 1
+time step continuity errors : sum local = 4.78591e-06, global = -1.25732e-07, cumulative = 0.00120278
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.6811e-07, Final residual = 1.66271e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.37471e-06, Final residual = 4.6505e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36812
+ExecutionTime = 3.46 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278636	0	0.00278636	0
+    Cd(f):	0.00183434	0.000441673	0.00139266	0
+    Cd(r):	0.000952021	-0.000441673	0.00139369	0
+    Cl:	-0.000882315	-0.000883346	1.03074e-06	0
+    Cl(f):	-0.000141829	-0.000142168	3.38963e-07	0
+    Cl(r):	-0.000740486	-0.000741178	6.91781e-07	0
+    CmPitch:	0.000299328	0.000299505	-1.76409e-07	0
+    CmRoll:	0.000441158	0.000441673	-5.15372e-07	0
+    CmYaw:	0.00139318	0	0.00139318	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139318	0	0.00139318	0
+    Cs(r):	-0.00139318	0	-0.00139318	0
+
+    writing force and moment coefficient files.
+
+Time = 97
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.63942e-06, Final residual = 9.7235e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.8259e-05, Final residual = 8.23782e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.67241e-05, Final residual = 1.53307e-06, No Iterations 1
+time step continuity errors : sum local = 4.38977e-06, global = -1.25272e-07, cumulative = 0.00120266
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.47067e-07, Final residual = 1.54488e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.30733e-06, Final residual = 4.36068e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36813
+ExecutionTime = 3.49 s  ClockTime = 3 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278637	0	0.00278637	0
+    Cd(f):	0.00183435	0.000441678	0.00139267	0
+    Cd(r):	0.000952024	-0.000441678	0.0013937	0
+    Cl:	-0.000882326	-0.000883357	1.03074e-06	0
+    Cl(f):	-0.000141799	-0.000142138	3.38962e-07	0
+    Cl(r):	-0.000740527	-0.000741219	6.91777e-07	0
+    CmPitch:	0.000299364	0.000299541	-1.76407e-07	0
+    CmRoll:	0.000441163	0.000441678	-5.1537e-07	0
+    CmYaw:	0.00139319	0	0.00139319	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139319	0	0.00139319	0
+    Cs(r):	-0.00139319	0	-0.00139319	0
+
+    writing force and moment coefficient files.
+
+Time = 98
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.51025e-06, Final residual = 9.12539e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.75022e-05, Final residual = 7.69761e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.54175e-05, Final residual = 1.39954e-06, No Iterations 1
+time step continuity errors : sum local = 4.00743e-06, global = -1.15816e-07, cumulative = 0.00120254
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.26913e-07, Final residual = 1.4341e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.2436e-06, Final residual = 4.08747e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36814
+ExecutionTime = 3.51 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278639	0	0.00278639	0
+    Cd(f):	0.00183436	0.000441682	0.00139268	0
+    Cd(r):	0.000952028	-0.000441682	0.00139371	0
+    Cl:	-0.000882333	-0.000883364	1.03074e-06	0
+    Cl(f):	-0.000141773	-0.000142112	3.38963e-07	0
+    Cl(r):	-0.00074056	-0.000741252	6.91773e-07	0
+    CmPitch:	0.000299393	0.00029957	-1.76405e-07	0
+    CmRoll:	0.000441166	0.000441682	-5.15368e-07	0
+    CmYaw:	0.00139319	0	0.00139319	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139319	0	0.00139319	0
+    Cs(r):	-0.00139319	0	-0.00139319	0
+
+    writing force and moment coefficient files.
+
+Time = 99
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.3824e-06, Final residual = 8.55449e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.67716e-05, Final residual = 7.07543e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.41969e-05, Final residual = 1.27233e-06, No Iterations 1
+time step continuity errors : sum local = 3.64319e-06, global = -8.95099e-08, cumulative = 0.00120245
+DILUPBiCGStab:  Solving for omega, Initial residual = 3.0762e-07, Final residual = 1.33023e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.18298e-06, Final residual = 3.83026e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36815
+ExecutionTime = 3.53 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.0027864	0	0.0027864	0
+    Cd(f):	0.00183437	0.000441683	0.00139269	0
+    Cd(r):	0.000952034	-0.000441683	0.00139372	0
+    Cl:	-0.000882336	-0.000883367	1.03073e-06	0
+    Cl(f):	-0.000141752	-0.000142091	3.38964e-07	0
+    Cl(r):	-0.000740584	-0.000741275	6.91767e-07	0
+    CmPitch:	0.000299416	0.000299592	-1.76402e-07	0
+    CmRoll:	0.000441168	0.000441683	-5.15365e-07	0
+    CmYaw:	0.0013932	0	0.0013932	0
+    Cs:	0	0	0	0
+    Cs(f):	0.0013932	0	0.0013932	0
+    Cs(r):	-0.0013932	0	-0.0013932	0
+
+    writing force and moment coefficient files.
+
+Time = 100
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.25801e-06, Final residual = 8.00898e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.60575e-05, Final residual = 6.45607e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.30517e-05, Final residual = 1.15321e-06, No Iterations 1
+time step continuity errors : sum local = 3.30211e-06, global = -4.33414e-08, cumulative = 0.00120241
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.8917e-07, Final residual = 1.23321e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.12519e-06, Final residual = 3.58852e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36816
+ExecutionTime = 3.56 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278642	0	0.00278642	0
+    Cd(f):	0.00183438	0.000441683	0.00139269	0
+    Cd(r):	0.000952041	-0.000441683	0.00139372	0
+    Cl:	-0.000882336	-0.000883366	1.03073e-06	0
+    Cl(f):	-0.000141736	-0.000142075	3.38965e-07	0
+    Cl(r):	-0.000740599	-0.000741291	6.91762e-07	0
+    CmPitch:	0.000299431	0.000299608	-1.76398e-07	0
+    CmRoll:	0.000441168	0.000441683	-5.15363e-07	0
+    CmYaw:	0.00139321	0	0.00139321	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139321	0	0.00139321	0
+    Cs(r):	-0.00139321	0	-0.00139321	0
+
+    writing force and moment coefficient files.
+
+Time = 101
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.13748e-06, Final residual = 7.48314e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.5381e-05, Final residual = 5.94645e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.1996e-05, Final residual = 1.04136e-06, No Iterations 1
+time step continuity errors : sum local = 2.98182e-06, global = 1.86531e-08, cumulative = 0.00120243
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.716e-07, Final residual = 1.14235e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.07011e-06, Final residual = 3.36078e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36816
+ExecutionTime = 3.59 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278643	0	0.00278643	0
+    Cd(f):	0.00183438	0.000441681	0.0013927	0
+    Cd(r):	0.00095205	-0.000441681	0.00139373	0
+    Cl:	-0.000882331	-0.000883362	1.03072e-06	0
+    Cl(f):	-0.000141725	-0.000142064	3.38966e-07	0
+    Cl(r):	-0.000740606	-0.000741298	6.91755e-07	0
+    CmPitch:	0.000299441	0.000299617	-1.76395e-07	0
+    CmRoll:	0.000441166	0.000441681	-5.15361e-07	0
+    CmYaw:	0.00139322	0	0.00139322	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139322	0	0.00139322	0
+    Cs(r):	-0.00139322	0	-0.00139322	0
+
+    writing force and moment coefficient files.
+
+Time = 102
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 2.0221e-06, Final residual = 6.97824e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.48106e-05, Final residual = 5.58965e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.10229e-05, Final residual = 9.35e-07, No Iterations 1
+time step continuity errors : sum local = 2.67728e-06, global = 7.43933e-08, cumulative = 0.0012025
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.54875e-07, Final residual = 1.05755e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 1.01734e-06, Final residual = 3.14582e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36817
+ExecutionTime = 3.61 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278644	0	0.00278644	0
+    Cd(f):	0.00183438	0.000441677	0.00139271	0
+    Cd(r):	0.000952061	-0.000441677	0.00139374	0
+    Cl:	-0.000882322	-0.000883353	1.03072e-06	0
+    Cl(f):	-0.000141717	-0.000142056	3.38968e-07	0
+    Cl(r):	-0.000740605	-0.000741297	6.91749e-07	0
+    CmPitch:	0.000299444	0.00029962	-1.76391e-07	0
+    CmRoll:	0.000441161	0.000441677	-5.15358e-07	0
+    CmYaw:	0.00139322	0	0.00139322	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139322	0	0.00139322	0
+    Cs(r):	-0.00139322	0	-0.00139322	0
+
+    writing force and moment coefficient files.
+
+Time = 103
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.91242e-06, Final residual = 6.48903e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.44208e-05, Final residual = 5.2693e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1.0121e-05, Final residual = 8.35169e-07, No Iterations 1
+time step continuity errors : sum local = 2.39142e-06, global = 8.00695e-08, cumulative = 0.00120258
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.38961e-07, Final residual = 9.78223e-10, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 9.67179e-07, Final residual = 2.94316e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36818
+ExecutionTime = 3.63 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278646	0	0.00278646	0
+    Cd(f):	0.00183438	0.000441669	0.00139271	0
+    Cd(r):	0.000952075	-0.000441669	0.00139374	0
+    Cl:	-0.000882308	-0.000883339	1.03071e-06	0
+    Cl(f):	-0.000141714	-0.000142053	3.3897e-07	0
+    Cl(r):	-0.000740594	-0.000741286	6.91742e-07	0
+    CmPitch:	0.00029944	0.000299616	-1.76386e-07	0
+    CmRoll:	0.000441154	0.000441669	-5.15356e-07	0
+    CmYaw:	0.00139323	0	0.00139323	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139323	0	0.00139323	0
+    Cs(r):	-0.00139323	0	-0.00139323	0
+
+    writing force and moment coefficient files.
+
+Time = 104
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.80699e-06, Final residual = 6.01663e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.42034e-05, Final residual = 4.92371e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 9.28781e-06, Final residual = 7.50376e-07, No Iterations 1
+time step continuity errors : sum local = 2.14862e-06, global = 3.82476e-08, cumulative = 0.00120262
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.23851e-07, Final residual = 9.04023e-10, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 9.19268e-07, Final residual = 2.75363e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36819
+ExecutionTime = 3.65 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278647	0	0.00278647	0
+    Cd(f):	0.00183438	0.000441661	0.00139272	0
+    Cd(r):	0.000952089	-0.000441661	0.00139375	0
+    Cl:	-0.000882291	-0.000883321	1.03071e-06	0
+    Cl(f):	-0.000141714	-0.000142053	3.38972e-07	0
+    Cl(r):	-0.000740576	-0.000741268	6.91735e-07	0
+    CmPitch:	0.000299431	0.000299607	-1.76382e-07	0
+    CmRoll:	0.000441145	0.000441661	-5.15354e-07	0
+    CmYaw:	0.00139323	0	0.00139323	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139323	0	0.00139323	0
+    Cs(r):	-0.00139323	0	-0.00139323	0
+
+    writing force and moment coefficient files.
+
+Time = 105
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.7046e-06, Final residual = 5.56119e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.389e-05, Final residual = 4.58292e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 8.52891e-06, Final residual = 6.81014e-07, No Iterations 1
+time step continuity errors : sum local = 1.95e-06, global = 1.30261e-09, cumulative = 0.00120262
+DILUPBiCGStab:  Solving for omega, Initial residual = 2.09515e-07, Final residual = 8.34886e-10, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 8.73384e-07, Final residual = 2.57518e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36819
+ExecutionTime = 3.68 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278648	0	0.00278648	0
+    Cd(f):	0.00183438	0.000441652	0.00139272	0
+    Cd(r):	0.000952104	-0.000441652	0.00139376	0
+    Cl:	-0.000882272	-0.000883303	1.0307e-06	0
+    Cl(f):	-0.000141717	-0.000142056	3.38975e-07	0
+    Cl(r):	-0.000740555	-0.000741247	6.91728e-07	0
+    CmPitch:	0.000299419	0.000299596	-1.76377e-07	0
+    CmRoll:	0.000441136	0.000441652	-5.15352e-07	0
+    CmYaw:	0.00139324	0	0.00139324	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139324	0	0.00139324	0
+    Cs(r):	-0.00139324	0	-0.00139324	0
+
+    writing force and moment coefficient files.
+
+Time = 106
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.60617e-06, Final residual = 5.12596e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.34061e-05, Final residual = 4.22124e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 7.86856e-06, Final residual = 6.24053e-07, No Iterations 1
+time step continuity errors : sum local = 1.7869e-06, global = -1.36444e-08, cumulative = 0.00120261
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.95951e-07, Final residual = 7.70686e-10, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 8.29521e-07, Final residual = 2.40708e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.3682
+ExecutionTime = 3.7 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278649	0	0.00278649	0
+    Cd(f):	0.00183437	0.000441642	0.00139273	0
+    Cd(r):	0.000952119	-0.000441642	0.00139376	0
+    Cl:	-0.000882253	-0.000883284	1.0307e-06	0
+    Cl(f):	-0.000141721	-0.00014206	3.38977e-07	0
+    Cl(r):	-0.000740532	-0.000741223	6.91721e-07	0
+    CmPitch:	0.000299405	0.000299581	-1.76372e-07	0
+    CmRoll:	0.000441127	0.000441642	-5.15349e-07	0
+    CmYaw:	0.00139325	0	0.00139325	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139325	0	0.00139325	0
+    Cs(r):	-0.00139325	0	-0.00139325	0
+
+    writing force and moment coefficient files.
+
+Time = 107
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.51211e-06, Final residual = 4.71499e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.28619e-05, Final residual = 3.87538e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 7.31269e-06, Final residual = 5.75741e-07, No Iterations 1
+time step continuity errors : sum local = 1.64856e-06, global = -9.59194e-09, cumulative = 0.0012026
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.83133e-07, Final residual = 7.11059e-10, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 7.87712e-07, Final residual = 2.24857e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36821
+ExecutionTime = 3.74 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.0027865	0	0.0027865	0
+    Cd(f):	0.00183437	0.000441632	0.00139274	0
+    Cd(r):	0.000952134	-0.000441632	0.00139377	0
+    Cl:	-0.000882233	-0.000883263	1.03069e-06	0
+    Cl(f):	-0.000141728	-0.000142067	3.3898e-07	0
+    Cl(r):	-0.000740505	-0.000741197	6.91714e-07	0
+    CmPitch:	0.000299389	0.000299565	-1.76367e-07	0
+    CmRoll:	0.000441116	0.000441632	-5.15347e-07	0
+    CmYaw:	0.00139325	0	0.00139325	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139325	0	0.00139325	0
+    Cs(r):	-0.00139325	0	-0.00139325	0
+
+    writing force and moment coefficient files.
+
+Time = 108
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.42206e-06, Final residual = 4.32472e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.23526e-05, Final residual = 3.56507e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 6.84273e-06, Final residual = 5.37363e-07, No Iterations 1
+time step continuity errors : sum local = 1.53866e-06, global = 9.43608e-09, cumulative = 0.00120261
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.71038e-07, Final residual = 9.29836e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 7.46911e-07, Final residual = 2.10183e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36821
+ExecutionTime = 3.76 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278651	0	0.00278651	0
+    Cd(f):	0.00183436	0.000441621	0.00139274	0
+    Cd(r):	0.00095215	-0.000441621	0.00139377	0
+    Cl:	-0.000882211	-0.000883242	1.03069e-06	0
+    Cl(f):	-0.000141735	-0.000142074	3.38982e-07	0
+    Cl(r):	-0.000740476	-0.000741167	6.91707e-07	0
+    CmPitch:	0.00029937	0.000299547	-1.76363e-07	0
+    CmRoll:	0.000441106	0.000441621	-5.15345e-07	0
+    CmYaw:	0.00139326	0	0.00139326	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139326	0	0.00139326	0
+    Cs(r):	-0.00139326	0	-0.00139326	0
+
+    writing force and moment coefficient files.
+
+Time = 109
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.33779e-06, Final residual = 4.0585e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.18319e-05, Final residual = 3.28427e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 6.44857e-06, Final residual = 5.07842e-07, No Iterations 1
+time step continuity errors : sum local = 1.45413e-06, global = 3.24981e-08, cumulative = 0.00120264
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.57765e-07, Final residual = 8.30043e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 7.08718e-07, Final residual = 1.97026e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36822
+ExecutionTime = 3.78 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278652	0	0.00278652	0
+    Cd(f):	0.00183435	0.000441609	0.00139274	0
+    Cd(r):	0.000952166	-0.000441609	0.00139378	0
+    Cl:	-0.000882188	-0.000883219	1.03069e-06	0
+    Cl(f):	-0.000141745	-0.000142084	3.38985e-07	0
+    Cl(r):	-0.000740444	-0.000741135	6.91701e-07	0
+    CmPitch:	0.00029935	0.000299526	-1.76358e-07	0
+    CmRoll:	0.000441094	0.000441609	-5.15343e-07	0
+    CmYaw:	0.00139326	0	0.00139326	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139326	0	0.00139326	0
+    Cs(r):	-0.00139326	0	-0.00139326	0
+
+    writing force and moment coefficient files.
+
+Time = 110
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.25861e-06, Final residual = 3.72558e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.13496e-05, Final residual = 3.03367e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 6.1008e-06, Final residual = 4.82567e-07, No Iterations 1
+time step continuity errors : sum local = 1.38175e-06, global = 5.16678e-08, cumulative = 0.00120269
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.47008e-07, Final residual = 7.62325e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 6.72233e-07, Final residual = 1.83928e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36822
+ExecutionTime = 3.8 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278653	0	0.00278653	0
+    Cd(f):	0.00183435	0.000441597	0.00139275	0
+    Cd(r):	0.000952182	-0.000441597	0.00139378	0
+    Cl:	-0.000882164	-0.000883195	1.03068e-06	0
+    Cl(f):	-0.000141755	-0.000142094	3.38988e-07	0
+    Cl(r):	-0.000740409	-0.000741101	6.91694e-07	0
+    CmPitch:	0.000299327	0.000299503	-1.76353e-07	0
+    CmRoll:	0.000441082	0.000441597	-5.15341e-07	0
+    CmYaw:	0.00139326	0	0.00139326	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139326	0	0.00139326	0
+    Cs(r):	-0.00139326	0	-0.00139326	0
+
+    writing force and moment coefficient files.
+
+Time = 111
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.18462e-06, Final residual = 3.3909e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.09161e-05, Final residual = 2.82687e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 5.80357e-06, Final residual = 4.6014e-07, No Iterations 1
+time step continuity errors : sum local = 1.31753e-06, global = 6.36932e-08, cumulative = 0.00120276
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.37146e-07, Final residual = 7.02984e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 6.37438e-07, Final residual = 1.71414e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36823
+ExecutionTime = 3.83 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278654	0	0.00278654	0
+    Cd(f):	0.00183434	0.000441585	0.00139275	0
+    Cd(r):	0.000952198	-0.000441585	0.00139378	0
+    Cl:	-0.00088214	-0.00088317	1.03068e-06	0
+    Cl(f):	-0.000141767	-0.000142106	3.38991e-07	0
+    Cl(r):	-0.000740373	-0.000741064	6.91687e-07	0
+    CmPitch:	0.000299303	0.000299479	-1.76348e-07	0
+    CmRoll:	0.00044107	0.000441585	-5.15339e-07	0
+    CmYaw:	0.00139327	0	0.00139327	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139327	0	0.00139327	0
+    Cs(r):	-0.00139327	0	-0.00139327	0
+
+    writing force and moment coefficient files.
+
+Time = 112
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.11484e-06, Final residual = 3.07998e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.05125e-05, Final residual = 2.63746e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 5.53864e-06, Final residual = 4.41983e-07, No Iterations 1
+time step continuity errors : sum local = 1.26553e-06, global = 6.90872e-08, cumulative = 0.00120283
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.27933e-07, Final residual = 6.49166e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 6.04433e-07, Final residual = 1.59678e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36823
+ExecutionTime = 3.85 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278654	0	0.00278654	0
+    Cd(f):	0.00183433	0.000441572	0.00139276	0
+    Cd(r):	0.000952215	-0.000441572	0.00139379	0
+    Cl:	-0.000882114	-0.000883145	1.03067e-06	0
+    Cl(f):	-0.000141779	-0.000142118	3.38993e-07	0
+    Cl(r):	-0.000740335	-0.000741027	6.91681e-07	0
+    CmPitch:	0.000299278	0.000299454	-1.76344e-07	0
+    CmRoll:	0.000441057	0.000441572	-5.15337e-07	0
+    CmYaw:	0.00139327	0	0.00139327	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139327	0	0.00139327	0
+    Cs(r):	-0.00139327	0	-0.00139327	0
+
+    writing force and moment coefficient files.
+
+Time = 113
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1.04913e-06, Final residual = 2.79924e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1.01194e-05, Final residual = 9.44e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 5.30034e-06, Final residual = 4.27344e-07, No Iterations 1
+time step continuity errors : sum local = 1.22361e-06, global = 6.94977e-08, cumulative = 0.00120289
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.19287e-07, Final residual = 5.99377e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.73067e-07, Final residual = 1.48664e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36824
+ExecutionTime = 3.89 s  ClockTime = 4 s
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278655	0	0.00278655	0
+    Cd(f):	0.00183432	0.00044156	0.00139276	0
+    Cd(r):	0.000952231	-0.00044156	0.00139379	0
+    Cl:	-0.000882089	-0.00088312	1.03067e-06	0
+    Cl(f):	-0.000141793	-0.000142132	3.38996e-07	0
+    Cl(r):	-0.000740296	-0.000740988	6.91675e-07	0
+    CmPitch:	0.000299252	0.000299428	-1.76339e-07	0
+    CmRoll:	0.000441044	0.00044156	-5.15335e-07	0
+    CmYaw:	0.00139328	0	0.00139328	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139328	0	0.00139328	0
+    Cs(r):	-0.00139328	0	-0.00139328	0
+
+    writing force and moment coefficient files.
+
+Time = 114
+
+DILUPBiCGStab:  Solving for Ux, Initial residual = 9.87703e-07, Final residual = 2.54878e-10, No Iterations 3
+DILUPBiCGStab:  Solving for Uz, Initial residual = 9.73572e-06, Final residual = 8.74593e-09, No Iterations 2
+GAMG:  Solving for p, Initial residual = 5.09034e-06, Final residual = 4.1869e-07, No Iterations 1
+time step continuity errors : sum local = 1.19883e-06, global = 6.69961e-08, cumulative = 0.00120296
+DILUPBiCGStab:  Solving for omega, Initial residual = 1.11168e-07, Final residual = 5.5332e-09, No Iterations 1
+DILUPBiCGStab:  Solving for k, Initial residual = 5.43227e-07, Final residual = 1.3833e-09, No Iterations 1
+bounding k, min: 0 max: 37.2899 average: 1.36824
+ExecutionTime = 3.92 s  ClockTime = 4 s
+
+
+SIMPLE solution converged in 114 iterations
+
+forceCoeffs forceCoeffs1 write:
+    Coefficient	Total	Pressure	Viscous	Internal
+    Cd:	0.00278656	0	0.00278656	0
+    Cd(f):	0.00183431	0.000441547	0.00139276	0
+    Cd(r):	0.000952247	-0.000441547	0.00139379	0
+    Cl:	-0.000882063	-0.000883094	1.03067e-06	0
+    Cl(f):	-0.000141806	-0.000142145	3.38998e-07	0
+    Cl(r):	-0.000740257	-0.000740949	6.91668e-07	0
+    CmPitch:	0.000299225	0.000299402	-1.76335e-07	0
+    CmRoll:	0.000441032	0.000441547	-5.15333e-07	0
+    CmYaw:	0.00139328	0	0.00139328	0
+    Cs:	0	0	0	0
+    Cs(f):	0.00139328	0	0.00139328	0
+    Cs(r):	-0.00139328	0	-0.00139328	0
+
+    writing force and moment coefficient files.
+
+yPlus yPlus1 write:
+    writing field yPlus
+    patch plate y+ : min = 45.3579, max = 79.9186, average = 53.1924
+wallShearStress wallShearStress1 write:
+    writing field wallShearStress
+    min/max(plate) = (-17.6437 0 -0.16322), (-5.68253 0 0.0126341)
+End
+
+Finalising parallel run

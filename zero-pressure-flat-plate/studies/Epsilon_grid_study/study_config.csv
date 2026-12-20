@@ -1,6 +1,0 @@
-run_name,base_case,nasa_level,target_yplus,init_from,n_procs,enabled,label
-Ke_L1,kEpsilon,2,50,,4,true,Ke_L1 (35x25)
-Ke_L2,kEpsilon,2,50,Ke_L1,4,true,Ke_L2 (69x49)
-Ke_L3,kEpsilon,3,50,Ke_L2,4,true,Ke_L3 (137x97)
-Ke_L4,kEpsilon,4,50,Ke_L3,4,true,Ke_L4 (273x193)
-Ke_L5,kEpsilon,5,50,Ke_L4,4,true,Ke_L5 (545x385)

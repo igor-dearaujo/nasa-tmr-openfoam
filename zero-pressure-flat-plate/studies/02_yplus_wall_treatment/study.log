@@ -1,0 +1,23 @@
+22:11:51 | INFO    | Wrote study summary to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/summary.csv
+22:11:51 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/cd_convergence.png
+22:11:51 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/cf_x097_convergence.png
+22:11:51 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/cf_plate.png
+22:11:51 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/velocity_x097.png
+22:11:52 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/eddy_viscosity_x097.png
+22:11:52 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/velocity_x190.png
+22:11:52 | INFO    | Saved plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/eddy_viscosity_x190.png
+22:11:53 | INFO    | Saved u+ vs y+ plot to /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/plots/uplus_vs_yplus.png
+22:11:53 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_WF_yp1/cd_history.png
+22:11:53 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_WF_yp5/cd_history.png
+22:11:54 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_WF_yp15/cd_history.png
+22:11:54 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_WF_yp30/cd_history.png
+22:11:55 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_WF_yp50/cd_history.png
+22:11:55 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp1/cd_history.png
+22:11:55 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp5/cd_history.png
+22:11:56 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp15/cd_history.png
+22:11:57 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp30/cd_history.png
+22:11:57 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/SST_Sp_yp50/cd_history.png
+22:11:57 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/Ke_yp5/cd_history.png
+22:11:58 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/Ke_yp15/cd_history.png
+22:11:58 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/Ke_yp30/cd_history.png
+22:11:59 | INFO    | Saved run QoI plot: /home/igor_linux/OpenFOAM/igor_linux-v2412/run/myProjects/nasa-tmr-openfoam/zero-pressure-flat-plate/studies/02_yplus_wall_treatment/runs/Ke_yp50/cd_history.png

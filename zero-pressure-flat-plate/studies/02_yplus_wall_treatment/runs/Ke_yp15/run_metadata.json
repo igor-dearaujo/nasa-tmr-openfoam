@@ -1,0 +1,13 @@
+{
+  "run_name": "Ke_yp15",
+  "base_case": "kEpsilon",
+  "nasa_level": 3,
+  "target_yplus": 15.0,
+  "init_from": "Ke_yp5",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "k-eps WF (y+=15)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 98.62,
+  "completed_at_utc": "2026-12-15T20:26:56.370498+00:00"
+}

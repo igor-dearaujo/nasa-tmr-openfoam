@@ -1,0 +1,13 @@
+{
+  "run_name": "SST_lowRe_L1",
+  "base_case": "kOmegaSST_lowRe",
+  "nasa_level": 1,
+  "target_yplus": 1.0,
+  "init_from": null,
+  "n_procs": 4,
+  "enabled": true,
+  "label": "SST low-Re L1",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 12.8,
+  "completed_at_utc": "2026-12-15T20:46:13.706186+00:00"
+}

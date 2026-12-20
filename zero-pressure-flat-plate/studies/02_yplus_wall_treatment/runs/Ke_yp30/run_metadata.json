@@ -1,0 +1,13 @@
+{
+  "run_name": "Ke_yp30",
+  "base_case": "kEpsilon",
+  "nasa_level": 3,
+  "target_yplus": 30.0,
+  "init_from": "Ke_yp15",
+  "n_procs": 4,
+  "enabled": true,
+  "label": "k-eps WF (y+=30)",
+  "solver": "simpleFoam",
+  "elapsed_seconds": 73.93,
+  "completed_at_utc": "2026-12-15T20:28:10.305746+00:00"
+}

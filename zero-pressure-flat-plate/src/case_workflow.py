@@ -9,10 +9,10 @@ import math
 import re
 import shutil
 import time
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Sequence
 
 from PyFoam.RunDictionary.ParsedParameterFile import ParsedParameterFile
 
@@ -177,8 +177,8 @@ def configure_block_mesh(
 
     dict_path.write_text(text, encoding="utf-8")
     logger.info(
-        "Configured %s (nasaLevel=%d%s)",
-        dict_path,
+        "[%s] Configured blockMeshDict (nasaLevel=%d%s)",
+        case_dir.name,
         nasa_level,
         f", targetYPlus={target_yplus}" if target_yplus is not None else "",
     )
@@ -198,7 +198,7 @@ def configure_decompose_par(case_dir: Path, n_procs: int) -> Path:
     decomp["numberOfSubdomains"] = n_procs
     decomp.writeFile()
 
-    logger.info("Set numberOfSubdomains=%d in %s", n_procs, dict_path)
+    logger.info("[%s] Set numberOfSubdomains=%d", case_dir.name, n_procs)
     return dict_path
 
 
@@ -242,6 +242,7 @@ class CaseWorkflow:
         runs_dir: Path,
         force: bool = False,
         only_postprocess: bool = False,
+        on_step: Callable[[str], None] | None = None,
     ) -> tuple[Path, str]:
         """Run or resume a single simulation case."""
         runs_dir = Path(runs_dir).resolve()
@@ -252,6 +253,8 @@ class CaseWorkflow:
                 raise FileNotFoundError(
                     f"Cannot run post-processing; case directory not found: {case_dir}"
                 )
+            if on_step:
+                on_step("post")
             logger.info("[%s] Running post-processing only", config.run_name)
             self._run_post_processing(case_dir)
             return case_dir, "postprocessed"
@@ -275,13 +278,23 @@ class CaseWorkflow:
             config.n_procs,
         )
 
+        if on_step:
+            on_step("mesh")
         self._prepare_case_directory(config, case_dir)
         self._build_mesh(case_dir, config)
+
         if config.init_from:
+            if on_step:
+                on_step("map")
             self._map_fields(case_dir, runs_dir=runs_dir, init_from=config.init_from)
 
+        if on_step:
+            on_step("solve")
         solver = get_solver_name(case_dir)
         self._run_solver(case_dir, solver=solver, n_procs=config.n_procs)
+
+        if on_step:
+            on_step("post")
         self._run_post_processing(case_dir)
 
         elapsed_s = round(time.monotonic() - start_time, 2)
@@ -297,7 +310,7 @@ class CaseWorkflow:
             raise FileNotFoundError(f"Base case directory not found: {base_case_path}")
 
         if case_dir.exists():
-            logger.info("Removing existing case directory: %s", case_dir)
+            logger.debug("[%s] Removing existing case directory: %s", config.run_name, case_dir)
             shutil.rmtree(case_dir)
 
         case_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -315,7 +328,7 @@ class CaseWorkflow:
                 "polyMesh",
             ),
         )
-        logger.info("Cloned base case '%s' -> %s", config.base_case, case_dir)
+        logger.info("[%s] Cloned base case '%s'", config.run_name, config.base_case)
 
     def _build_mesh(self, case_dir: Path, config: RunConfig) -> None:
         """Configure `blockMeshDict` and run `blockMesh` + `checkMesh`."""
@@ -356,13 +369,13 @@ class CaseWorkflow:
                     f"No solved time directory (> 0) found in source case '{source_dir}'."
                 )
 
-        logger.info("Mapping fields from '%s' -> '%s'", source_dir.name, case_dir.name)
+        logger.info("[%s] Mapping fields from '%s'", case_dir.name, source_dir.name)
         run_of_command(cmd, cwd=case_dir, log_name="mapFields")
 
         phi_file = case_dir / "0" / "phi"
         if phi_file.is_file():
             phi_file.unlink()
-            logger.info("Removed %s so face fluxes are recomputed on the new mesh", phi_file)
+            logger.debug("[%s] Removed 0/phi so face fluxes are recomputed", case_dir.name)
 
     def _build_pyfoam_cmd(self, solver: str, n_procs: int) -> list[str]:
         """Build pyFoamPlotRunner command with optional headless plotting."""
@@ -403,7 +416,7 @@ class CaseWorkflow:
                 for proc_dir in sorted(case_dir.glob("processor*")):
                     if proc_dir.is_dir():
                         shutil.rmtree(proc_dir)
-                logger.info("Cleaned processor* directories in %s", case_dir)
+                logger.debug("[%s] Cleaned processor* directories", case_dir.name)
         else:
             cmd = (
                 self._build_pyfoam_cmd(solver, n_procs=1)
@@ -417,8 +430,10 @@ class CaseWorkflow:
         for func_name in self.post_process_funcs:
             dict_file = case_dir / "system" / func_name
             if not dict_file.is_file():
-                logger.warning(
-                    "Skipping postProcess '%s': %s not found.", func_name, dict_file
+                logger.debug(
+                    "[%s] Skipping optional postProcess '%s' (dict not present).",
+                    case_dir.name,
+                    func_name,
                 )
                 continue
 
